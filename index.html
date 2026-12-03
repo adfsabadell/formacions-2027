@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#123221" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ADF 247" />
+  <meta name="application-name" content="ADF 247 Formacions" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>ADF Sabadell 247 · Formacions 2027</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF7EC;
+      --white: #FFFFFF;
+      --sand: #EFEAD6;
+      --rule: #D4CEB8;
+      --green: #1C4D32;
+      --green-dark: #123221;
+      --green-soft: #E4EFE7;
+      --yellow: #F2C418;
+      --yellow-soft: #FFF5C2;
+      --charcoal: #181C19;
+      --ember: #C94022;
+      --ember-soft: #FBE9E4;
+      --blue: #1E5B7A;
+      --ink: #1A1E1B;
+      --muted: #5B645E;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 15px;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    /* PANTALLA DE BENVINGUDA (SPLASH) */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, #1C4D32 0%, #123221 68%, #0B2015 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      cursor: pointer;
+      border-top: 5px solid var(--yellow);
+      border-bottom: 5px solid var(--yellow);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashPop {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .splash-eyebrow {
+      margin-top: 22px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      animation: splashFadeUp 0.6s 0.15s ease both;
+    }
+    .splash-title {
+      margin: 8px 0 6px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #FAF7EC;
+      animation: splashFadeUp 0.6s 0.25s ease both;
+    }
+    .splash-sub {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #B8C9BF;
+      animation: splashFadeUp 0.6s 0.35s ease both;
+    }
+    .splash-bar-track {
+      width: 180px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      border-radius: 99px;
+      animation: splashLoad 1.75s linear forwards;
+    }
+    @keyframes splashLoad {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    @keyframes splashFadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .splash-hint {
+      position: absolute;
+      bottom: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: rgba(250, 247, 236, 0.55);
+    }
+    .top-action {
+      background: transparent;
+      color: #D9E2DC;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .top-action:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+    .wrap.wide { max-width: 1120px; }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(24,28,25,0.05);
+    }
+    .card.dark {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .card.dark .eyebrow { color: var(--yellow); }
+
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.18; }
+    h1 { font-size: 26px; font-weight: 900; }
+    h2 { font-size: 22px; font-weight: 800; }
+    p.sub { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+    .card.dark p.sub { color: #C2CEC6; }
+
+    label.field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--rule);
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green); background: #fff; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .seg-btn {
+      padding: 12px;
+      border: 2px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .seg-btn.active-verd {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .seg-btn.active-groc {
+      border-color: #C49B00;
+      background: var(--yellow-soft);
+      color: var(--charcoal);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 11px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--charcoal); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 150px; }
+
+    .live-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .live-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--ember);
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .config-warn {
+      background: var(--ember-soft);
+      border: 2px solid var(--ember);
+      color: var(--ember);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .timer-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ember);
+      min-width: 44px;
+      text-align: right;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--sand);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s linear, background-color 0.3s;
+    }
+    .progress-fill.warn { background: var(--ember); }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .wide .options-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 2.5px solid transparent;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.08s, opacity 0.15s, border-color 0.15s;
+    }
+    .wide .opt-btn {
+      padding: 22px;
+      font-size: 21px;
+      cursor: default;
+    }
+    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-A { background: var(--green); }
+    .opt-B { background: var(--blue); }
+    .opt-C { background: #B8860B; }
+    .opt-D { background: var(--ember); }
+
+    .opt-letter {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .opt-btn.selected {
+      border-color: var(--charcoal);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+    .opt-btn.dimmed { opacity: 0.35; }
+    .opt-btn.is-correct {
+      opacity: 1 !important;
+      background: var(--green) !important;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+
+    .feedback-box {
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 2px solid var(--rule);
+    }
+    .feedback-ok { background: var(--green-soft); border-color: var(--green); }
+    .feedback-ko { background: var(--ember-soft); border-color: var(--ember); }
+    .feedback-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .feedback-ok .feedback-title { color: var(--green); }
+    .feedback-ko .feedback-title { color: var(--ember); }
+
+    .reinforce {
+      background: var(--yellow-soft);
+      border-left: 5px solid var(--yellow);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .lobby-grid { grid-template-columns: 1fr; }
+    }
+    .qr-box {
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    #qrcode { display: flex; justify-content: center; margin: 10px auto 12px; }
+    .room-code {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--green);
+      background: var(--yellow-soft);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-Verd { background: var(--green); }
+    .dot-Groc { background: var(--yellow); border: 1px solid #A88400; }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: end;
+      height: 170px;
+      padding: 14px 10px 6px;
+      background: var(--paper);
+      border-radius: 12px;
+      border: 1.5px solid var(--rule);
+      margin: 14px 0;
+    }
+    .bars.vf { grid-template-columns: repeat(2, 1fr); max-width: 480px; margin-left: auto; margin-right: auto; }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 6px;
+    }
+    .bar-val { font-weight: 900; font-size: 16px; }
+    .bar-rect {
+      width: 66%;
+      min-height: 8px;
+      border-radius: 8px 8px 0 0;
+      transition: height 0.4s ease;
+    }
+    .bar-lbl { font-weight: 900; font-size: 15px; }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 8px;
+      font-weight: 700;
+      border: 1px solid var(--rule);
+    }
+    .lb-row.top1 { background: var(--yellow-soft); border-color: var(--yellow); }
+    .lb-rank {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      margin-right: 10px;
+    }
+    .badge-apte {
+      background: var(--green);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-rep {
+      background: var(--ember);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .big-score { font-size: 54px; font-weight: 900; line-height: 1; margin: 8px 0; }
+    .hidden { display: none !important; }
+    .err-msg {
+      background: var(--ember-soft);
+      color: var(--ember);
+      border: 1.5px solid var(--ember);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .host-q-title { font-size: 30px; font-weight: 900; margin: 8px 0 18px; line-height: 1.2; }
+    .counter-pill {
+      background: var(--charcoal);
+      color: var(--yellow);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE BENVINGUDA -->
+  <div id="splashScreen" class="splash-overlay" onclick="dismissSplash()" role="button" aria-label="Benvinguda Formacions 2027">
+    <img src="logo.png" alt="Escut ADF Sabadell 247" class="splash-logo" />
+    <div class="splash-eyebrow">Agrupació de Defensa Forestal · 247</div>
+    <div class="splash-title">Formacions 2027</div>
+    <p class="splash-sub">ADF Sabadell · Campanya Forestal</p>
+    <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+    <div class="splash-hint">Toca la pantalla per entrar</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="ADF 247" class="brand-logo" />
+      <span>ADF SABADELL · FORMACIONS 2027</span>
+    </div>
+    <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Accés Ponent</button>
+  </header>
+
+  <!-- VISTA 1: ACCÉS VOLUNTARI (MÒBIL) -->
+  <main id="viewPlayerHome" class="wrap">
+    <div id="configWarn" class="config-warn hidden">
+      <strong>Falta connectar el Google Sheet:</strong> obre <code>index.html</code> a GitHub i enganxa la URL de la teva aplicació web d'Apps Script a la variable <code>API_URL</code> (dalt del <code>&lt;script&gt;</code>).
+    </div>
+
+    <div id="liveBanner" class="live-banner hidden">
+      <div><span class="live-dot"></span>Sala en directe oberta: <strong id="liveBannerSession">Formació 1</strong></div>
+      <span id="liveBannerCode"></span>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Campanya Forestal 2027</div>
+      <h1>Participa des del mòbil</h1>
+      <p class="sub">Introdueix el teu nom i carnet per entrar al directe de sala o fer el test de refresc (nota de tall 7/10).</p>
+
+      <label class="field-lbl" for="inpName">Nom o indicatiu</label>
+      <input type="text" id="inpName" placeholder="Ex: Nom i cognom" maxlength="32" autocomplete="off" />
+
+      <label class="field-lbl">Carnet ADF</label>
+      <div class="seg-group">
+        <button type="button" id="btnCarnetVerd" class="seg-btn active-verd" onclick="selectCarnet('Verd')">Carnet Verd</button>
+        <button type="button" id="btnCarnetGroc" class="seg-btn" onclick="selectCarnet('Groc')">Carnet Groc</button>
+      </div>
+
+      <div id="playerHomeError" class="err-msg hidden"></div>
+
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <button id="btnJoinLive" class="btn btn-primary" onclick="joinLiveRoom()">Entrar al Directe (tipus Kahoot)</button>
+
+        <div style="border-top: 1px solid var(--rule); margin: 8px 0;"></div>
+
+        <label class="field-lbl" for="selStandaloneSession" style="margin-top: 2px;">O fer test per lliure / repetir refresc</label>
+        <select id="selStandaloneSession"></select>
+        <button class="btn btn-outline" onclick="startStandalone()">Fer test de Refresc (al meu ritme)</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VISTA 2: VOLUNTARI EN DIRECTE -->
+  <main id="viewPlayerLive" class="wrap hidden">
+    <div id="plLobby" class="card dark">
+      <div class="eyebrow">Connectat a la sala</div>
+      <h1 id="plLobbySession">Formació 1</h1>
+      <p class="sub">Ja ets dins com a <strong id="plLobbyName"></strong>. Mira el projector: quan el ponent comenci, les preguntes apareixeran aquí automàticament.</p>
+      <button class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.35);" onclick="leaveLiveToHome()">Sortir</button>
+    </div>
+
+    <div id="plQuestion" class="card hidden">
+      <div class="timer-row">
+        <span id="plQCounter" class="eyebrow" style="margin:0;">Pregunta 1 / 15</span>
+        <span id="plTimer" class="timer-num">20s</span>
+      </div>
+      <div class="progress-track"><div id="plTimerBar" class="progress-fill" style="width:100%;"></div></div>
+      <h2 id="plQText"></h2>
+      <div id="plOptions" class="options-grid"></div>
+      <div id="plLockedMsg" class="reinforce hidden" style="text-align:center; margin-top:16px;">
+        Resposta enviada. Esperant que acabi el temps...
+      </div>
+    </div>
+
+    <div id="plReveal" class="card hidden">
+      <div id="plFeedbackBox" class="feedback-box">
+        <div id="plFeedbackTitle" class="feedback-title"></div>
+        <div id="plFeedbackSub" style="font-weight:700; font-size:15px;"></div>
+      </div>
+      <div class="reinforce" id="plExplanation"></div>
+      <p class="sub" style="text-align:center; margin-top:16px; margin-bottom:0;">Esperant la següent pregunta del ponent...</p>
+    </div>
+
+    <div id="plFinal" class="card hidden" style="text-align:center;">
+      <div class="eyebrow">Sessió completada</div>
+      <h2 id="plFinalName"></h2>
+      <div id="plFinalGrade" class="big-score"></div>
+      <div id="plFinalStats" style="font-weight:700; color:var(--muted); margin-bottom:14px;"></div>
+      <div id="plFinalBadge" style="margin-bottom:18px;"></div>
+      <p class="sub">Resultat registrat automàticament al full de control de l'ADF Sabadell.</p>
+      <div class="btn-row">
+        <button class="btn btn-yellow" onclick="switchFromFinalToRetry()">Repetir en Mode Refresc</button>
+        <button class="btn btn-outline" onclick="leaveLiveToHome()">Inici</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VISTA 3: MODE REFRESC (AUTÒNOM) -->
+  <main id="viewStandalone" class="wrap hidden">
+    <div id="saCard" class="card">
+      <div class="timer-row">
+        <span id="saCounter" class="eyebrow" style="margin:0;">Pregunta 1 / 15</span>
+        <span id="saScoreLive" style="font-weight:800; color:var(--green);">0 encerts</span>
+      </div>
+      <div class="progress-track"><div id="saProgress" class="progress-fill" style="width:0%;"></div></div>
+      <h2 id="saQText"></h2>
+      <div id="saOptions" class="options-grid"></div>
+      <div id="saFeedback" class="hidden" style="margin-top:16px;">
+        <div id="saFeedbackBox" class="feedback-box">
+          <div id="saFeedbackTitle" class="feedback-title"></div>
+          <div id="saFeedbackSub" style="font-weight:700;"></div>
+        </div>
+        <div id="saExplanation" class="reinforce"></div>
+        <button id="btnSaNext" class="btn btn-primary" style="margin-top:14px;" onclick="nextStandaloneQ()">Següent pregunta</button>
+      </div>
+    </div>
+
+    <div id="saFinal" class="card hidden" style="text-align:center;">
+      <div class="eyebrow">Resultat Mode Refresc</div>
+      <h2 id="saFinalTitle"></h2>
+      <div id="saFinalGrade" class="big-score"></div>
+      <div id="saFinalStats" style="font-weight:700; color:var(--muted); margin-bottom:14px;"></div>
+      <div id="saFinalBadge" style="margin-bottom:14px;"></div>
+      <p id="saSaveStatus" class="sub">Guardant resultat al Google Sheet...</p>
+      <div class="btn-row">
+        <button class="btn btn-yellow" onclick="startStandalone()">Tornar a fer el test</button>
+        <button class="btn btn-outline" onclick="backToHome()">Tornar a l'inici</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VISTA 4: PONENT / PROJECTOR -->
+  <main id="viewAdminPin" class="wrap hidden">
+    <div class="card">
+      <div class="eyebrow">Control de Sala</div>
+      <h1>Accés Ponent / Projector</h1>
+      <p class="sub">Introdueix el PIN de comandament per obrir la sala i controlar el quiz en directe.</p>
+      <label class="field-lbl" for="inpPin">PIN Ponent</label>
+      <input type="password" id="inpPin" inputmode="numeric" placeholder="PIN de comandament" />
+      <div id="adminPinErr" class="err-msg hidden"></div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-primary" onclick="submitAdminPin()">Entrar</button>
+        <button class="btn btn-outline" onclick="backToHome()">Tornar</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="viewAdmin" class="wrap wide hidden">
+    <div id="admSetup" class="card">
+      <div class="eyebrow">Panell de Ponent · ADF Sabadell 247</div>
+      <h1>Crear sala de Quiz en directe</h1>
+      <p class="sub">Tria la sessió del Google Sheet (pestanya «Preguntes») i obre la sala per projectar el QR.</p>
+      <div style="max-width:440px;">
+        <label class="field-lbl" for="selAdminSession">Sessió de formació</label>
+        <select id="selAdminSession"></select>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="createLiveRoom()">Obrir sala i mostrar QR</button>
+      </div>
+    </div>
+
+    <div id="admLobby" class="hidden">
+      <div class="lobby-grid">
+        <div class="qr-box">
+          <div class="eyebrow">Escaneja amb el mòbil</div>
+          <div id="qrcode"></div>
+          <div style="font-size:12px; font-weight:700; color:var(--muted);">CODI DE SALA</div>
+          <div id="admRoomCode" class="room-code">----</div>
+          <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--green); word-break:break-all;" id="admUrlText"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div class="eyebrow" id="admLobbySession">Formació 1</div>
+              <h1 style="margin:0;">Voluntaris connectats (<span id="admPlayerCount">0</span>)</h1>
+            </div>
+            <div class="btn-row" style="flex:0 0 auto;">
+              <button id="btnAdmStart" class="btn btn-primary" onclick="adminNext()" style="min-width:190px;">Començar Quiz</button>
+              <button class="btn btn-outline" onclick="closeRoom(true)" style="min-width:110px;">Tancar sala</button>
+            </div>
+          </div>
+          <div id="admRoster" class="roster-chips">
+            <p class="sub" style="margin-top:14px;">Esperant que els voluntaris escanegin el QR...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admQuestion" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <span id="admQBadge" class="eyebrow" style="margin:0; font-size:14px;">Pregunta 1 / 15</span>
+        <span id="admAnsCounter" class="counter-pill">0 / 0 respostes</span>
+        <span id="admTimer" class="timer-num" style="font-size:32px;">20s</span>
+      </div>
+      <div class="progress-track" style="margin-top:10px;"><div id="admTimerBar" class="progress-fill" style="width:100%;"></div></div>
+      <div id="admQText" class="host-q-title"></div>
+      <div id="admOptions" class="options-grid"></div>
+      <div style="margin-top:20px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" style="max-width:240px;" onclick="closeRoom(true)">Reiniciar / Tancar sala</button>
+        <button class="btn btn-yellow" style="max-width:280px;" onclick="adminReveal()">Mostrar resultat ara</button>
+      </div>
+    </div>
+
+    <div id="admReveal" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="eyebrow" id="admRevBadge">Resultat Pregunta 1 / 15</div>
+          <h2 id="admRevTitle" style="margin:0;"></h2>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto;">
+          <button class="btn btn-outline" style="min-width:160px;" onclick="closeRoom(true)">Reiniciar sala</button>
+          <button id="btnAdmNext" class="btn btn-primary" style="min-width:210px;" onclick="adminNext()">Següent pregunta</button>
+        </div>
+      </div>
+
+      <div id="admBars" class="bars"></div>
+
+      <div class="reinforce" style="font-size:18px;">
+        <strong id="admCorrectLine" style="color:var(--green); display:block; margin-bottom:4px;"></strong>
+        <span id="admExpLine"></span>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="eyebrow">Top 5 provisional</div>
+        <div id="admTop5"></div>
+      </div>
+    </div>
+
+    <div id="admFinal" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <div class="eyebrow">Formació completada · Guardat al Google Sheet</div>
+          <h1 style="margin:0;">Classificació final i Aptes (tall 7/10)</h1>
+        </div>
+        <button class="btn btn-outline" style="max-width:220px;" onclick="closeRoom(false)">Tancar sala</button>
+      </div>
+
+      <div id="admSummaryPill" class="live-banner" style="font-size:16px;"></div>
+      <div id="admFullLb"></div>
+    </div>
+  </main>
+
+  <script>
+    /* ========================================================================
+     * CONFIGURACIÓ ÚNICA — ENGANXA AQUÍ LA URL DE LA TEVA WEB APP D'APPS SCRIPT
+     * ======================================================================== */
+    var API_URL = "https://script.google.com/macros/s/AKfycbxAS5MZMUkgv64bhhxkUmtD5lxSyvrxnajdkGBkwXSqVfQhTHFV2UrFB8Vn7ymmsE0/exec";
+
+    // URL pública neta de GitHub Pages (s'utilitza automàticament per al QR!)
+    var PUBLIC_APP_URL = window.location.origin + window.location.pathname;
+    var URL_PARAMS = new URLSearchParams(window.location.search);
+    var INITIAL_MODE = URL_PARAMS.get('mode') === 'admin' ? 'admin' : 'player';
+
+    var PLAYER_ID = localStorage.getItem('adf247_pid');
+    if (!PLAYER_ID) {
+      PLAYER_ID = 'P' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('adf247_pid', PLAYER_ID);
+    }
+
+    var state = {
+      playerName: '',
+      carnet: localStorage.getItem('adf247_carnet') || 'Verd',
+      sessions: ['Formació 1'],
+      adminPin: '',
+      liveGameId: null,
+      liveQIdx: -1,
+      livePhase: null,
+      myAnsweredQ: -1,
+      myChoice: null,
+      pollTimer: null,
+      tickTimer: null,
+      qEndsAtClient: 0,
+      qDurationMs: 20000,
+      autoRevealFired: false,
+      saSession: 'Formació 1',
+      saQuestions: [],
+      saIdx: 0,
+      saCorrect: 0,
+      saScore: 0
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function isApiConfigured() {
+      return API_URL && API_URL.indexOf('https://script.google.com/') === 0;
+    }
+
+    /* ========================================================================
+     * CLIENT API (CORS-SAFE AMB GOOGLE APPS SCRIPT DES DE GITHUB PAGES)
+     * ======================================================================== */
+    async function apiGet(action, params) {
+      if (!isApiConfigured()) throw new Error('Falta configurar API_URL a index.html.');
+      var qs = new URLSearchParams(params || {});
+      qs.set('action', action);
+      qs.set('_t', String(Date.now())); // evita caché en mòbils
+      var res = await fetch(API_URL + '?' + qs.toString(), {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      var data = await res.json();
+      if (data && data.ok === false && data.error) {
+        throw new Error(data.error);
+      }
+      return data;
+    }
+
+    async function apiPost(action, payload) {
+      if (!isApiConfigured()) throw new Error('Falta configurar API_URL a index.html.');
+      var body = Object.assign({ action: action }, payload || {});
+      // text/plain evita CORS preflight (OPTIONS) que Google Apps Script no suporta
+      var res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      var data = await res.json();
+      if (data && data.ok === false && data.error) {
+        throw new Error(data.error);
+      }
+      return data;
+    }
+
+    function showOnly(viewId) {
+      ['viewPlayerHome', 'viewPlayerLive', 'viewStandalone', 'viewAdminPin', 'viewAdmin'].forEach(function(v) {
+        $(v).classList.add('hidden');
+      });
+      $(viewId).classList.remove('hidden');
+    }
+
+    function stopTimers() {
+      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+      if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+    }
+
+    function selectCarnet(c) {
+      state.carnet = c;
+      localStorage.setItem('adf247_carnet', c);
+      $('btnCarnetVerd').className = 'seg-btn' + (c === 'Verd' ? ' active-verd' : '');
+      $('btnCarnetGroc').className = 'seg-btn' + (c === 'Groc' ? ' active-groc' : '');
+    }
+
+    async function initApp() {
+      localStorage.removeItem('adf247_name');
+      $('inpName').value = '';
+      state.playerName = '';
+      selectCarnet(state.carnet);
+
+      if (INITIAL_MODE === 'admin') {
+        showOnly('viewAdminPin');
+      } else {
+        showOnly('viewPlayerHome');
+      }
+
+      if (!isApiConfigured()) {
+        $('configWarn').classList.remove('hidden');
+        populateSelect('selStandaloneSession', ['Formació 1']);
+        populateSelect('selAdminSession', ['Formació 1']);
+        return;
+      }
+
+      try {
+        var info = await apiGet('getBootInfo');
+        state.sessions = info.sessions || ['Formació 1'];
+        populateSelect('selStandaloneSession', state.sessions);
+        populateSelect('selAdminSession', state.sessions);
+        updateLiveBanner(info);
+      } catch (err) {
+        showErr('playerHomeError', 'No s\'ha pogut connectar amb el servidor: ' + err.message);
+      }
+    }
+
+    function updateLiveBanner(info) {
+      if (info && info.liveActive) {
+        $('liveBanner').classList.remove('hidden');
+        $('liveBannerSession').textContent = info.liveSession || '';
+        $('liveBannerCode').textContent = 'Codi ' + (info.liveRoomCode || '');
+      } else {
+        $('liveBanner').classList.add('hidden');
+      }
+    }
+
+    function populateSelect(elId, items) {
+      var sel = $(elId);
+      sel.innerHTML = '';
+      items.forEach(function(s) {
+        var op = document.createElement('option');
+        op.value = s; op.textContent = s;
+        sel.appendChild(op);
+      });
+    }
+
+    function toggleAdminEntry() {
+      stopTimers();
+      if (!$('viewAdmin').classList.contains('hidden')) {
+        backToHome();
+      } else if (state.adminPin) {
+        showOnly('viewAdmin');
+        startAdminPolling();
+      } else {
+        showOnly('viewAdminPin');
+        $('inpPin').focus();
+      }
+    }
+
+    async function backToHome() {
+      stopTimers();
+      $('inpName').value = '';
+      state.playerName = '';
+      showOnly('viewPlayerHome');
+      $('btnSwitchRole').textContent = 'Accés Ponent';
+      if (!isApiConfigured()) return;
+      try {
+        var info = await apiGet('getBootInfo');
+        updateLiveBanner(info);
+      } catch (e) {}
+    }
+
+    /* ========================================================================
+     * VOLUNTARI — MODE DIRECTE
+     * ======================================================================== */
+    async function joinLiveRoom() {
+      var name = $('inpName').value.trim();
+      if (!name) {
+        showErr('playerHomeError', 'Escriu el teu nom o indicatiu abans d\'entrar.');
+        return;
+      }
+      hideErr('playerHomeError');
+      state.playerName = name;
+      $('btnJoinLive').disabled = true;
+      $('btnJoinLive').textContent = 'Connectant...';
+
+      try {
+        var res = await apiPost('playerJoinLive', {
+          playerId: PLAYER_ID,
+          name: name,
+          carnet: state.carnet
+        });
+        state.liveGameId = res.gameId;
+        state.liveQIdx = -1;
+        state.livePhase = null;
+        state.myAnsweredQ = -1;
+        $('plLobbySession').textContent = res.session;
+        $('plLobbyName').textContent = name + ' (Carnet ' + state.carnet + ')';
+        showOnly('viewPlayerLive');
+        showPlayerSub('plLobby');
+        startPlayerPolling();
+      } catch (err) {
+        showErr('playerHomeError', err.message || 'No s\'ha pogut entrar a la sala.');
+      } finally {
+        $('btnJoinLive').disabled = false;
+        $('btnJoinLive').textContent = 'Entrar al Directe (tipus Kahoot)';
+      }
+    }
+
+    function leaveLiveToHome() {
+      stopTimers();
+      backToHome();
+    }
+
+    function showPlayerSub(id) {
+      ['plLobby', 'plQuestion', 'plReveal', 'plFinal'].forEach(function(k) {
+        $(k).classList.add('hidden');
+      });
+      $(id).classList.remove('hidden');
+    }
+
+    function startPlayerPolling() {
+      stopTimers();
+      pollPlayerOnce();
+      state.pollTimer = setInterval(pollPlayerOnce, 2000);
+      state.tickTimer = setInterval(tickPlayerClock, 250);
+    }
+
+    async function pollPlayerOnce() {
+      try {
+        var snap = await apiGet('playerGetSnapshot', { playerId: PLAYER_ID });
+        renderPlayerSnapshot(snap);
+      } catch (e) {}
+    }
+
+    function renderPlayerSnapshot(snap) {
+      if (!snap || !snap.active || snap.phase === 'CLOSED') {
+        leaveLiveToHome();
+        return;
+      }
+      state.liveGameId = snap.gameId;
+
+      if (snap.phase === 'LOBBY') {
+        showPlayerSub('plLobby');
+        $('plLobbySession').textContent = snap.session;
+        state.livePhase = 'LOBBY';
+        return;
+      }
+
+      if (snap.phase === 'QUESTION' && snap.currentQ) {
+        var isNewQ = (state.livePhase !== 'QUESTION' || state.liveQIdx !== snap.qIdx);
+        state.livePhase = 'QUESTION';
+        state.liveQIdx = snap.qIdx;
+
+        var remainingMs = Math.max(0, snap.qEndsAt - snap.serverNow);
+        state.qEndsAtClient = Date.now() + remainingMs;
+        state.qDurationMs = snap.currentQ.timeSec * 1000;
+
+        if (isNewQ) {
+          state.myChoice = null;
+          showPlayerSub('plQuestion');
+          $('plQCounter').textContent = 'Pregunta ' + (snap.qIdx + 1) + ' / ' + snap.totalQ;
+          $('plQText').textContent = snap.currentQ.question;
+          $('plLockedMsg').classList.add('hidden');
+          renderOptions('plOptions', snap.currentQ, function(letter) {
+            sendLiveAnswer(letter);
+          });
+        }
+        return;
+      }
+
+      if (snap.phase === 'REVEAL' && snap.reveal) {
+        if (state.livePhase !== 'REVEAL' || state.liveQIdx !== snap.qIdx) {
+          state.livePhase = 'REVEAL';
+          state.liveQIdx = snap.qIdx;
+          showPlayerSub('plReveal');
+          var out = snap.myOutcome;
+          var ok = out && out.correct;
+          $('plFeedbackBox').className = 'feedback-box ' + (ok ? 'feedback-ok' : 'feedback-ko');
+          $('plFeedbackTitle').textContent = ok ? ('Correcte! +' + out.delta + ' pts') : (out && out.choice ? 'Incorrecte' : 'Temps esgotat');
+          $('plFeedbackSub').textContent = 'Resposta correcta: ' + snap.reveal.correct + ') ' + snap.reveal.correctText
+            + (out && out.rank ? ('  ·  Posició #' + out.rank + ' (' + out.totalScore + ' pts)') : '');
+          $('plExplanation').textContent = snap.reveal.explanation || '';
+        }
+        return;
+      }
+
+      if (snap.phase === 'FINAL') {
+        state.livePhase = 'FINAL';
+        stopTimers();
+        showPlayerSub('plFinal');
+        $('plFinalName').textContent = state.playerName || '';
+        var outF = snap.myOutcome || { totalCorrect: 0, nota10: 0, passed: false, totalScore: 0, rank: '-' };
+        $('plFinalGrade').textContent = outF.nota10.toFixed(1).replace('.', ',') + ' / 10';
+        $('plFinalGrade').style.color = outF.passed ? 'var(--green)' : 'var(--ember)';
+        $('plFinalStats').textContent = outF.totalCorrect + ' / ' + snap.totalQ + ' encerts  ·  '
+          + outF.totalScore + ' punts  ·  Posició #' + (outF.rank || '-');
+        $('plFinalBadge').innerHTML = outF.passed
+          ? '<span class="badge-apte" style="font-size:15px; padding:7px 16px;">APTE (Nota >= 7/10)</span>'
+          : '<span class="badge-rep" style="font-size:15px; padding:7px 16px;">CAL REFRESCAR (< 7/10)</span>';
+      }
+    }
+
+    function tickPlayerClock() {
+      if (state.livePhase !== 'QUESTION') return;
+      var rem = Math.max(0, state.qEndsAtClient - Date.now());
+      var secs = Math.ceil(rem / 1000);
+      $('plTimer').textContent = secs + 's';
+      var pct = Math.max(0, Math.min(100, (rem / state.qDurationMs) * 100));
+      $('plTimerBar').style.width = pct + '%';
+      $('plTimerBar').className = 'progress-fill' + (secs <= 5 ? ' warn' : '');
+      if (rem <= 0) lockOptionButtons('plOptions', state.myChoice);
+    }
+
+    async function sendLiveAnswer(letter) {
+      if (state.myAnsweredQ === state.liveQIdx) return;
+      state.myAnsweredQ = state.liveQIdx;
+      state.myChoice = letter;
+      lockOptionButtons('plOptions', letter);
+      $('plLockedMsg').classList.remove('hidden');
+
+      try {
+        await apiPost('playerSubmitAnswer', {
+          gameId: state.liveGameId,
+          playerId: PLAYER_ID,
+          qIdx: state.liveQIdx,
+          choice: letter
+        });
+      } catch (e) {
+        state.myAnsweredQ = -1;
+      }
+    }
+
+    function switchFromFinalToRetry() {
+      stopTimers();
+      startStandalone();
+    }
+
+    /* ========================================================================
+     * VOLUNTARI — MODE REFRESC (AUTÒNOM)
+     * ======================================================================== */
+    async function startStandalone() {
+      var name = $('inpName').value.trim() || state.playerName;
+      if (!name) {
+        showOnly('viewPlayerHome');
+        showErr('playerHomeError', 'Escriu el teu nom abans de començar el test de refresc.');
+        return;
+      }
+      hideErr('playerHomeError');
+      state.playerName = name;
+      state.saSession = $('selStandaloneSession').value || state.sessions[0] || 'Formació 1';
+
+      showOnly('viewStandalone');
+      $('saCard').classList.remove('hidden');
+      $('saFinal').classList.add('hidden');
+      $('saQText').textContent = 'Carregant preguntes...';
+      $('saOptions').innerHTML = '';
+      $('saFeedback').classList.add('hidden');
+
+      try {
+        var res = await apiGet('getStandaloneQuiz', { session: state.saSession });
+        state.saQuestions = res.questions || [];
+        state.saIdx = 0;
+        state.saCorrect = 0;
+        state.saScore = 0;
+        renderStandaloneQ();
+      } catch (err) {
+        $('saQText').textContent = 'Error carregant preguntes: ' + err.message;
+      }
+    }
+
+    function renderStandaloneQ() {
+      var total = state.saQuestions.length;
+      if (state.saIdx >= total) {
+        finishStandalone();
+        return;
+      }
+      var q = state.saQuestions[state.saIdx];
+      $('saCounter').textContent = 'Pregunta ' + (state.saIdx + 1) + ' / ' + total;
+      $('saScoreLive').textContent = state.saCorrect + ' encerts';
+      $('saProgress').style.width = ((state.saIdx / total) * 100) + '%';
+      $('saQText').textContent = q.question;
+      $('saFeedback').classList.add('hidden');
+      renderOptions('saOptions', q, function(letter) {
+        handleStandaloneAnswer(letter, q);
+      });
+    }
+
+    function handleStandaloneAnswer(letter, q) {
+      var ok = (letter === q.correct);
+      if (ok) { state.saCorrect++; state.saScore += 1000; }
+      lockOptionButtons('saOptions', letter, q.correct);
+      $('saScoreLive').textContent = state.saCorrect + ' encerts';
+      $('saFeedbackBox').className = 'feedback-box ' + (ok ? 'feedback-ok' : 'feedback-ko');
+      $('saFeedbackTitle').textContent = ok ? 'Correcte!' : 'Incorrecte';
+      $('saFeedbackSub').textContent = 'Resposta correcta: ' + q.correct + ') ' + (q.options[q.correct] || '');
+      $('saExplanation').textContent = q.explanation || '';
+      $('btnSaNext').textContent = (state.saIdx + 1 >= state.saQuestions.length) ? 'Veure nota final' : 'Següent pregunta';
+      $('saFeedback').classList.remove('hidden');
+    }
+
+    function nextStandaloneQ() {
+      state.saIdx++;
+      renderStandaloneQ();
+    }
+
+    async function finishStandalone() {
+      var total = Math.max(1, state.saQuestions.length);
+      var nota10 = Math.round((state.saCorrect / total) * 100) / 10;
+      var passed = nota10 >= 7.0;
+      var name = state.playerName || '';
+
+      $('saCard').classList.add('hidden');
+      $('saFinal').classList.remove('hidden');
+      $('saFinalTitle').textContent = name + ' · ' + state.saSession;
+      $('saFinalGrade').textContent = nota10.toFixed(1).replace('.', ',') + ' / 10';
+      $('saFinalGrade').style.color = passed ? 'var(--green)' : 'var(--ember)';
+      $('saFinalStats').textContent = state.saCorrect + ' encerts de ' + total + ' preguntes';
+      $('saFinalBadge').innerHTML = passed
+        ? '<span class="badge-apte" style="font-size:15px; padding:7px 16px;">APTE (Nota >= 7/10)</span>'
+        : '<span class="badge-rep" style="font-size:15px; padding:7px 16px;">CAL REPETIR (< 7/10)</span>';
+      $('saSaveStatus').textContent = 'Guardant resultat al Google Sheet...';
+
+      try {
+        await apiPost('saveStandaloneResult', {
+          session: state.saSession,
+          name: name,
+          carnet: state.carnet,
+          correct: state.saCorrect,
+          total: total,
+          score: state.saScore
+        });
+        $('saSaveStatus').textContent = 'Resultat registrat correctament al full de control de l\'ADF.';
+      } catch (e) {
+        $('saSaveStatus').textContent = 'No s\'ha pogut guardar al Sheet. Revisa la connexió.';
+      }
+    }
+
+    /* ========================================================================
+     * PONENT / PROJECTOR
+     * ======================================================================== */
+    async function submitAdminPin() {
+      var pin = $('inpPin').value.trim();
+      hideErr('adminPinErr');
+      try {
+        var res = await apiPost('adminCheckPin', { pin: pin });
+        state.adminPin = pin;
+        populateSelect('selAdminSession', res.sessions || ['Formació 1']);
+        showOnly('viewAdmin');
+        $('btnSwitchRole').textContent = 'Vista Mòbil';
+        if (res.state && res.state.phase && res.state.phase !== 'CLOSED') {
+          renderAdminState(res.state, [], 0, Date.now());
+          startAdminPolling();
+        } else {
+          showAdminSub('admSetup');
+        }
+      } catch (err) {
+        showErr('adminPinErr', err.message || 'PIN incorrecte.');
+      }
+    }
+
+    function showAdminSub(id) {
+      ['admSetup', 'admLobby', 'admQuestion', 'admReveal', 'admFinal'].forEach(function(k) {
+        $(k).classList.add('hidden');
+      });
+      $(id).classList.remove('hidden');
+    }
+
+    async function createLiveRoom() {
+      var sess = $('selAdminSession').value || 'Formació 1';
+      try {
+        var res = await apiPost('adminCreateRoom', { pin: state.adminPin, session: sess });
+        renderAdminState(res.state, res.players || [], 0, res.serverNow || Date.now());
+        startAdminPolling();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function closeRoom(askConfirm) {
+      if (askConfirm) {
+        var ok = window.confirm('Segur que vols tancar i reiniciar la sala actual? Els voluntaris connectats tornaran a la pantalla d\'inici.');
+        if (!ok) return;
+      }
+      stopTimers();
+      try {
+        await apiPost('adminCloseRoom', { pin: state.adminPin });
+      } catch (e) {}
+      state.livePhase = null;
+      state.liveQIdx = -1;
+      state.autoRevealFired = false;
+      qrRenderedForGame = null;
+      showAdminSub('admSetup');
+    }
+
+    async function adminNext() {
+      state.autoRevealFired = false;
+      try {
+        var res = await apiPost('adminNextQuestion', { pin: state.adminPin });
+        renderAdminState(res.state, null, 0, res.serverNow || Date.now());
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function adminReveal() {
+      state.autoRevealFired = true;
+      try {
+        var res = await apiPost('adminRevealQuestion', { pin: state.adminPin });
+        renderAdminState(res.state, null, 0, res.serverNow || Date.now());
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function startAdminPolling() {
+      stopTimers();
+      pollAdminOnce();
+      state.pollTimer = setInterval(pollAdminOnce, 2000);
+      state.tickTimer = setInterval(tickAdminClock, 250);
+    }
+
+    async function pollAdminOnce() {
+      try {
+        var snap = await apiGet('adminGetSnapshot', { pin: state.adminPin });
+        if (!snap || !snap.state) {
+          showAdminSub('admSetup');
+          return;
+        }
+        renderAdminState(snap.state, snap.players, snap.answeredCount, snap.serverNow);
+      } catch (e) {}
+    }
+
+    var qrRenderedForGame = null;
+
+    function renderAdminState(st, players, answeredCount, serverNow) {
+      if (!st || st.phase === 'CLOSED') {
+        showAdminSub('admSetup');
+        return;
+      }
+
+      if (st.phase === 'LOBBY') {
+        state.livePhase = 'LOBBY';
+        showAdminSub('admLobby');
+        $('admLobbySession').textContent = st.session;
+        $('admRoomCode').textContent = st.roomCode;
+        $('admUrlText').textContent = PUBLIC_APP_URL;
+
+        if (qrRenderedForGame !== st.gameId) {
+          qrRenderedForGame = st.gameId;
+          var qrEl = $('qrcode');
+          qrEl.innerHTML = '';
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(qrEl, {
+              text: PUBLIC_APP_URL,
+              width: 230,
+              height: 230,
+              colorDark: '#123221',
+              colorLight: '#FFFFFF'
+            });
+          } else {
+            var img = document.createElement('img');
+            img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=' + encodeURIComponent(PUBLIC_APP_URL);
+            img.alt = 'QR';
+            qrEl.appendChild(img);
+          }
+        }
+
+        if (players) {
+          $('admPlayerCount').textContent = players.length;
+          var rosterEl = $('admRoster');
+          if (!players.length) {
+            rosterEl.innerHTML = '<p class="sub" style="margin-top:14px;">Esperant que els voluntaris escanegin el QR...</p>';
+          } else {
+            rosterEl.innerHTML = players.map(function(p) {
+              return '<span class="chip"><span class="chip-dot dot-' + escapeHtml(p.carnet) + '"></span>'
+                + escapeHtml(p.name) + '</span>';
+            }).join('');
+          }
+        }
+        return;
+      }
+
+      if (st.phase === 'QUESTION' && st.currentQ) {
+        var isNewQ = (state.livePhase !== 'QUESTION' || state.liveQIdx !== st.qIdx);
+        state.livePhase = 'QUESTION';
+        state.liveQIdx = st.qIdx;
+
+        var remMs = Math.max(0, st.qEndsAt - (serverNow || Date.now()));
+        state.qEndsAtClient = Date.now() + remMs;
+        state.qDurationMs = st.currentQ.timeSec * 1000;
+
+        if (isNewQ) {
+          state.autoRevealFired = false;
+          showAdminSub('admQuestion');
+          $('admQBadge').textContent = 'Pregunta ' + (st.qIdx + 1) + ' / ' + st.totalQ;
+          $('admQText').textContent = st.currentQ.question;
+          renderOptions('admOptions', st.currentQ, null);
+        }
+
+        var totalP = players ? players.length : 0;
+        $('admAnsCounter').textContent = answeredCount + ' / ' + totalP + ' respostes';
+
+        if (totalP > 0 && answeredCount >= totalP && !state.autoRevealFired) {
+          state.autoRevealFired = true;
+          setTimeout(adminReveal, 600);
+        }
+        return;
+      }
+
+      if (st.phase === 'REVEAL' && st.reveal) {
+        if (state.livePhase !== 'REVEAL' || state.liveQIdx !== st.qIdx) {
+          state.livePhase = 'REVEAL';
+          state.liveQIdx = st.qIdx;
+          showAdminSub('admReveal');
+          $('admRevBadge').textContent = 'Resultat Pregunta ' + (st.qIdx + 1) + ' / ' + st.totalQ;
+          $('admRevTitle').textContent = st.currentQ ? st.currentQ.question : '';
+          $('btnAdmNext').textContent = (st.qIdx + 1 >= st.totalQ) ? 'Veure Podi Final' : 'Següent pregunta';
+          $('admCorrectLine').textContent = 'Correcta: ' + st.reveal.correct + ') ' + st.reveal.correctText;
+          $('admExpLine').textContent = st.reveal.explanation || '';
+
+          var isVF = st.currentQ && st.currentQ.type === 'VF';
+          var letters = isVF ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
+          var colors = { A: 'var(--green)', B: 'var(--blue)', C: '#B8860B', D: 'var(--ember)' };
+          var maxVal = 1;
+          letters.forEach(function(l) {
+            if ((st.reveal.counts[l] || 0) > maxVal) maxVal = st.reveal.counts[l];
+          });
+          var barsEl = $('admBars');
+          barsEl.className = 'bars' + (isVF ? ' vf' : '');
+          barsEl.innerHTML = letters.map(function(l) {
+            var v = st.reveal.counts[l] || 0;
+            var hPct = Math.max(8, Math.round((v / maxVal) * 100));
+            var isCorr = (l === st.reveal.correct);
+            return '<div class="bar-col">'
+              + '<div class="bar-val">' + v + '</div>'
+              + '<div class="bar-rect" style="height:' + hPct + '%; background:' + colors[l] + ';'
+              + (isCorr ? ' box-shadow: 0 0 0 3px var(--yellow);' : ' opacity:0.55;') + '"></div>'
+              + '<div class="bar-lbl">' + l + (isCorr ? ' (OK)' : '') + '</div>'
+              + '</div>';
+          }).join('');
+
+          renderLeaderboard('admTop5', (st.leaderboard || []).slice(0, 5), st.totalQ);
+        }
+        return;
+      }
+
+      if (st.phase === 'FINAL') {
+        state.livePhase = 'FINAL';
+        stopTimers();
+        showAdminSub('admFinal');
+        var lb = st.leaderboard || [];
+        var aptes = lb.filter(function(p) { return p.passed; }).length;
+        $('admSummaryPill').innerHTML = '<span>Participants: <strong>' + lb.length + '</strong>  ·  Aptes (>= 7/10): <strong>'
+          + aptes + '</strong>  ·  Cal refrescar: <strong>' + (lb.length - aptes) + '</strong></span>'
+          + '<span>Registrat a "Resultats"</span>';
+        renderLeaderboard('admFullLb', lb, st.totalQ, true);
+      }
+    }
+
+    function tickAdminClock() {
+      if (state.livePhase !== 'QUESTION') return;
+      var rem = Math.max(0, state.qEndsAtClient - Date.now());
+      var secs = Math.ceil(rem / 1000);
+      $('admTimer').textContent = secs + 's';
+      var pct = Math.max(0, Math.min(100, (rem / state.qDurationMs) * 100));
+      $('admTimerBar').style.width = pct + '%';
+      $('admTimerBar').className = 'progress-fill' + (secs <= 5 ? ' warn' : '');
+      if (rem <= 0 && !state.autoRevealFired) {
+        state.autoRevealFired = true;
+        adminReveal();
+      }
+    }
+
+    function renderOptions(containerId, q, onSelect) {
+      var letters = (q.type === 'VF') ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
+      var box = $(containerId);
+      box.innerHTML = '';
+      letters.forEach(function(l) {
+        var txt = (q.options && q.options[l]) ? q.options[l] : '';
+        if (!txt) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn opt-' + l;
+        btn.setAttribute('data-letter', l);
+        btn.innerHTML = '<span class="opt-letter">' + l + '</span><span>' + escapeHtml(txt) + '</span>';
+        if (onSelect) {
+          btn.onclick = function() { onSelect(l); };
+        } else {
+          btn.disabled = true;
+        }
+        box.appendChild(btn);
+      });
+    }
+
+    function lockOptionButtons(containerId, chosenLetter, correctLetter) {
+      var btns = $(containerId).querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var l = b.getAttribute('data-letter');
+        b.disabled = true;
+        if (correctLetter && l === correctLetter) {
+          b.classList.add('is-correct');
+        } else if (l === chosenLetter) {
+          b.classList.add('selected');
+        } else {
+          b.classList.add('dimmed');
+        }
+      }
+    }
+
+    function renderLeaderboard(containerId, list, totalQ, showGrade) {
+      var el = $(containerId);
+      if (!list.length) {
+        el.innerHTML = '<p class="sub">Encara no hi ha puntuacions.</p>';
+        return;
+      }
+      el.innerHTML = list.map(function(p, idx) {
+        var badge = showGrade
+          ? (p.passed ? ' <span class="badge-apte">APTE ' + p.nota10.toFixed(1).replace('.', ',') + '</span>'
+                      : ' <span class="badge-rep">REPETIR ' + p.nota10.toFixed(1).replace('.', ',') + '</span>')
+          : '';
+        return '<div class="lb-row' + (idx === 0 ? ' top1' : '') + '">'
+          + '<div><span class="lb-rank">' + (idx + 1) + '</span>' + escapeHtml(p.name)
+          + ' <span style="font-size:12px; color:var(--muted); font-weight:600;">(' + escapeHtml(p.carnet) + ')</span></div>'
+          + '<div>' + p.correct + '/' + totalQ + '  ·  <strong>' + p.score + ' pts</strong>' + badge + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    function showErr(id, msg) { $(id).textContent = msg; $(id).classList.remove('hidden'); }
+    function hideErr(id) { $(id).classList.add('hidden'); }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    var splashTimer = null;
+    function dismissSplash() {
+      var sp = $('splashScreen');
+      if (!sp || sp.classList.contains('fade-out')) return;
+      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      sp.classList.add('fade-out');
+      setTimeout(function() {
+        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+      }, 480);
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      splashTimer = setTimeout(dismissSplash, 1950);
+      initApp();
+    });
+    window.addEventListener('pageshow', function() {
+      if (!$('viewPlayerHome').classList.contains('hidden')) {
+        $('inpName').value = '';
+      }
+    });
+  </script>
+</body>
+</html>
