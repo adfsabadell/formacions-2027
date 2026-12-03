@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#123221" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Formacions" />
+  <meta name="application-name" content="Formacions" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>ADF Sabadell 247 · Formacions 2027</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF7EC;
+      --white: #FFFFFF;
+      --sand: #EFEAD6;
+      --rule: #D4CEB8;
+      --green: #1C4D32;
+      --green-dark: #123221;
+      --green-soft: #E4EFE7;
+      --yellow: #F2C418;
+      --yellow-soft: #FFF5C2;
+      --charcoal: #181C19;
+      --ember: #C94022;
+      --ember-soft: #FBE9E4;
+      --blue: #1E5B7A;
+      --blue-soft: #E6F0F5;
+      --ink: #1A1E1B;
+      --muted: #5B645E;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, .btn, .opt-btn, .seg-btn, .nav-btn, .star-btn, .subtab-btn {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      border-bottom: 4px solid var(--yellow);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 14.5px;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-action {
+      background: transparent;
+      color: #D9E2DC;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .top-action:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .top-action.sound-on { border-color: var(--yellow); color: var(--yellow); }
+
+    /* BOTTOM TAB BAR (VOLUNTARI) */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--white);
+      border-top: 1.5px solid var(--rule);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 -4px 18px rgba(24,28,25,0.06);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; }
+    .nav-btn.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    body.has-bottom-nav {
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* PANTALLA DE BENVINGUDA (SPLASH) */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, #1C4D32 0%, #123221 68%, #0B2015 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      cursor: pointer;
+      border-top: 5px solid var(--yellow);
+      border-bottom: 5px solid var(--yellow);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashPop {
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .splash-eyebrow {
+      margin-top: 22px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      animation: splashFadeUp 0.6s 0.15s ease both;
+    }
+    .splash-title {
+      margin: 8px 0 6px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #FAF7EC;
+      animation: splashFadeUp 0.6s 0.25s ease both;
+    }
+    .splash-sub {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #B8C9BF;
+      animation: splashFadeUp 0.6s 0.35s ease both;
+    }
+    .splash-bar-track {
+      width: 180px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      border-radius: 99px;
+      animation: splashLoad 2.8s linear forwards;
+    }
+    @keyframes splashLoad { from { width: 0%; } to { width: 100%; } }
+    @keyframes splashFadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .splash-hint {
+      position: absolute;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: rgba(250, 247, 236, 0.55);
+    }
+
+    /* LAYOUT & CARDS */
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+    .wrap.wide { max-width: 1120px; }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(24,28,25,0.05);
+    }
+    .card.dark {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .card.dark .eyebrow { color: var(--yellow); }
+
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.18; }
+    h1 { font-size: 25px; font-weight: 900; }
+    h2 { font-size: 21px; font-weight: 800; }
+    h3 { font-size: 16px; font-weight: 800; color: var(--green); }
+    p.sub { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+    .card.dark p.sub { color: #C2CEC6; }
+
+    label.field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--rule);
+      border-radius: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .seg-btn {
+      padding: 12px;
+      border: 2px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .seg-btn.active-verd { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .seg-btn.active-groc { border-color: #C49B00; background: var(--yellow-soft); color: var(--charcoal); }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--charcoal); }
+    .btn-outline { background: transparent; border: 2px solid var(--green); color: var(--green); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; width: auto; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-row .btn { flex: 1; min-width: 140px; }
+
+    .live-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .live-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--ember);
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 1.3s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* SPECIAL BADGES: x2 & STREAK */
+    .double-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ember);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border: 2px solid var(--yellow);
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--charcoal);
+      color: var(--yellow);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      margin-top: 8px;
+    }
+    .mini-streak {
+      background: var(--charcoal);
+      color: var(--yellow);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    /* QUESTION PHOTO + LIGHTBOX */
+    .q-img-wrap {
+      margin: 8px 0 16px;
+      text-align: center;
+    }
+    .q-img {
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 12px;
+      border: 2px solid var(--rule);
+      object-fit: contain;
+      cursor: zoom-in;
+      background: var(--sand);
+    }
+    .wide .q-img { max-height: 310px; }
+    .img-zoom-hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(15, 22, 18, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .img-modal img {
+      max-width: 96%;
+      max-height: 84vh;
+      border-radius: 10px;
+      border: 2px solid var(--yellow);
+    }
+    .img-modal span {
+      color: #D9E2DC;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    /* TIMER & PROGRESS */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .timer-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ember);
+      min-width: 44px;
+      text-align: right;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--sand);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s linear, background-color 0.3s;
+    }
+    .progress-fill.warn { background: var(--ember); }
+
+    /* ANSWER OPTIONS */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    .wide .options-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: 2.5px solid transparent;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.08s, opacity 0.15s, border-color 0.15s;
+    }
+    .wide .opt-btn { padding: 20px; font-size: 20px; cursor: default; }
+    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-A { background: var(--green); }
+    .opt-B { background: var(--blue); }
+    .opt-C { background: #B8860B; }
+    .opt-D { background: var(--ember); }
+
+    .opt-letter {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .opt-btn.selected { border-color: var(--charcoal); box-shadow: 0 0 0 3px var(--yellow); }
+    .opt-btn.dimmed { opacity: 0.35; }
+    .opt-btn.is-correct {
+      opacity: 1 !important;
+      background: var(--green) !important;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+
+    /* FEEDBACK & REINFORCEMENT */
+    .feedback-box {
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 2px solid var(--rule);
+    }
+    .feedback-ok { background: var(--green-soft); border-color: var(--green); }
+    .feedback-ko { background: var(--ember-soft); border-color: var(--ember); }
+    .feedback-title { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+    .feedback-ok .feedback-title { color: var(--green); }
+    .feedback-ko .feedback-title { color: var(--ember); }
+
+    .reinforce {
+      background: var(--yellow-soft);
+      border-left: 5px solid var(--yellow);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    /* MINI-VALORACIÓ 10 SEGONS */
+    .rating-card {
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: left;
+    }
+    .stars-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .star-btn {
+      padding: 10px 4px;
+      border: 2px solid var(--rule);
+      border-radius: 10px;
+      background: var(--white);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .star-btn.lit {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+      color: var(--charcoal);
+    }
+
+    /* HOST LOBBY, BARS & ANIMATED PODIUM */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .lobby-grid { grid-template-columns: 1fr; } }
+    .qr-box {
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    #qrcode { display: flex; justify-content: center; margin: 10px auto 12px; }
+    .room-code {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--green);
+      background: var(--yellow-soft);
+      border-radius: 10px;
+      padding: 6px 12px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+    .roster-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-Verd { background: var(--green); }
+    .dot-Groc { background: var(--yellow); border: 1px solid #A88400; }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: end;
+      height: 170px;
+      padding: 14px 10px 6px;
+      background: var(--paper);
+      border-radius: 12px;
+      border: 1.5px solid var(--rule);
+      margin: 14px 0;
+    }
+    .bars.vf { grid-template-columns: repeat(2, 1fr); max-width: 480px; margin-left: auto; margin-right: auto; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .bar-val { font-weight: 900; font-size: 16px; }
+    .bar-rect { width: 66%; min-height: 8px; border-radius: 8px 8px 0 0; transition: height 0.4s ease; }
+    .bar-lbl { font-weight: 900; font-size: 15px; }
+
+    /* PODI ANIMAT */
+    .podium-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 14px;
+      align-items: end;
+      max-width: 780px;
+      margin: 18px auto 24px;
+      min-height: 230px;
+    }
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .podium-slot.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .podium-name { font-size: 18px; font-weight: 900; color: var(--ink); margin-bottom: 4px; word-break: break-word; }
+    .podium-pts { font-size: 13.5px; font-weight: 800; color: var(--muted); margin-bottom: 10px; }
+    .podium-pillar {
+      width: 100%;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+    }
+    .pillar-1 { height: 145px; background: linear-gradient(180deg, #F2C418, #D19F06); color: var(--charcoal); font-size: 40px; }
+    .pillar-2 { height: 105px; background: linear-gradient(180deg, #2D6A4F, #1C4D32); font-size: 32px; }
+    .pillar-3 { height: 80px;  background: linear-gradient(180deg, #3D7A99, #1E5B7A); font-size: 28px; }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* LEADERBOARD & LEAGUE */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 8px;
+      font-weight: 700;
+      border: 1px solid var(--rule);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lb-row.top1 { background: var(--yellow-soft); border-color: var(--yellow); }
+    .lb-rank {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .badge-apte { background: var(--green); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+    .badge-rep { background: var(--ember); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+
+    /* XULETA DE GUÀRDIA */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .subtab-btn {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border-radius: 99px;
+      border: 1.5px solid var(--rule);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .ref-table th {
+      background: var(--green);
+      color: #fff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ref-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    .ref-table tr:nth-child(even) td { background: var(--paper); }
+    .code-tag {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .code-tag.warn { background: var(--ember-soft); color: var(--ember); }
+    .step-list {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .step-list li { margin-bottom: 5px; }
+    .icao-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .icao-item {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icao-letter {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      background: var(--green);
+      color: var(--yellow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .big-score { font-size: 52px; font-weight: 900; line-height: 1; margin: 8px 0; }
+    .hidden { display: none !important; }
+    .err-msg {
+      background: var(--ember-soft);
+      color: var(--ember);
+      border: 1.5px solid var(--ember);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .host-q-title { font-size: 28px; font-weight: 900; margin: 8px 0 16px; line-height: 1.2; }
+    .counter-pill {
+      background: var(--charcoal);
+      color: var(--yellow);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="has-bottom-nav">
+
+  <!-- CANVAS CONFETI -->
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
+  <!-- MODAL ZOOM IMATGE PREGUNTA -->
+  <div id="imgModal" class="img-modal hidden" onclick="closeImgModal()">
+    <img id="imgModalSrc" src="" alt="Imatge ampliada" />
+    <span>Toca en qualsevol lloc per tancar</span>
+  </div>
+
+  <!-- PANTALLA DE BENVINGUDA (3 SEGONS) -->
+  <div id="splashScreen" class="splash-overlay" onclick="dismissSplash()" role="button" aria-label="Benvinguda Formacions 2027">
+    <img src="logo.png" alt="Escut ADF Sabadell 247" class="splash-logo" />
+    <div class="splash-eyebrow">Agrupació de Defensa Forestal · 247</div>
+    <div class="splash-title">Formacions 2027</div>
+    <p class="splash-sub">ADF Sabadell · Campanya Forestal</p>
+    <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+    <div class="splash-hint">Toca la pantalla per entrar</div>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="ADF 247" class="brand-logo" />
+      <span>ADF 247 · FORMACIONS 2027</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnSoundToggle" class="top-action sound-on hidden" onclick="toggleSound()">So: ON</button>
+      <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Accés Ponent</button>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 1: ACCÉS VOLUNTARI (QUIZ)                                        -->
+  <!-- ====================================================================== -->
+  <main id="viewPlayerHome" class="wrap">
+    <div id="liveBanner" class="live-banner hidden">
+      <div><span class="live-dot"></span>Sala en directe oberta: <strong id="liveBannerSession">Formació 1</strong></div>
+      <span id="liveBannerCode"></span>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Campanya Forestal 2027</div>
+      <h1>Participa des del mòbil</h1>
+      <p class="sub">Introdueix el teu nom i carnet per entrar al directe de sala o fer el test de refresc.</p>
+
+      <label class="field-lbl" for="inpName">Nom o indicatiu</label>
+      <input type="text" id="inpName" placeholder="Ex: Nom i cognom" maxlength="32" autocomplete="off" />
+
+      <label class="field-lbl">Carnet ADF</label>
+      <div class="seg-group">
+        <button type="button" id="btnCarnetVerd" class="seg-btn active-verd" onclick="selectCarnet('Verd')">Carnet Verd</button>
+        <button type="button" id="btnCarnetGroc" class="seg-btn" onclick="selectCarnet('Groc')">Carnet Groc</button>
+      </div>
+
+      <div id="playerHomeError" class="err-msg hidden"></div>
+
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <button id="btnJoinLive" class="btn btn-primary" onclick="joinLiveRoom()">Entrar al Directe (tipus Kahoot)</button>
+
+        <div style="border-top: 1px solid var(--rule); margin: 8px 0;"></div>
+
+        <label class="field-lbl" for="selStandaloneSession" style="margin-top: 2px;">O fer test per lliure / repetir refresc</label>
+        <select id="selStandaloneSession" onchange="preloadSessionQuiz(this.value)"></select>
+        <button id="btnStartStandalone" class="btn btn-outline" onclick="startStandalone()">Fer test de Refresc (al meu ritme)</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 2: VOLUNTARI EN DIRECTE                                          -->
+  <!-- ====================================================================== -->
+  <main id="viewPlayerLive" class="wrap hidden">
+    <div id="plLobby" class="card dark">
+      <div class="eyebrow">Connectat a la sala</div>
+      <h1 id="plLobbySession">Formació 1</h1>
+      <p class="sub">Ja ets dins com a <strong id="plLobbyName"></strong>. Mira el projector: quan el ponent comenci, les preguntes apareixeran aquí automàticament.</p>
+      <button class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.35);" onclick="leaveLiveToHome()">Sortir</button>
+    </div>
+
+    <div id="plQuestion" class="card hidden">
+      <div class="timer-row">
+        <span id="plQCounter" class="eyebrow" style="margin:0;">Pregunta 1 / 15</span>
+        <span id="plTimer" class="timer-num">20s</span>
+      </div>
+      <div class="progress-track"><div id="plTimerBar" class="progress-fill" style="width:100%;"></div></div>
+      <div id="plDoubleBadge" class="double-banner hidden">Pregunta Final · Punts x2</div>
+      <h2 id="plQText"></h2>
+      <div id="plImgWrap" class="q-img-wrap hidden">
+        <img id="plQImg" class="q-img" src="" alt="Imatge pregunta" onclick="openImgModal(this.src)" />
+        <div class="img-zoom-hint">Toca la imatge per ampliar</div>
+      </div>
+      <div id="plOptions" class="options-grid"></div>
+      <div id="plLockedMsg" class="reinforce hidden" style="text-align:center; margin-top:16px;">
+        Resposta enviada. Esperant la resta...
+      </div>
+    </div>
+
+    <div id="plReveal" class="card hidden">
+      <div id="plFeedbackBox" class="feedback-box">
+        <div id="plFeedbackTitle" class="feedback-title"></div>
+        <div id="plFeedbackSub" style="font-weight:700; font-size:15px;"></div>
+        <div id="plStreakPill" class="streak-pill hidden"></div>
+      </div>
+      <div class="reinforce" id="plExplanation"></div>
+      <p class="sub" style="text-align:center; margin-top:16px; margin-bottom:0;">Esperant la següent pregunta del ponent...</p>
+    </div>
+
+    <div id="plFinal" class="card hidden" style="text-align:center;">
+      <div class="eyebrow">Sessió completada</div>
+      <h2 id="plFinalName"></h2>
+      <div id="plFinalGrade" class="big-score"></div>
+      <div id="plFinalStats" style="font-weight:700; color:var(--muted); margin-bottom:14px;"></div>
+      <div id="plFinalBadge" style="margin-bottom:14px;"></div>
+      <p class="sub" style="margin-bottom:10px;">Resultat registrat automàticament al full de control de l'ADF Sabadell.</p>
+
+      <!-- Mini-valoració 10s (Directe) -->
+      <div id="plRatingCard" class="rating-card">
+        <div class="eyebrow" style="margin-bottom:4px;">Mini-valoració (10 segons)</div>
+        <div style="font-weight:800; font-size:15px;">Com ha anat la formació d'avui?</div>
+        <div class="stars-row" id="plStars">
+          <button type="button" class="star-btn" onclick="setRating('pl', 1)">1</button>
+          <button type="button" class="star-btn" onclick="setRating('pl', 2)">2</button>
+          <button type="button" class="star-btn" onclick="setRating('pl', 3)">3</button>
+          <button type="button" class="star-btn" onclick="setRating('pl', 4)">4</button>
+          <button type="button" class="star-btn" onclick="setRating('pl', 5)">5</button>
+        </div>
+        <input type="text" id="plRatingComment" placeholder="Algun dubte que hagi quedat fluix? (opcional)" maxlength="300" />
+        <button id="btnPlSendRating" class="btn btn-primary" style="margin-top:10px;" onclick="sendRating('pl', 'Directe')">Enviar valoració</button>
+        <div id="plRatingMsg" style="font-size:13px; font-weight:800; color:var(--green); margin-top:8px;" class="hidden"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-yellow" onclick="switchFromFinalToRetry()">Repetir en Mode Refresc</button>
+        <button class="btn btn-outline" onclick="leaveLiveToHome()">Inici</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 3: MODE REFRESC (AUTÒNOM)                                        -->
+  <!-- ====================================================================== -->
+  <main id="viewStandalone" class="wrap hidden">
+    <div id="saCard" class="card">
+      <div class="timer-row">
+        <span id="saCounter" class="eyebrow" style="margin:0;">Pregunta 1 / 15</span>
+        <span id="saScoreLive" style="font-weight:800; color:var(--green);">0 encerts</span>
+      </div>
+      <div class="progress-track"><div id="saProgress" class="progress-fill" style="width:0%;"></div></div>
+      <div id="saDoubleBadge" class="double-banner hidden">Pregunta Final · Punts x2</div>
+      <h2 id="saQText"></h2>
+      <div id="saImgWrap" class="q-img-wrap hidden">
+        <img id="saQImg" class="q-img" src="" alt="Imatge pregunta" onclick="openImgModal(this.src)" />
+        <div class="img-zoom-hint">Toca la imatge per ampliar</div>
+      </div>
+      <div id="saOptions" class="options-grid"></div>
+      <div id="saFeedback" class="hidden" style="margin-top:16px;">
+        <div id="saFeedbackBox" class="feedback-box">
+          <div id="saFeedbackTitle" class="feedback-title"></div>
+          <div id="saFeedbackSub" style="font-weight:700;"></div>
+          <div id="saStreakPill" class="streak-pill hidden"></div>
+        </div>
+        <div id="saExplanation" class="reinforce"></div>
+        <button id="btnSaNext" class="btn btn-primary" style="margin-top:14px;" onclick="nextStandaloneQ()">Següent pregunta</button>
+      </div>
+    </div>
+
+    <div id="saFinal" class="card hidden" style="text-align:center;">
+      <div class="eyebrow">Resultat Mode Refresc</div>
+      <h2 id="saFinalTitle"></h2>
+      <div id="saFinalGrade" class="big-score"></div>
+      <div id="saFinalStats" style="font-weight:700; color:var(--muted); margin-bottom:14px;"></div>
+      <div id="saFinalBadge" style="margin-bottom:14px;"></div>
+      <p id="saSaveStatus" class="sub">Guardant resultat al Google Sheet...</p>
+
+      <!-- Mini-valoració 10s (Refresc) -->
+      <div id="saRatingCard" class="rating-card">
+        <div class="eyebrow" style="margin-bottom:4px;">Mini-valoració (10 segons)</div>
+        <div style="font-weight:800; font-size:15px;">T'ha servit aquest test de refresc?</div>
+        <div class="stars-row" id="saStars">
+          <button type="button" class="star-btn" onclick="setRating('sa', 1)">1</button>
+          <button type="button" class="star-btn" onclick="setRating('sa', 2)">2</button>
+          <button type="button" class="star-btn" onclick="setRating('sa', 3)">3</button>
+          <button type="button" class="star-btn" onclick="setRating('sa', 4)">4</button>
+          <button type="button" class="star-btn" onclick="setRating('sa', 5)">5</button>
+        </div>
+        <input type="text" id="saRatingComment" placeholder="Algun dubte o tema a reforçar? (opcional)" maxlength="300" />
+        <button id="btnSaSendRating" class="btn btn-primary" style="margin-top:10px;" onclick="sendRating('sa', 'Refresc')">Enviar valoració</button>
+        <div id="saRatingMsg" style="font-size:13px; font-weight:800; color:var(--green); margin-top:8px;" class="hidden"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-yellow" onclick="startStandalone()">Tornar a fer el test</button>
+        <button class="btn btn-outline" onclick="backToHome()">Tornar a l'inici</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 4: LLIGA FORMACIONS 2027                                         -->
+  <!-- ====================================================================== -->
+  <main id="viewLeague" class="wrap hidden">
+    <div class="card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow">Campanya 2027 · F1 a F6</div>
+          <h1 style="margin:0;">Lliga Formacions 2027</h1>
+        </div>
+        <button id="btnReloadLeague" class="btn btn-outline btn-sm" onclick="loadLeague(true)">Actualitzar</button>
+      </div>
+      <p class="sub" style="margin-top:8px;">Es comptabilitza el millor resultat de cada voluntari per sessió (Directe o Refresc).</p>
+
+      <label class="field-lbl" for="selLeagueFilter" style="margin-top:6px;">Classificació</label>
+      <select id="selLeagueFilter" onchange="renderLeagueList()"></select>
+
+      <div id="leagueContainer" style="margin-top:16px;">
+        <p class="sub">Carregant classificació...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 5: XULETA DE GUÀRDIA (100% OFFLINE · 0 MS)                       -->
+  <!-- ====================================================================== -->
+  <main id="viewCheatsheet" class="wrap hidden">
+    <div class="card" style="padding-bottom:14px;">
+      <div class="eyebrow">Consulta ràpida · Disponible sense cobertura</div>
+      <h1 style="margin-bottom:12px;">Xuleta de guàrdia</h1>
+
+      <div class="subtabs">
+        <button type="button" id="xtTabRadio" class="subtab-btn active" onclick="showXuletaTab('radio')">Ràdio i Canals</button>
+        <button type="button" id="xtTabIcao" class="subtab-btn" onclick="showXuletaTab('icao')">Alfabet i Vocabulari</button>
+        <button type="button" id="xtTabProto" class="subtab-btn" onclick="showXuletaTab('proto')">Protocols Guàrdia</button>
+        <button type="button" id="xtTabBomba" class="subtab-btn" onclick="showXuletaTab('bomba')">Bomba, Hidrant i Seguretat</button>
+      </div>
+
+      <!-- SUBTAB 1: RÀDIO I CANALS -->
+      <div id="xtPanel_radio">
+        <div class="live-banner" style="margin-bottom:12px;">
+          <span>Indicatiu ADF Sabadell: <strong class="code-tag">L247</strong></span>
+          <span>Control Vallès: <strong class="code-tag">L516</strong> · Alta <strong class="code-tag">C16 (150 MHz)</strong></span>
+        </div>
+
+        <h3>Canals 150 MHz</h3>
+        <table class="ref-table">
+          <thead><tr><th style="width:95px;">Canal</th><th>Servei / Repetidor</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code-tag">SBD 1 / 2</span></td><td>Repetidors Sabadell 1 i 2</td></tr>
+            <tr><td><span class="code-tag">1 – 4</span></td><td>Directe 1, 2, 3 i 4</td></tr>
+            <tr><td><span class="code-tag">5</span></td><td>Repetidor Mòbil</td></tr>
+            <tr><td><span class="code-tag">6</span></td><td>Repetidor d'en Ros</td></tr>
+            <tr><td><span class="code-tag">7</span></td><td>Ullastrell / Directe</td></tr>
+            <tr><td><span class="code-tag">8</span></td><td>Repetidor d'en Segarra (MiR)</td></tr>
+            <tr><td><span class="code-tag">9</span></td><td>Repetidor El Farell 3</td></tr>
+            <tr><td><span class="code-tag">11</span></td><td>Repetidor Puig Rodó</td></tr>
+            <tr><td><span class="code-tag">13</span></td><td>Repetidor Castellar del Vallès</td></tr>
+            <tr><td><span class="code-tag">14</span></td><td>Repetidor Roca Centella</td></tr>
+            <tr><td><span class="code-tag">15</span></td><td>Repetidor El Farell</td></tr>
+            <tr><td><span class="code-tag warn">16</span></td><td><strong>Repetidor La Mata (Control Vallès)</strong></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Canals 80 MHz</h3>
+        <table class="ref-table">
+          <thead><tr><th style="width:95px;">Canal</th><th>Servei</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code-tag">1</span></td><td>Directe</td></tr>
+            <tr><td><span class="code-tag">2</span></td><td>Repetidor Can Ros</td></tr>
+            <tr><td><span class="code-tag">6</span></td><td>Repetidor La Mata</td></tr>
+            <tr><td><span class="code-tag">7</span></td><td>Repetidor El Farell</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Control ràdio (0/5 a 5/5)</h3>
+        <table class="ref-table">
+          <thead><tr><th style="width:72px;">Codi</th><th>Claredat / Intensitat</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code-tag warn">0/5</span></td><td>Sense senyal</td></tr>
+            <tr><td><span class="code-tag">1/5</span></td><td>Molt distorsionada / Poc perceptible</td></tr>
+            <tr><td><span class="code-tag">2/5</span></td><td>Distorsionada / Molt dèbil</td></tr>
+            <tr><td><span class="code-tag">3/5</span></td><td>Poc clara / Dèbil</td></tr>
+            <tr><td><span class="code-tag">4/5</span></td><td>Nítida / Acceptable</td></tr>
+            <tr><td><span class="code-tag">5/5</span></td><td>Molt nítida / Molt forta</td></tr>
+          </tbody>
+        </table>
+
+        <div class="reinforce">
+          <strong>Pautes d'or:</strong> Polsa PTT i espera <strong>2 segons</strong> abans de parlar · Missatges curts (&lt;20 s) · Qui comença la comunicació la tanca (<em>Rebut i fi</em>) · Parlar de vos o vostè.
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: ALFABET I VOCABULARI -->
+      <div id="xtPanel_icao" class="hidden">
+        <h3>Alfabet aeronàutic (ICAO)</h3>
+        <div class="icao-grid">
+          <div class="icao-item"><span class="icao-letter">A</span>Alfa</div>
+          <div class="icao-item"><span class="icao-letter">N</span>November</div>
+          <div class="icao-item"><span class="icao-letter">B</span>Bravo</div>
+          <div class="icao-item"><span class="icao-letter">O</span>Oscar</div>
+          <div class="icao-item"><span class="icao-letter">C</span>Charlie</div>
+          <div class="icao-item"><span class="icao-letter">P</span>Papa</div>
+          <div class="icao-item"><span class="icao-letter">D</span>Delta</div>
+          <div class="icao-item"><span class="icao-letter">Q</span>Quebec</div>
+          <div class="icao-item"><span class="icao-letter">E</span>Echo</div>
+          <div class="icao-item"><span class="icao-letter">R</span>Romeo</div>
+          <div class="icao-item"><span class="icao-letter">F</span>Foxtrot</div>
+          <div class="icao-item"><span class="icao-letter">S</span>Sierra</div>
+          <div class="icao-item"><span class="icao-letter">G</span>Golf</div>
+          <div class="icao-item"><span class="icao-letter">T</span>Tango</div>
+          <div class="icao-item"><span class="icao-letter">H</span>Hotel</div>
+          <div class="icao-item"><span class="icao-letter">U</span>Uniform</div>
+          <div class="icao-item"><span class="icao-letter">I</span>India</div>
+          <div class="icao-item"><span class="icao-letter">V</span>Victor</div>
+          <div class="icao-item"><span class="icao-letter">J</span>Juliet</div>
+          <div class="icao-item"><span class="icao-letter">W</span>Whiskey</div>
+          <div class="icao-item"><span class="icao-letter">K</span>Kilo</div>
+          <div class="icao-item"><span class="icao-letter">X</span>X-Ray</div>
+          <div class="icao-item"><span class="icao-letter">L</span>Lima</div>
+          <div class="icao-item"><span class="icao-letter">Y</span>Yankee</div>
+          <div class="icao-item"><span class="icao-letter">M</span>Mike</div>
+          <div class="icao-item"><span class="icao-letter">Z</span>Zulu</div>
+        </div>
+
+        <h3>Vocabulari bàsic de ràdio</h3>
+        <table class="ref-table">
+          <thead><tr><th>Paraula</th><th>Significat</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AQUÍ / PER</strong></td><td>Identificació de persona o vehicle</td></tr>
+            <tr><td><strong>CANVI</strong></td><td>Fi del torn; pas a l'altre</td></tr>
+            <tr><td><strong>ENDAVANT</strong></td><td>Llest per rebre el missatge</td></tr>
+            <tr><td><strong>REBUT / REBUT I FI</strong></td><td>Missatge comprès / Fi de conversa</td></tr>
+            <tr><td><strong>INTERROGAR / SOL·LICITAR</strong></td><td>Preguntar / Demanar</td></tr>
+            <tr><td><strong>REPETEIXI / CORREGIR</strong></td><td>Repetir missatge / Esmenar dada</td></tr>
+            <tr><td><strong>SILENCI RÀDIO</strong></td><td>Prohibició d'emetre fins a <em>Fi de silenci</em></td></tr>
+            <tr><td><strong>VIA BAIXA</strong></td><td>Petició de trucada per telèfon mòbil</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SUBTAB 3: PROTOCOLS DE GUÀRDIA -->
+      <div id="xtPanel_proto" class="hidden">
+        <h3>Inici de servei (4 passos)</h3>
+        <ol class="step-list">
+          <li><strong>Comprovació EPIs i vehicle:</strong> Roba, botes, casc, guants, mascareta, documentació + <strong>aigua de boca obligatòria</strong>. Engegada vehicle i bomba, combustible, dipòsit ple, eines manuals i farmaciola.</li>
+          <li><strong>Establir rols i Responsable de Guàrdia:</strong> Conductor/a, Comunicacions, Bomba, Punta i Segon de llança.</li>
+          <li><strong>Activació de recursos:</strong>
+            <br/>1r Formulari per cada vehicle · 2n Alta pel Grup d'Intervenció · 3r Alta a <strong>Controladf.cat</strong> + avís per <strong>150 MHz Canal 16</strong> (Control Vallès) · 4t Activar localització del vehicle (pantalla mapa oberta).</li>
+          <li><strong>TETRA (RESCAT):</strong> Només Caps Operatius / Caps de Colla. Si no hi ha Caps, el terminal no surt de guàrdia.</li>
+        </ol>
+
+        <div class="reinforce" style="margin-bottom:14px;">
+          <strong>Rols incompatibles en intervenció:</strong><br/>
+          · Conductor NO pot ser responsable de comunicacions.<br/>
+          · Responsable de guàrdia NO pot ser punta de llança.<br/>
+          · Punta de llança NO pot portar la bomba.
+        </div>
+
+        <h3>Guàrdies segons Pla Alfa</h3>
+        <table class="ref-table">
+          <thead><tr><th style="width:82px;">Nivell</th><th>Operativa habitual ADF Sabadell</th></tr></thead>
+          <tbody>
+            <tr><td><span class="code-tag">Alfa 0</span></td><td>Retén</td></tr>
+            <tr><td><span class="code-tag">Alfa 1</span></td><td>16:00–20:00 h · Vigilància estàtica punt alt o base</td></tr>
+            <tr><td><span class="code-tag">Alfa 2</span></td><td>Matí 12–16 h · Tarda 16–20:30 h · Mòbil / estàtica</td></tr>
+            <tr><td><span class="code-tag warn">Alfa 3</span></td><td>Matí 12–16 h · Tarda 16–21:00 h · Mòbil / estàtica</td></tr>
+            <tr><td><span class="code-tag warn">Alfa 4</span></td><td>Matí 12–16 h · Tarda 16–21:30 h · Sense pistes / tancament accessos</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Fi de servei</h3>
+        <ol class="step-list">
+          <li>Posar a punt vehicle: combustible (targeta <strong>Solred / Ajuntament</strong>), bidons i barreja, mànegues enrotllades, eines netes, dipòsits d'aigua plens i neteja.</li>
+          <li>Baixa a Control Vallès (ràdio + app Controladf.cat + informe).</li>
+          <li>Baixa al Grup d'Intervenció (sense novetats o incidències) + Formulari de vehicle.</li>
+        </ol>
+      </div>
+
+      <!-- SUBTAB 4: BOMBA, HIDRANT I SEGURETAT -->
+      <div id="xtPanel_bomba" class="hidden">
+        <h3>Engegada de motobomba (8 passos)</h3>
+        <ol class="step-list">
+          <li>Comprovar que la bomba <strong>no té pressió</strong>.</li>
+          <li>Comprovar nivell de combustible.</li>
+          <li>Obrir la clau de pas del combustible.</li>
+          <li>Posar l'<em>starter</em> (no sempre cal en calent).</li>
+          <li>Donar una mica de gas.</li>
+          <li>Girar el contacte (millor amb el <strong>vehicle en marxa</strong>).</li>
+          <li>Un cop engegada, treure l'<em>starter</em> i donar més gas.</li>
+          <li>Regular la pressió segons demani el punta de llança. <em>Si no engega, NO insistir infinitament!</em></li>
+        </ol>
+
+        <h3>Hidrant aigua regenerada EDAR Sant Pau de Riu-sec</h3>
+        <ol class="step-list">
+          <li>Connectar el vehicle a l'hidrant (<strong>no cal purgar-lo</strong>).</li>
+          <li>Utilitzar la <strong>clau imant</strong> del vehicle per activar el comptador.</li>
+          <li>Introduir el codi indicat a la clau.</li>
+          <li>Indicar el volum d'aigua desitjat.</li>
+          <li>Obrir la clau de pas de l'hidrant.</li>
+          <li>Si cal aturar d'emergència, prémer la <strong>pera d'emergència</strong> del comptador. <em>Cada vehicle té la seva clau: no barrejar-les!</em></li>
+        </ol>
+
+        <h3>Seguretat, Regla 30-30-30 i LACES / OCEL</h3>
+        <table class="ref-table">
+          <tbody>
+            <tr><td><span class="code-tag warn">30-30-30</span></td><td>Humitat &lt; 30% · Temp. &gt; 30 ºC · Vent &gt; 30 km/h (gran intensitat)</td></tr>
+            <tr><td><span class="code-tag">L / O</span></td><td><strong>Lookout / Observació:</strong> guaita pendent del foc i canvis</td></tr>
+            <tr><td><span class="code-tag">A</span></td><td><strong>Anchor Point:</strong> punt d'ancoratge segur (cua / zona cremada)</td></tr>
+            <tr><td><span class="code-tag">C</span></td><td><strong>Comunicació:</strong> clara, concisa i confirmada amb tot l'equip</td></tr>
+            <tr><td><span class="code-tag">E</span></td><td><strong>Escape Route:</strong> ruta d'escapament coneguda per tothom</td></tr>
+            <tr><td><span class="code-tag">S / L</span></td><td><strong>Safety Zone / Lloc segur:</strong> àrea lliure de combustible</td></tr>
+          </tbody>
+        </table>
+
+        <div class="reinforce">
+          <strong>Premissa innegociable:</strong> «Si no veig que el material funciona o no em sento segur, no entro.» Distància mínima eines manuals: <strong>3 metres</strong> · Prohibit suavitzant a la roba ignífuga.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 6: PONENT / PROJECTOR                                            -->
+  <!-- ====================================================================== -->
+  <main id="viewAdminPin" class="wrap hidden">
+    <div class="card">
+      <div class="eyebrow">Control de Sala</div>
+      <h1>Accés Ponent / Projector</h1>
+      <p class="sub">Introdueix el PIN de comandament per obrir la sala i controlar el quiz en directe.</p>
+      <label class="field-lbl" for="inpPin">PIN Ponent</label>
+      <input type="password" id="inpPin" inputmode="numeric" placeholder="PIN de comandament" />
+      <div id="adminPinErr" class="err-msg hidden"></div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button id="btnAdminPin" class="btn btn-primary" onclick="submitAdminPin()">Entrar</button>
+        <button class="btn btn-outline" onclick="backToHome()">Tornar</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="viewAdmin" class="wrap wide hidden">
+    <div id="admSetup" class="card">
+      <div class="eyebrow">Panell de Ponent · ADF Sabadell 247</div>
+      <h1>Crear sala de Quiz en directe</h1>
+      <p class="sub">Tria la sessió del Google Sheet (pestanya «Preguntes») i obre la sala per projectar el QR.</p>
+      <div style="max-width:440px;">
+        <label class="field-lbl" for="selAdminSession">Sessió de formació</label>
+        <select id="selAdminSession"></select>
+        <button id="btnCreateRoom" class="btn btn-primary" style="margin-top:14px;" onclick="createLiveRoom()">Obrir sala i mostrar QR</button>
+      </div>
+    </div>
+
+    <div id="admLobby" class="hidden">
+      <div class="lobby-grid">
+        <div class="qr-box">
+          <div class="eyebrow">Escaneja amb el mòbil</div>
+          <div id="qrcode"></div>
+          <div style="font-size:12px; font-weight:700; color:var(--muted);">CODI DE SALA</div>
+          <div id="admRoomCode" class="room-code">----</div>
+          <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--green); word-break:break-all;" id="admUrlText"></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div class="eyebrow" id="admLobbySession">Formació 1</div>
+              <h1 style="margin:0;">Voluntaris connectats (<span id="admPlayerCount">0</span>)</h1>
+            </div>
+            <div class="btn-row" style="flex:0 0 auto;">
+              <button id="btnAdmStart" class="btn btn-primary" onclick="adminNext()" style="min-width:190px;">Començar Quiz</button>
+              <button class="btn btn-outline" onclick="closeRoom(true)" style="min-width:110px;">Tancar sala</button>
+            </div>
+          </div>
+          <div id="admRoster" class="roster-chips">
+            <p class="sub" style="margin-top:14px;">Esperant que els voluntaris escanegin el QR...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admQuestion" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <span id="admQBadge" class="eyebrow" style="margin:0; font-size:14px;">Pregunta 1 / 15</span>
+        <span id="admAnsCounter" class="counter-pill">0 / 0 respostes</span>
+        <span id="admTimer" class="timer-num" style="font-size:32px;">20s</span>
+      </div>
+      <div class="progress-track" style="margin-top:10px;"><div id="admTimerBar" class="progress-fill" style="width:100%;"></div></div>
+      <div id="admDoubleBadge" class="double-banner hidden">Pregunta Final · Punts x2</div>
+      <div id="admQText" class="host-q-title"></div>
+      <div id="admImgWrap" class="q-img-wrap hidden">
+        <img id="admQImg" class="q-img" src="" alt="Imatge pregunta" onclick="openImgModal(this.src)" />
+      </div>
+      <div id="admOptions" class="options-grid"></div>
+      <div style="margin-top:20px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" style="max-width:240px;" onclick="closeRoom(true)">Reiniciar / Tancar sala</button>
+        <button id="btnAdmReveal" class="btn btn-yellow" style="max-width:280px;" onclick="adminReveal()">Mostrar resultat ara</button>
+      </div>
+    </div>
+
+    <div id="admReveal" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div class="eyebrow" id="admRevBadge">Resultat Pregunta 1 / 15</div>
+          <h2 id="admRevTitle" style="margin:0;"></h2>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto;">
+          <button class="btn btn-outline" style="min-width:150px;" onclick="closeRoom(true)">Reiniciar sala</button>
+          <button id="btnAdmNext" class="btn btn-primary" style="min-width:210px;" onclick="adminNext()">Següent pregunta</button>
+        </div>
+      </div>
+
+      <div id="admBars" class="bars"></div>
+
+      <div class="reinforce" style="font-size:18px;">
+        <strong id="admCorrectLine" style="color:var(--green); display:block; margin-bottom:4px;"></strong>
+        <span id="admExpLine"></span>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="eyebrow">Top 5 provisional</div>
+        <div id="admTop5"></div>
+      </div>
+    </div>
+
+    <div id="admFinal" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <div class="eyebrow">Formació completada · Guardat al Google Sheet</div>
+          <h1 style="margin:0;" id="admFinalTitle">Podi i Classificació Final</h1>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto;">
+          <button id="btnCopyWa" class="btn btn-yellow" style="min-width:220px;" onclick="copyWhatsAppSummary()">Copiar resum WhatsApp</button>
+          <button class="btn btn-outline" style="min-width:140px;" onclick="closeRoom(false)">Tancar sala</button>
+        </div>
+      </div>
+
+      <!-- PODI ANIMAT 3r -> 2n -> 1r -->
+      <div id="admPodiumStage" class="podium-stage hidden">
+        <div id="podSlot2" class="podium-slot">
+          <div id="podName2" class="podium-name">-</div>
+          <div id="podPts2" class="podium-pts"></div>
+          <div class="podium-pillar pillar-2">2n</div>
+        </div>
+        <div id="podSlot1" class="podium-slot">
+          <div id="podName1" class="podium-name">-</div>
+          <div id="podPts1" class="podium-pts"></div>
+          <div class="podium-pillar pillar-1">1r</div>
+        </div>
+        <div id="podSlot3" class="podium-slot">
+          <div id="podName3" class="podium-name">-</div>
+          <div id="podPts3" class="podium-pts"></div>
+          <div class="podium-pillar pillar-3">3r</div>
+        </div>
+      </div>
+
+      <div id="admSummaryPill" class="live-banner" style="font-size:15.5px;"></div>
+      <div id="admFullLb"></div>
+    </div>
+  </main>
+
+  <!-- BARRA DE NAVEGACIÓ INFERIOR (VOLUNTARI) -->
+  <nav id="bottomNav" class="bottom-nav" aria-label="Navegació principal">
+    <button type="button" id="navQuiz" class="nav-btn active" onclick="switchBottomTab('quiz')">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Quiz</span>
+    </button>
+    <button type="button" id="navLeague" class="nav-btn" onclick="switchBottomTab('league')">
+      <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Lliga 2027</span>
+    </button>
+    <button type="button" id="navXuleta" class="nav-btn" onclick="switchBottomTab('xuleta')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Xuleta</span>
+    </button>
+  </nav>
+
+  <script>
+    /* ========================================================================
+     * CONFIGURACIÓ API (GOOGLE APPS SCRIPT DEL VOSTRE GOOGLE SHEET)
+     * ======================================================================== */
+    var API_URL = "https://script.google.com/macros/s/AKfycbxAS5MZMUkgv64bhhxkUmtD5lxSyvrxnajdkGBkwXSqVfQhTHFV2UrFB8Vn7ymmsE0/exec";
+    var PUBLIC_APP_URL = window.location.origin + window.location.pathname;
+    var URL_PARAMS = new URLSearchParams(window.location.search);
+    var INITIAL_MODE = URL_PARAMS.get('mode') === 'admin' ? 'admin' : 'player';
+
+    var PLAYER_ID = localStorage.getItem('adf247_pid');
+    if (!PLAYER_ID) {
+      PLAYER_ID = 'P' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('adf247_pid', PLAYER_ID);
+    }
+
+    var state = {
+      playerName: '',
+      carnet: localStorage.getItem('adf247_carnet') || 'Verd',
+      sessions: ['Formació 1'],
+      adminPin: '',
+      soundOn: true,
+      lastBeepSec: -1,
+      liveGameId: null,
+      liveSessionName: 'Formació 1',
+      liveQIdx: -1,
+      livePhase: null,
+      myAnsweredQ: -1,
+      myChoice: null,
+      pollTimer: null,
+      tickTimer: null,
+      pollGen: 0,
+      adminBusy: false,
+      preloadedQuizzes: {},
+      qEndsAtClient: 0,
+      qDurationMs: 20000,
+      autoRevealFired: false,
+      lastFinalState: null,
+      podiumAnimatedForGame: null,
+      // Mode Refresc
+      saSession: 'Formació 1',
+      saQuestions: [],
+      saIdx: 0,
+      saCorrect: 0,
+      saScore: 0,
+      saStreak: 0,
+      // Valoracions
+      ratings: { pl: 0, sa: 0 },
+      // Lliga 2027
+      leagueData: null
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    /* ========================================================================
+     * MOTOR DE SONS NATIU (WEB AUDIO API — ZERO ARXIUS EXTERNS)
+     * ======================================================================== */
+    var audioCtx = null;
+    function getAudioCtx() {
+      if (!state.soundOn) return null;
+      try {
+        if (!audioCtx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+
+    function playTone(freq, durationSec, type, vol, delaySec) {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var t0 = ctx.currentTime + (delaySec || 0);
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(vol || 0.14, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + durationSec);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + durationSec + 0.02);
+      } catch (e) {}
+    }
+
+    function sfxTick(urgent) {
+      playTone(urgent ? 980 : 660, 0.09, 'triangle', 0.14, 0);
+    }
+    function sfxReveal() {
+      playTone(523.25, 0.14, 'sine', 0.14, 0);
+      playTone(659.25, 0.22, 'sine', 0.16, 0.11);
+    }
+    function sfxPodium(place) {
+      if (place === 3) {
+        playTone(392.0, 0.18, 'triangle', 0.14, 0);
+      } else if (place === 2) {
+        playTone(493.88, 0.20, 'triangle', 0.15, 0);
+      } else if (place === 1) {
+        playTone(523.25, 0.16, 'triangle', 0.16, 0);
+        playTone(659.25, 0.16, 'triangle', 0.16, 0.13);
+        playTone(783.99, 0.18, 'triangle', 0.17, 0.26);
+        playTone(1046.5, 0.45, 'triangle', 0.20, 0.40);
+      }
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      var btn = $('btnSoundToggle');
+      btn.textContent = state.soundOn ? 'So: ON' : 'So: OFF';
+      btn.className = 'top-action' + (state.soundOn ? ' sound-on' : '');
+      if (state.soundOn) playTone(740, 0.08, 'sine', 0.1, 0);
+    }
+
+    /* ========================================================================
+     * CONFETI LLEUGER PER AL PODI FINAL
+     * ======================================================================== */
+    function launchConfetti() {
+      var canvas = $('confettiCanvas');
+      if (!canvas) return;
+      canvas.classList.remove('hidden');
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width = window.innerWidth;
+      var H = canvas.height = window.innerHeight;
+      var colors = ['#F2C418', '#1C4D32', '#C94022', '#FAF7EC', '#1E5B7A'];
+      var pieces = [];
+      for (var i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * W,
+          y: -20 - Math.random() * H * 0.4,
+          r: 5 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10,
+          col: colors[i % colors.length]
+        });
+      }
+      var frames = 0;
+      function draw() {
+        frames++;
+        ctx.clearRect(0, 0, W, H);
+        var alive = false;
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.rot += p.vrot;
+          if (p.y < H + 30) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.restore();
+        }
+        if (alive && frames < 190) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, W, H);
+          canvas.classList.add('hidden');
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* ========================================================================
+     * CLIENT API (CORS-SAFE AMB GOOGLE APPS SCRIPT)
+     * ======================================================================== */
+    async function apiGet(action, params) {
+      var qs = new URLSearchParams(params || {});
+      qs.set('action', action);
+      qs.set('_t', String(Date.now()));
+      var res = await fetch(API_URL + '?' + qs.toString(), { method: 'GET', redirect: 'follow' });
+      var data = await res.json();
+      if (data && data.ok === false && data.error) throw new Error(data.error);
+      return data;
+    }
+
+    async function apiPost(action, payload) {
+      var body = Object.assign({ action: action }, payload || {});
+      var res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      var data = await res.json();
+      if (data && data.ok === false && data.error) throw new Error(data.error);
+      return data;
+    }
+
+    /* ========================================================================
+     * NAVEGACIÓ I UTILITATS
+     * ======================================================================== */
+    function showOnly(viewId) {
+      var all = ['viewPlayerHome', 'viewPlayerLive', 'viewStandalone', 'viewLeague', 'viewCheatsheet', 'viewAdminPin', 'viewAdmin'];
+      all.forEach(function(v) { $(v).classList.add('hidden'); });
+      $(viewId).classList.remove('hidden');
+
+      var showNav = (viewId === 'viewPlayerHome' || viewId === 'viewLeague' || viewId === 'viewCheatsheet');
+      $('bottomNav').classList.toggle('hidden', !showNav);
+      document.body.classList.toggle('has-bottom-nav', showNav);
+
+      var isAdminView = (viewId === 'viewAdmin');
+      $('btnSoundToggle').classList.toggle('hidden', !isAdminView);
+    }
+
+    function switchBottomTab(tab) {
+      tapFeedback();
+      stopTimers();
+      $('navQuiz').classList.toggle('active', tab === 'quiz');
+      $('navLeague').classList.toggle('active', tab === 'league');
+      $('navXuleta').classList.toggle('active', tab === 'xuleta');
+
+      if (tab === 'quiz') {
+        $('inpName').value = '';
+        state.playerName = '';
+        showOnly('viewPlayerHome');
+        apiGet('getBootInfo').then(updateLiveBanner).catch(function() {});
+      } else if (tab === 'league') {
+        showOnly('viewLeague');
+        loadLeague(false);
+      } else if (tab === 'xuleta') {
+        showOnly('viewCheatsheet');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showXuletaTab(name) {
+      tapFeedback();
+      var map = { radio: 'xtTabRadio', icao: 'xtTabIcao', proto: 'xtTabProto', bomba: 'xtTabBomba' };
+      ['radio', 'icao', 'proto', 'bomba'].forEach(function(k) {
+        $(map[k]).classList.toggle('active', k === name);
+        $('xtPanel_' + k).classList.toggle('hidden', k !== name);
+      });
+    }
+
+    function openImgModal(src) {
+      if (!src) return;
+      $('imgModalSrc').src = src;
+      $('imgModal').classList.remove('hidden');
+    }
+    function closeImgModal() {
+      $('imgModal').classList.add('hidden');
+      $('imgModalSrc').src = '';
+    }
+
+    function renderQuestionImage(wrapId, imgId, url) {
+      var wrap = $(wrapId);
+      var img = $(imgId);
+      if (url && url.trim()) {
+        img.src = url.trim();
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function stopTimers() {
+      state.pollGen++;
+      if (state.pollTimer) { clearTimeout(state.pollTimer); state.pollTimer = null; }
+      if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+    }
+
+    function tapFeedback() {
+      try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+    }
+
+    function setBtnBusy(id, busy, busyText, idleText) {
+      var el = $(id);
+      if (!el) return;
+      el.disabled = !!busy;
+      if (busy && busyText) el.textContent = busyText;
+      else if (!busy && idleText) el.textContent = idleText;
+    }
+
+    function preloadSessionQuiz(sessName) {
+      if (!sessName || state.preloadedQuizzes[sessName]) return;
+      apiGet('getStandaloneQuiz', { session: sessName })
+        .then(function(res) {
+          if (res && res.questions && res.questions.length) {
+            state.preloadedQuizzes[sessName] = res.questions;
+          }
+        })
+        .catch(function() {});
+    }
+
+    function selectCarnet(c) {
+      state.carnet = c;
+      localStorage.setItem('adf247_carnet', c);
+      $('btnCarnetVerd').className = 'seg-btn' + (c === 'Verd' ? ' active-verd' : '');
+      $('btnCarnetGroc').className = 'seg-btn' + (c === 'Groc' ? ' active-groc' : '');
+    }
+
+    async function initApp() {
+      localStorage.removeItem('adf247_name');
+      $('inpName').value = '';
+      state.playerName = '';
+      selectCarnet(state.carnet);
+
+      if (INITIAL_MODE === 'admin') {
+        showOnly('viewAdminPin');
+      } else {
+        showOnly('viewPlayerHome');
+      }
+
+      try {
+        var info = await apiGet('getBootInfo');
+        state.sessions = info.sessions || ['Formació 1'];
+        populateSelect('selStandaloneSession', state.sessions);
+        populateSelect('selAdminSession', state.sessions);
+        updateLiveBanner(info);
+        preloadSessionQuiz(state.sessions[0]);
+      } catch (err) {
+        populateSelect('selStandaloneSession', ['Formació 1']);
+        populateSelect('selAdminSession', ['Formació 1']);
+      }
+    }
+
+    function updateLiveBanner(info) {
+      if (info && info.liveActive) {
+        $('liveBanner').classList.remove('hidden');
+        $('liveBannerSession').textContent = info.liveSession || '';
+        $('liveBannerCode').textContent = 'Codi ' + (info.liveRoomCode || '');
+      } else {
+        $('liveBanner').classList.add('hidden');
+      }
+    }
+
+    function populateSelect(elId, items) {
+      var sel = $(elId);
+      sel.innerHTML = '';
+      items.forEach(function(s) {
+        var op = document.createElement('option');
+        op.value = s; op.textContent = s;
+        sel.appendChild(op);
+      });
+    }
+
+    function toggleAdminEntry() {
+      stopTimers();
+      if (!$('viewAdmin').classList.contains('hidden')) {
+        backToHome();
+      } else if (state.adminPin) {
+        showOnly('viewAdmin');
+        $('btnSwitchRole').textContent = 'Vista Mòbil';
+        startAdminPolling();
+      } else {
+        showOnly('viewAdminPin');
+        $('inpPin').focus();
+      }
+    }
+
+    async function backToHome() {
+      stopTimers();
+      $('inpName').value = '';
+      state.playerName = '';
+      $('navQuiz').classList.add('active');
+      $('navLeague').classList.remove('active');
+      $('navXuleta').classList.remove('active');
+      showOnly('viewPlayerHome');
+      $('btnSwitchRole').textContent = 'Accés Ponent';
+      try {
+        var info = await apiGet('getBootInfo');
+        updateLiveBanner(info);
+      } catch (e) {}
+    }
+
+    /* ========================================================================
+     * MINI-VALORACIÓ (10 SEGONS)
+     * ======================================================================== */
+    function resetRatingBox(prefix) {
+      state.ratings[prefix] = 0;
+      var stars = $(prefix + 'Stars').querySelectorAll('button');
+      for (var i = 0; i < stars.length; i++) stars[i].classList.remove('lit');
+      $(prefix + 'RatingComment').value = '';
+      var btn = $(prefix === 'pl' ? 'btnPlSendRating' : 'btnSaSendRating');
+      btn.disabled = false;
+      btn.textContent = 'Enviar valoració';
+      btn.classList.remove('hidden');
+      $(prefix + 'RatingMsg').classList.add('hidden');
+    }
+
+    function setRating(prefix, val) {
+      tapFeedback();
+      state.ratings[prefix] = val;
+      var stars = $(prefix + 'Stars').querySelectorAll('button');
+      for (var i = 0; i < stars.length; i++) {
+        stars[i].classList.toggle('lit', (i + 1) <= val);
+      }
+    }
+
+    async function sendRating(prefix, modeLabel) {
+      var val = state.ratings[prefix] || 0;
+      var msgEl = $(prefix + 'RatingMsg');
+      if (!val) {
+        msgEl.style.color = 'var(--ember)';
+        msgEl.textContent = 'Tria una puntuació del 1 al 5 abans d\'enviar.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+      var btnId = (prefix === 'pl' ? 'btnPlSendRating' : 'btnSaSendRating');
+      setBtnBusy(btnId, true, 'Enviant...', 'Enviar valoració');
+      msgEl.classList.add('hidden');
+      try {
+        await apiPost('saveFeedback', {
+          session: prefix === 'pl' ? state.liveSessionName : state.saSession,
+          mode: modeLabel,
+          name: state.playerName || 'Anònim',
+          carnet: state.carnet,
+          rating: val,
+          comment: $(prefix + 'RatingComment').value.trim()
+        });
+        $(btnId).classList.add('hidden');
+        msgEl.style.color = 'var(--green)';
+        msgEl.textContent = 'Gràcies! Valoració (' + val + '/5) guardada al full de control.';
+        msgEl.classList.remove('hidden');
+      } catch (err) {
+        setBtnBusy(btnId, false, null, 'Enviar valoració');
+        msgEl.style.color = 'var(--ember)';
+        msgEl.textContent = 'Error enviant: ' + err.message;
+        msgEl.classList.remove('hidden');
+      }
+    }
+
+    /* ========================================================================
+     * LLIGA FORMACIONS 2027
+     * ======================================================================== */
+    async function loadLeague(force) {
+      if (state.leagueData && !force) {
+        renderLeagueList();
+        return;
+      }
+      setBtnBusy('btnReloadLeague', true, 'Carregant...', 'Actualitzar');
+      $('leagueContainer').innerHTML = '<p class="sub">Carregant classificació...</p>';
+      try {
+        var res = await apiGet('getLeagueStandings', force ? { force: '1' } : {});
+        state.leagueData = res;
+        var sel = $('selLeagueFilter');
+        sel.innerHTML = '';
+        var opAll = document.createElement('option');
+        opAll.value = '__ALL__';
+        opAll.textContent = 'Classificació General 2027 (totes les sessions)';
+        sel.appendChild(opAll);
+        (res.sessions || []).forEach(function(s) {
+          var op = document.createElement('option');
+          op.value = s;
+          op.textContent = s;
+          sel.appendChild(op);
+        });
+        renderLeagueList();
+      } catch (err) {
+        $('leagueContainer').innerHTML = '<div class="err-msg">No s\'ha pogut carregar la Lliga: ' + escapeHtml(err.message) + '</div>';
+      } finally {
+        setBtnBusy('btnReloadLeague', false, null, 'Actualitzar');
+      }
+    }
+
+    function renderLeagueList() {
+      var data = state.leagueData;
+      var box = $('leagueContainer');
+      if (!data) return;
+      var filter = $('selLeagueFilter').value || '__ALL__';
+
+      if (filter === '__ALL__') {
+        var list = data.overall || [];
+        if (!list.length) {
+          box.innerHTML = '<p class="sub">Encara no hi ha resultats registrats a la campanya 2027.</p>';
+          return;
+        }
+        box.innerHTML = list.map(function(p, idx) {
+          return '<div class="lb-row' + (idx === 0 ? ' top1' : '') + '">'
+            + '<div><span class="lb-rank">' + (idx + 1) + '</span>' + escapeHtml(p.name)
+            + ' <span style="font-size:12px; color:var(--muted); font-weight:600;">(' + escapeHtml(p.carnet) + ')</span></div>'
+            + '<div style="text-align:right;">'
+            + '<span style="font-size:12px; color:var(--muted);">' + p.sessionsPassed + '/' + p.sessionsDone + ' aptes · mitjana '
+            + p.avgGrade.toFixed(1).replace('.', ',') + '</span><br/>'
+            + '<strong>' + p.totalScore + ' pts</strong></div>'
+            + '</div>';
+        }).join('');
+      } else {
+        var slist = (data.bySession && data.bySession[filter]) ? data.bySession[filter] : [];
+        if (!slist.length) {
+          box.innerHTML = '<p class="sub">Encara no hi ha resultats per a ' + escapeHtml(filter) + '.</p>';
+          return;
+        }
+        box.innerHTML = slist.map(function(p, idx) {
+          var badge = p.passed
+            ? ' <span class="badge-apte">APTE ' + p.nota10.toFixed(1).replace('.', ',') + '</span>'
+            : ' <span class="badge-rep">REPETIR ' + p.nota10.toFixed(1).replace('.', ',') + '</span>';
+          return '<div class="lb-row' + (idx === 0 ? ' top1' : '') + '">'
+            + '<div><span class="lb-rank">' + (idx + 1) + '</span>' + escapeHtml(p.name)
+            + ' <span style="font-size:12px; color:var(--muted); font-weight:600;">(' + escapeHtml(p.carnet) + ')</span></div>'
+            + '<div>' + p.correct + '/' + p.total + ' · <strong>' + p.score + ' pts</strong>' + badge + '</div>'
+            + '</div>';
+        }).join('');
+      }
+    }
+
+    /* ========================================================================
+     * VOLUNTARI — MODE DIRECTE
+     * ======================================================================== */
+    async function joinLiveRoom() {
+      var name = $('inpName').value.trim();
+      if (!name) {
+        showErr('playerHomeError', 'Escriu el teu nom o indicatiu abans d\'entrar.');
+        return;
+      }
+      hideErr('playerHomeError');
+      state.playerName = name;
+      $('btnJoinLive').disabled = true;
+      $('btnJoinLive').textContent = 'Connectant...';
+
+      try {
+        var res = await apiPost('playerJoinLive', {
+          playerId: PLAYER_ID,
+          name: name,
+          carnet: state.carnet
+        });
+        state.liveGameId = res.gameId;
+        state.liveSessionName = res.session || 'Formació 1';
+        state.liveQIdx = -1;
+        state.livePhase = null;
+        state.myAnsweredQ = -1;
+        $('plLobbySession').textContent = res.session;
+        $('plLobbyName').textContent = name + ' (Carnet ' + state.carnet + ')';
+        showOnly('viewPlayerLive');
+        showPlayerSub('plLobby');
+        startPlayerPolling();
+      } catch (err) {
+        showErr('playerHomeError', err.message || 'No s\'ha pogut entrar a la sala.');
+      } finally {
+        $('btnJoinLive').disabled = false;
+        $('btnJoinLive').textContent = 'Entrar al Directe (tipus Kahoot)';
+      }
+    }
+
+    function leaveLiveToHome() {
+      stopTimers();
+      backToHome();
+    }
+
+    function showPlayerSub(id) {
+      ['plLobby', 'plQuestion', 'plReveal', 'plFinal'].forEach(function(k) {
+        $(k).classList.add('hidden');
+      });
+      $(id).classList.remove('hidden');
+    }
+
+    function startPlayerPolling() {
+      stopTimers();
+      var gen = state.pollGen;
+      state.tickTimer = setInterval(tickPlayerClock, 200);
+      (async function loop() {
+        if (gen !== state.pollGen) return;
+        try {
+          var snap = await apiGet('playerGetSnapshot', { playerId: PLAYER_ID });
+          if (gen !== state.pollGen) return;
+          renderPlayerSnapshot(snap);
+        } catch (e) {}
+        if (gen !== state.pollGen) return;
+        var delay = (state.livePhase === 'QUESTION' && state.myAnsweredQ === state.liveQIdx) ? 650 : 850;
+        state.pollTimer = setTimeout(loop, delay);
+      })();
+    }
+
+    function renderPlayerSnapshot(snap) {
+      if (!snap || !snap.active || snap.phase === 'CLOSED') {
+        leaveLiveToHome();
+        return;
+      }
+      state.liveGameId = snap.gameId;
+      if (snap.session) state.liveSessionName = snap.session;
+
+      if (snap.phase === 'LOBBY') {
+        showPlayerSub('plLobby');
+        $('plLobbySession').textContent = snap.session;
+        state.livePhase = 'LOBBY';
+        return;
+      }
+
+      if (snap.phase === 'QUESTION' && snap.currentQ) {
+        var isNewQ = (state.livePhase !== 'QUESTION' || state.liveQIdx !== snap.qIdx);
+        state.livePhase = 'QUESTION';
+        state.liveQIdx = snap.qIdx;
+
+        var remainingMs = Math.max(0, snap.qEndsAt - snap.serverNow);
+        state.qEndsAtClient = Date.now() + remainingMs;
+        state.qDurationMs = snap.currentQ.timeSec * 1000;
+
+        if (isNewQ) {
+          state.myChoice = null;
+          showPlayerSub('plQuestion');
+          $('plQCounter').textContent = 'Pregunta ' + (snap.qIdx + 1) + ' / ' + snap.totalQ;
+          $('plDoubleBadge').classList.toggle('hidden', !snap.currentQ.isDouble);
+          $('plQText').textContent = snap.currentQ.question;
+          renderQuestionImage('plImgWrap', 'plQImg', snap.currentQ.image);
+          $('plLockedMsg').classList.add('hidden');
+          renderOptions('plOptions', snap.currentQ, function(letter) {
+            sendLiveAnswer(letter);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      if (snap.phase === 'REVEAL' && snap.reveal) {
+        if (state.livePhase !== 'REVEAL' || state.liveQIdx !== snap.qIdx) {
+          state.livePhase = 'REVEAL';
+          state.liveQIdx = snap.qIdx;
+          showPlayerSub('plReveal');
+          var out = snap.myOutcome;
+          var ok = out && out.correct;
+          $('plFeedbackBox').className = 'feedback-box ' + (ok ? 'feedback-ok' : 'feedback-ko');
+          $('plFeedbackTitle').textContent = ok
+            ? ('Correcte! +' + out.delta + ' pts' + (out.isDouble ? ' (x2)' : ''))
+            : (out && out.choice ? 'Incorrecte' : 'Temps esgotat');
+          $('plFeedbackSub').textContent = 'Resposta correcta: ' + snap.reveal.correct + ') ' + snap.reveal.correctText
+            + (out && out.rank ? ('  ·  Posició #' + out.rank + ' (' + out.totalScore + ' pts)') : '');
+
+          var stEl = $('plStreakPill');
+          if (ok && out.streak >= 3) {
+            stEl.textContent = 'RATXA DE ' + out.streak + ' ENCERTS SEGUIDS!';
+            stEl.classList.remove('hidden');
+          } else {
+            stEl.classList.add('hidden');
+          }
+          $('plExplanation').textContent = snap.reveal.explanation || '';
+        }
+        return;
+      }
+
+      if (snap.phase === 'FINAL') {
+        if (state.livePhase !== 'FINAL') {
+          state.livePhase = 'FINAL';
+          stopTimers();
+          showPlayerSub('plFinal');
+          $('plFinalName').textContent = state.playerName || '';
+          var outF = snap.myOutcome || { totalCorrect: 0, nota10: 0, passed: false, totalScore: 0, rank: '-' };
+          $('plFinalGrade').textContent = outF.nota10.toFixed(1).replace('.', ',') + ' / 10';
+          $('plFinalGrade').style.color = outF.passed ? 'var(--green)' : 'var(--ember)';
+          $('plFinalStats').textContent = outF.totalCorrect + ' / ' + snap.totalQ + ' encerts  ·  '
+            + outF.totalScore + ' punts  ·  Posició #' + (outF.rank || '-');
+          $('plFinalBadge').innerHTML = outF.passed
+            ? '<span class="badge-apte" style="font-size:15px; padding:7px 16px;">APTE (Nota >= 7/10)</span>'
+            : '<span class="badge-rep" style="font-size:15px; padding:7px 16px;">CAL REFRESCAR (< 7/10)</span>';
+          resetRatingBox('pl');
+          state.leagueData = null; // invalidar cau local de la Lliga
+        }
+      }
+    }
+
+    function tickPlayerClock() {
+      if (state.livePhase !== 'QUESTION') return;
+      var rem = Math.max(0, state.qEndsAtClient - Date.now());
+      var secs = Math.ceil(rem / 1000);
+      $('plTimer').textContent = secs + 's';
+      var pct = Math.max(0, Math.min(100, (rem / state.qDurationMs) * 100));
+      $('plTimerBar').style.width = pct + '%';
+      $('plTimerBar').className = 'progress-fill' + (secs <= 5 ? ' warn' : '');
+      if (rem <= 0) lockOptionButtons('plOptions', state.myChoice);
+    }
+
+    async function sendLiveAnswer(letter) {
+      if (state.myAnsweredQ === state.liveQIdx) return;
+      tapFeedback();
+      state.myAnsweredQ = state.liveQIdx;
+      state.myChoice = letter;
+      lockOptionButtons('plOptions', letter);
+      $('plLockedMsg').textContent = 'Resposta ' + letter + ' enviada! Esperant la resta...';
+      $('plLockedMsg').classList.remove('hidden');
+      $('plLockedMsg').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      try {
+        await apiPost('playerSubmitAnswer', {
+          gameId: state.liveGameId,
+          playerId: PLAYER_ID,
+          qIdx: state.liveQIdx,
+          choice: letter
+        });
+      } catch (e) {
+        state.myAnsweredQ = -1;
+      }
+    }
+
+    function switchFromFinalToRetry() {
+      stopTimers();
+      startStandalone();
+    }
+
+    /* ========================================================================
+     * VOLUNTARI — MODE REFRESC (AUTÒNOM)
+     * ======================================================================== */
+    async function startStandalone() {
+      var name = $('inpName').value.trim() || state.playerName;
+      if (!name) {
+        showOnly('viewPlayerHome');
+        showErr('playerHomeError', 'Escriu el teu nom abans de començar el test de refresc.');
+        return;
+      }
+      hideErr('playerHomeError');
+      state.playerName = name;
+      state.saSession = $('selStandaloneSession').value || state.sessions[0] || 'Formació 1';
+
+      showOnly('viewStandalone');
+      $('saCard').classList.remove('hidden');
+      $('saFinal').classList.add('hidden');
+      $('saFeedback').classList.add('hidden');
+
+      if (state.preloadedQuizzes[state.saSession] && state.preloadedQuizzes[state.saSession].length) {
+        state.saQuestions = state.preloadedQuizzes[state.saSession];
+        state.saIdx = 0;
+        state.saCorrect = 0;
+        state.saScore = 0;
+        state.saStreak = 0;
+        renderStandaloneQ();
+        return;
+      }
+
+      $('saQText').textContent = 'Carregant preguntes...';
+      $('saOptions').innerHTML = '';
+      renderQuestionImage('saImgWrap', 'saQImg', '');
+      try {
+        var res = await apiGet('getStandaloneQuiz', { session: state.saSession });
+        state.saQuestions = res.questions || [];
+        if (state.saQuestions.length) state.preloadedQuizzes[state.saSession] = state.saQuestions;
+        state.saIdx = 0;
+        state.saCorrect = 0;
+        state.saScore = 0;
+        state.saStreak = 0;
+        renderStandaloneQ();
+      } catch (err) {
+        $('saQText').textContent = 'Error carregant preguntes: ' + err.message;
+      }
+    }
+
+    function renderStandaloneQ() {
+      var total = state.saQuestions.length;
+      if (state.saIdx >= total) {
+        finishStandalone();
+        return;
+      }
+      var q = state.saQuestions[state.saIdx];
+      var isDouble = (state.saIdx === total - 1);
+      $('saCounter').textContent = 'Pregunta ' + (state.saIdx + 1) + ' / ' + total;
+      $('saScoreLive').textContent = state.saCorrect + ' encerts';
+      $('saProgress').style.width = ((state.saIdx / total) * 100) + '%';
+      $('saDoubleBadge').classList.toggle('hidden', !isDouble);
+      $('saQText').textContent = q.question;
+      renderQuestionImage('saImgWrap', 'saQImg', q.image);
+      $('saFeedback').classList.add('hidden');
+      renderOptions('saOptions', q, function(letter) {
+        handleStandaloneAnswer(letter, q, isDouble);
+      });
+    }
+
+    function handleStandaloneAnswer(letter, q, isDouble) {
+      tapFeedback();
+      var ok = (letter === q.correct);
+      if (ok) {
+        state.saCorrect++;
+        state.saStreak++;
+        state.saScore += isDouble ? 1600 : 800;
+      } else {
+        state.saStreak = 0;
+      }
+      lockOptionButtons('saOptions', letter, q.correct);
+      $('saScoreLive').textContent = state.saCorrect + ' encerts';
+      $('saFeedbackBox').className = 'feedback-box ' + (ok ? 'feedback-ok' : 'feedback-ko');
+      $('saFeedbackTitle').textContent = ok ? ('Correcte!' + (isDouble ? ' (Punts x2)' : '')) : 'Incorrecte';
+      $('saFeedbackSub').textContent = 'Resposta correcta: ' + q.correct + ') ' + (q.options[q.correct] || '');
+
+      var stEl = $('saStreakPill');
+      if (ok && state.saStreak >= 3) {
+        stEl.textContent = 'RATXA DE ' + state.saStreak + ' ENCERTS SEGUIDS!';
+        stEl.classList.remove('hidden');
+      } else {
+        stEl.classList.add('hidden');
+      }
+
+      $('saExplanation').textContent = q.explanation || '';
+      $('btnSaNext').textContent = (state.saIdx + 1 >= state.saQuestions.length) ? 'Veure nota final' : 'Següent pregunta';
+      $('saFeedback').classList.remove('hidden');
+      $('saFeedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function nextStandaloneQ() {
+      tapFeedback();
+      state.saIdx++;
+      renderStandaloneQ();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function finishStandalone() {
+      var total = Math.max(1, state.saQuestions.length);
+      var nota10 = Math.round((state.saCorrect / total) * 100) / 10;
+      var passed = nota10 >= 7.0;
+      var name = state.playerName || '';
+
+      $('saCard').classList.add('hidden');
+      $('saFinal').classList.remove('hidden');
+      $('saFinalTitle').textContent = name + ' · ' + state.saSession;
+      $('saFinalGrade').textContent = nota10.toFixed(1).replace('.', ',') + ' / 10';
+      $('saFinalGrade').style.color = passed ? 'var(--green)' : 'var(--ember)';
+      $('saFinalStats').textContent = state.saCorrect + ' encerts de ' + total + ' preguntes · ' + state.saScore + ' pts';
+      $('saFinalBadge').innerHTML = passed
+        ? '<span class="badge-apte" style="font-size:15px; padding:7px 16px;">APTE (Nota >= 7/10)</span>'
+        : '<span class="badge-rep" style="font-size:15px; padding:7px 16px;">CAL REPETIR (< 7/10)</span>';
+      $('saSaveStatus').textContent = 'Guardant resultat al Google Sheet...';
+      resetRatingBox('sa');
+
+      try {
+        await apiPost('saveStandaloneResult', {
+          session: state.saSession,
+          name: name,
+          carnet: state.carnet,
+          correct: state.saCorrect,
+          total: total,
+          score: state.saScore
+        });
+        state.leagueData = null;
+        $('saSaveStatus').textContent = 'Resultat registrat correctament al full de control de l\'ADF.';
+      } catch (e) {
+        $('saSaveStatus').textContent = 'No s\'ha pogut guardar al Sheet. Revisa la connexió.';
+      }
+    }
+
+    /* ========================================================================
+     * PONENT / PROJECTOR
+     * ======================================================================== */
+    async function submitAdminPin() {
+      var pin = $('inpPin').value.trim();
+      hideErr('adminPinErr');
+      setBtnBusy('btnAdminPin', true, 'Verificant...', 'Entrar');
+      getAudioCtx(); // desbloqueja Web Audio en interacció d'usuari
+      try {
+        var res = await apiPost('adminCheckPin', { pin: pin });
+        state.adminPin = pin;
+        populateSelect('selAdminSession', res.sessions || ['Formació 1']);
+        showOnly('viewAdmin');
+        $('btnSwitchRole').textContent = 'Vista Mòbil';
+        if (res.state && res.state.phase && res.state.phase !== 'CLOSED') {
+          renderAdminState(res.state, [], 0, Date.now());
+          startAdminPolling();
+        } else {
+          showAdminSub('admSetup');
+        }
+      } catch (err) {
+        showErr('adminPinErr', err.message || 'PIN incorrecte.');
+      } finally {
+        setBtnBusy('btnAdminPin', false, null, 'Entrar');
+      }
+    }
+
+    function showAdminSub(id) {
+      ['admSetup', 'admLobby', 'admQuestion', 'admReveal', 'admFinal'].forEach(function(k) {
+        $(k).classList.add('hidden');
+      });
+      $(id).classList.remove('hidden');
+    }
+
+    async function createLiveRoom() {
+      var sess = $('selAdminSession').value || 'Formació 1';
+      getAudioCtx();
+      setBtnBusy('btnCreateRoom', true, 'Obrint sala...', 'Obrir sala i mostrar QR');
+      try {
+        var res = await apiPost('adminCreateRoom', { pin: state.adminPin, session: sess });
+        state.podiumAnimatedForGame = null;
+        renderAdminState(res.state, res.players || [], 0, res.serverNow || Date.now());
+        startAdminPolling();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        setBtnBusy('btnCreateRoom', false, null, 'Obrir sala i mostrar QR');
+      }
+    }
+
+    async function closeRoom(askConfirm) {
+      if (askConfirm) {
+        var ok = window.confirm('Segur que vols tancar i reiniciar la sala actual? Els voluntaris connectats tornaran a la pantalla d\'inici.');
+        if (!ok) return;
+      }
+      stopTimers();
+      state.adminBusy = false;
+      state.livePhase = null;
+      state.liveQIdx = -1;
+      state.autoRevealFired = false;
+      state.podiumAnimatedForGame = null;
+      qrRenderedForGame = null;
+      showAdminSub('admSetup');
+      try {
+        await apiPost('adminCloseRoom', { pin: state.adminPin });
+      } catch (e) {}
+    }
+
+    async function adminNext() {
+      if (state.adminBusy) return;
+      getAudioCtx();
+      state.adminBusy = true;
+      state.autoRevealFired = false;
+      state.lastBeepSec = -1;
+      setBtnBusy('btnAdmStart', true, 'Iniciant...', 'Començar Quiz');
+      setBtnBusy('btnAdmNext', true, 'Carregant...', 'Següent pregunta');
+      try {
+        var res = await apiPost('adminNextQuestion', { pin: state.adminPin });
+        renderAdminState(res.state, null, 0, res.serverNow || Date.now());
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        state.adminBusy = false;
+        setBtnBusy('btnAdmStart', false, null, 'Començar Quiz');
+        setBtnBusy('btnAdmNext', false);
+      }
+    }
+
+    async function adminReveal() {
+      if (state.adminBusy) return;
+      state.adminBusy = true;
+      state.autoRevealFired = true;
+      setBtnBusy('btnAdmReveal', true, 'Calculant resultat...', 'Mostrar resultat ara');
+      try {
+        var res = await apiPost('adminRevealQuestion', { pin: state.adminPin });
+        renderAdminState(res.state, null, 0, res.serverNow || Date.now());
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        state.adminBusy = false;
+        setBtnBusy('btnAdmReveal', false, null, 'Mostrar resultat ara');
+      }
+    }
+
+    function startAdminPolling() {
+      stopTimers();
+      var gen = state.pollGen;
+      state.tickTimer = setInterval(tickAdminClock, 200);
+      (async function loop() {
+        if (gen !== state.pollGen) return;
+        if (!state.adminBusy) {
+          try {
+            var snap = await apiGet('adminGetSnapshot', { pin: state.adminPin });
+            if (gen !== state.pollGen) return;
+            if (!snap || !snap.state) {
+              showAdminSub('admSetup');
+              return;
+            }
+            if (!state.adminBusy) {
+              renderAdminState(snap.state, snap.players, snap.answeredCount, snap.serverNow);
+            }
+          } catch (e) {}
+        }
+        if (gen !== state.pollGen) return;
+        state.pollTimer = setTimeout(loop, 800);
+      })();
+    }
+
+    var qrRenderedForGame = null;
+
+    function renderAdminState(st, players, answeredCount, serverNow) {
+      if (!st || st.phase === 'CLOSED') {
+        showAdminSub('admSetup');
+        return;
+      }
+
+      if (st.phase === 'LOBBY') {
+        state.livePhase = 'LOBBY';
+        showAdminSub('admLobby');
+        $('admLobbySession').textContent = st.session;
+        $('admRoomCode').textContent = st.roomCode;
+        $('admUrlText').textContent = PUBLIC_APP_URL;
+
+        if (qrRenderedForGame !== st.gameId) {
+          qrRenderedForGame = st.gameId;
+          var qrEl = $('qrcode');
+          qrEl.innerHTML = '';
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(qrEl, {
+              text: PUBLIC_APP_URL,
+              width: 230,
+              height: 230,
+              colorDark: '#123221',
+              colorLight: '#FFFFFF'
+            });
+          } else {
+            var img = document.createElement('img');
+            img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=' + encodeURIComponent(PUBLIC_APP_URL);
+            img.alt = 'QR';
+            qrEl.appendChild(img);
+          }
+        }
+
+        if (players) {
+          $('admPlayerCount').textContent = players.length;
+          var rosterEl = $('admRoster');
+          if (!players.length) {
+            rosterEl.innerHTML = '<p class="sub" style="margin-top:14px;">Esperant que els voluntaris escanegin el QR...</p>';
+          } else {
+            rosterEl.innerHTML = players.map(function(p) {
+              return '<span class="chip"><span class="chip-dot dot-' + escapeHtml(p.carnet) + '"></span>'
+                + escapeHtml(p.name) + '</span>';
+            }).join('');
+          }
+        }
+        return;
+      }
+
+      if (st.phase === 'QUESTION' && st.currentQ) {
+        var isNewQ = (state.livePhase !== 'QUESTION' || state.liveQIdx !== st.qIdx);
+        state.livePhase = 'QUESTION';
+        state.liveQIdx = st.qIdx;
+
+        var remMs = Math.max(0, st.qEndsAt - (serverNow || Date.now()));
+        state.qEndsAtClient = Date.now() + remMs;
+        state.qDurationMs = st.currentQ.timeSec * 1000;
+
+        if (isNewQ) {
+          state.autoRevealFired = false;
+          state.lastBeepSec = -1;
+          showAdminSub('admQuestion');
+          $('admQBadge').textContent = 'Pregunta ' + (st.qIdx + 1) + ' / ' + st.totalQ;
+          $('admDoubleBadge').classList.toggle('hidden', !st.currentQ.isDouble);
+          $('admQText').textContent = st.currentQ.question;
+          renderQuestionImage('admImgWrap', 'admQImg', st.currentQ.image);
+          renderOptions('admOptions', st.currentQ, null);
+        }
+
+        var totalP = players ? players.length : 0;
+        $('admAnsCounter').textContent = answeredCount + ' / ' + totalP + ' respostes';
+
+        if (totalP > 0 && answeredCount >= totalP && !state.autoRevealFired) {
+          state.autoRevealFired = true;
+          setTimeout(adminReveal, 100);
+        }
+        return;
+      }
+
+      if (st.phase === 'REVEAL' && st.reveal) {
+        if (state.livePhase !== 'REVEAL' || state.liveQIdx !== st.qIdx) {
+          state.livePhase = 'REVEAL';
+          state.liveQIdx = st.qIdx;
+          sfxReveal();
+          showAdminSub('admReveal');
+          $('admRevBadge').textContent = 'Resultat Pregunta ' + (st.qIdx + 1) + ' / ' + st.totalQ + (st.reveal.isDouble ? ' · PUNTS x2' : '');
+          $('admRevTitle').textContent = st.currentQ ? st.currentQ.question : '';
+          $('btnAdmNext').textContent = (st.qIdx + 1 >= st.totalQ) ? 'Veure Podi Final' : 'Següent pregunta';
+          $('admCorrectLine').textContent = 'Correcta: ' + st.reveal.correct + ') ' + st.reveal.correctText;
+          $('admExpLine').textContent = st.reveal.explanation || '';
+
+          var isVF = st.currentQ && st.currentQ.type === 'VF';
+          var letters = isVF ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
+          var colors = { A: 'var(--green)', B: 'var(--blue)', C: '#B8860B', D: 'var(--ember)' };
+          var maxVal = 1;
+          letters.forEach(function(l) {
+            if ((st.reveal.counts[l] || 0) > maxVal) maxVal = st.reveal.counts[l];
+          });
+          var barsEl = $('admBars');
+          barsEl.className = 'bars' + (isVF ? ' vf' : '');
+          barsEl.innerHTML = letters.map(function(l) {
+            var v = st.reveal.counts[l] || 0;
+            var hPct = Math.max(8, Math.round((v / maxVal) * 100));
+            var isCorr = (l === st.reveal.correct);
+            return '<div class="bar-col">'
+              + '<div class="bar-val">' + v + '</div>'
+              + '<div class="bar-rect" style="height:' + hPct + '%; background:' + colors[l] + ';'
+              + (isCorr ? ' box-shadow: 0 0 0 3px var(--yellow);' : ' opacity:0.55;') + '"></div>'
+              + '<div class="bar-lbl">' + l + (isCorr ? ' (OK)' : '') + '</div>'
+              + '</div>';
+          }).join('');
+
+          renderLeaderboard('admTop5', (st.leaderboard || []).slice(0, 5), st.totalQ, false);
+        }
+        return;
+      }
+
+      if (st.phase === 'FINAL') {
+        state.livePhase = 'FINAL';
+        stopTimers();
+        showAdminSub('admFinal');
+        state.lastFinalState = st;
+        state.leagueData = null;
+        var lb = st.leaderboard || [];
+        var aptes = lb.filter(function(p) { return p.passed; }).length;
+        $('admFinalTitle').textContent = 'Podi Final · ' + (st.session || '');
+        $('admSummaryPill').innerHTML = '<span>Participants: <strong>' + lb.length + '</strong>  ·  Aptes (>= 7/10): <strong>'
+          + aptes + '</strong>  ·  Cal refrescar: <strong>' + (lb.length - aptes) + '</strong></span>'
+          + '<span>Registrat a "Resultats"</span>';
+
+        // Animar Podi 3r -> 2n -> 1r + Confeti una sola vegada per partida
+        var stage = $('admPodiumStage');
+        if (lb.length >= 1) {
+          stage.classList.remove('hidden');
+          var p1 = lb[0] || null, p2 = lb[1] || null, p3 = lb[2] || null;
+          $('podName1').textContent = p1 ? p1.name : '—';
+          $('podPts1').textContent = p1 ? (p1.score + ' pts · ' + p1.nota10.toFixed(1).replace('.', ',') + '/10') : '';
+          $('podName2').textContent = p2 ? p2.name : '—';
+          $('podPts2').textContent = p2 ? (p2.score + ' pts · ' + p2.nota10.toFixed(1).replace('.', ',') + '/10') : '';
+          $('podName3').textContent = p3 ? p3.name : '—';
+          $('podPts3').textContent = p3 ? (p3.score + ' pts · ' + p3.nota10.toFixed(1).replace('.', ',') + '/10') : '';
+
+          if (state.podiumAnimatedForGame !== st.gameId) {
+            state.podiumAnimatedForGame = st.gameId;
+            ['podSlot1', 'podSlot2', 'podSlot3'].forEach(function(id) { $(id).classList.remove('shown'); });
+            setTimeout(function() {
+              if (p3) { $('podSlot3').classList.add('shown'); sfxPodium(3); }
+            }, 350);
+            setTimeout(function() {
+              if (p2) { $('podSlot2').classList.add('shown'); sfxPodium(2); }
+            }, 1150);
+            setTimeout(function() {
+              if (p1) { $('podSlot1').classList.add('shown'); sfxPodium(1); launchConfetti(); }
+            }, 2050);
+          } else {
+            ['podSlot1', 'podSlot2', 'podSlot3'].forEach(function(id) { $(id).classList.add('shown'); });
+          }
+        } else {
+          stage.classList.add('hidden');
+        }
+
+        renderLeaderboard('admFullLb', lb, st.totalQ, true);
+      }
+    }
+
+    function copyWhatsAppSummary() {
+      var st = state.lastFinalState;
+      if (!st) return;
+      var lb = st.leaderboard || [];
+      var aptes = lb.filter(function(p) { return p.passed; }).length;
+      var lines = [
+        '*ADF Sabadell 247 · ' + (st.session || 'Formació') + '*',
+        'Resultats del Quiz en directe:',
+        '- Participants: ' + lb.length,
+        '- Aptes (>= 7/10): ' + aptes + ' / ' + lb.length
+      ];
+      if (lb.length > 0) {
+        lines.push('');
+        lines.push('*Podi de la sessió:*');
+        for (var i = 0; i < Math.min(3, lb.length); i++) {
+          lines.push((i + 1) + '. ' + lb[i].name + ' (' + lb[i].score + ' pts · ' + lb[i].nota10.toFixed(1).replace('.', ',') + '/10)');
+        }
+      }
+      lines.push('');
+      lines.push('Si no has pogut assistir o vols refrescar fins arribar al 7/10, pots fer el *Mode Refresc* des del mòbil aquí:');
+      lines.push(PUBLIC_APP_URL);
+
+      var text = lines.join('\n');
+      var done = function() {
+        var btn = $('btnCopyWa');
+        btn.textContent = 'Resum copiat!';
+        setTimeout(function() { btn.textContent = 'Copiar resum WhatsApp'; }, 2400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function tickAdminClock() {
+      if (state.livePhase !== 'QUESTION') return;
+      var rem = Math.max(0, state.qEndsAtClient - Date.now());
+      var secs = Math.ceil(rem / 1000);
+      $('admTimer').textContent = secs + 's';
+      var pct = Math.max(0, Math.min(100, (rem / state.qDurationMs) * 100));
+      $('admTimerBar').style.width = pct + '%';
+      $('admTimerBar').className = 'progress-fill' + (secs <= 5 ? ' warn' : '');
+
+      // Sons compte enrere (últims 5 segons)
+      if (secs >= 1 && secs <= 5 && secs !== state.lastBeepSec) {
+        state.lastBeepSec = secs;
+        sfxTick(secs === 1);
+      }
+
+      if (rem <= 0 && !state.autoRevealFired) {
+        state.autoRevealFired = true;
+        adminReveal();
+      }
+    }
+
+    function renderOptions(containerId, q, onSelect) {
+      var letters = (q.type === 'VF') ? ['A', 'B'] : ['A', 'B', 'C', 'D'];
+      var box = $(containerId);
+      box.innerHTML = '';
+      letters.forEach(function(l) {
+        var txt = (q.options && q.options[l]) ? q.options[l] : '';
+        if (!txt) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn opt-' + l;
+        btn.setAttribute('data-letter', l);
+        btn.innerHTML = '<span class="opt-letter">' + l + '</span><span>' + escapeHtml(txt) + '</span>';
+        if (onSelect) {
+          btn.onclick = function() { onSelect(l); };
+        } else {
+          btn.disabled = true;
+        }
+        box.appendChild(btn);
+      });
+    }
+
+    function lockOptionButtons(containerId, chosenLetter, correctLetter) {
+      var btns = $(containerId).querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var l = b.getAttribute('data-letter');
+        b.disabled = true;
+        if (correctLetter && l === correctLetter) {
+          b.classList.add('is-correct');
+        } else if (l === chosenLetter) {
+          b.classList.add('selected');
+        } else {
+          b.classList.add('dimmed');
+        }
+      }
+    }
+
+    function renderLeaderboard(containerId, list, totalQ, showGrade) {
+      var el = $(containerId);
+      if (!list.length) {
+        el.innerHTML = '<p class="sub">Encara no hi ha puntuacions.</p>';
+        return;
+      }
+      el.innerHTML = list.map(function(p, idx) {
+        var streakTag = (!showGrade && p.streak >= 3)
+          ? '<span class="mini-streak">x' + p.streak + '</span>'
+          : '';
+        var badge = showGrade
+          ? (p.passed ? ' <span class="badge-apte">APTE ' + p.nota10.toFixed(1).replace('.', ',') + '</span>'
+                      : ' <span class="badge-rep">REPETIR ' + p.nota10.toFixed(1).replace('.', ',') + '</span>')
+          : '';
+        return '<div class="lb-row' + (idx === 0 ? ' top1' : '') + '">'
+          + '<div><span class="lb-rank">' + (idx + 1) + '</span>' + escapeHtml(p.name)
+          + ' <span style="font-size:12px; color:var(--muted); font-weight:600;">(' + escapeHtml(p.carnet) + ')</span>' + streakTag + '</div>'
+          + '<div>' + p.correct + '/' + totalQ + '  ·  <strong>' + p.score + ' pts</strong>' + badge + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    function showErr(id, msg) { $(id).textContent = msg; $(id).classList.remove('hidden'); }
+    function hideErr(id) { $(id).classList.add('hidden'); }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    var splashTimer = null;
+    function dismissSplash() {
+      var sp = $('splashScreen');
+      if (!sp || sp.classList.contains('fade-out')) return;
+      if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+      sp.classList.add('fade-out');
+      setTimeout(function() {
+        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+      }, 480);
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      splashTimer = setTimeout(dismissSplash, 3000);
+      initApp();
+    });
+    window.addEventListener('pageshow', function() {
+      if (!$('viewPlayerHome').classList.contains('hidden')) {
+        $('inpName').value = '';
+      }
+    });
+  </script>
+</body>
+</html>
