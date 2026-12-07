@@ -1,101 +1,128 @@
-# ADF Sabadell 247 · App Operativa (PWA)
+# 🌲 ADF Sabadell 247 · App Operativa (v14.1)
 
-Aplicació web progressiva (**PWA**) d'ús intern per al voluntariat de l'**Agrupació de Defensa Forestal (ADF) de Sabadell (indicatiu L247)**. Combina eines operatives de guàrdia i cabina **100% funcionals offline** amb el sistema interactiu de **Formacions 2027** (Mode Directe tipus Kahoot, Mode Refresc i Lliga).
+**Aplicació Web Progressiva (PWA)** dissenyada a mida per al voluntariat, els Caps de Colla, els Caps Operatius i la Junta de l'**Agrupació de Defensa Forestal de Sabadell (L247)**.
 
----
-
-## Funcionalitats principals
-
-### 1. Experiència d'app mòbil (PWA), Mode Offline i Mode Nit
-* **Instal·lació directa (`manifest.json` + botó a l'inici):** s'instal·la a la pantalla d'inici amb el nom **ADF 247** (instal·lació nativa en 1 toc a Android i guia visual integrada per a Safari/iOS, amb avís si s'obre des de WhatsApp).
-* **Mode 100% offline real (`sw.js`):** el Service Worker desa l'aplicació al mòbil perquè el **Manual**, **Cabina**, **GPS**, **Triangulador**, **Entrenador de ràdio** i **Temari** funcionin sense cobertura o en Mode Avió.
-* **Mode Nit (`Nit` / `Dia`):** tema fosc per evitar enlluernaments en cabina nocturna (mantenint el fons blanc al codi QR del projector).
-
-### 2. Pestanya «Quiz» (Formacions 2027)
-* **Mode Directe (Projector + Mòbils):** connexió per QR o codi de sala, pregunta final amb puntuació **×2**, ratxes d'encerts, suport de fotografies ampliables i mini-valoració post-sessió (10 segons).
-* **Mode Refresc (al meu ritme):** tests autònoms amb nota de tall **7/10**, bloquejats per defecte fins que el ponent els activa.
-
-### 3. Pestanya «Lliga» i «El meu progrés»
-* **El meu progrés 2027:** cercador per nom amb semàfor visual de les 6 formacions (`F1`–`F6`) i seguiment del llindar d'assistència **>51%** (4 de 6 aptes).
-* **Lliga Formacions 2027:** classificació general acumulada i per sessió (comptabilitza el millor resultat de cada voluntari entre Directe i Refresc).
-
-### 4. Pestanya «Manual» (Xuleta de guàrdia offline)
-* **Cercador instantani offline** per paraules clau sobre tot el contingut operatiu.
-* **7 blocs operatius:**
-  1. **Ràdio i indicatius:** `L247`, Control Vallès (`Vallès 10` / `L516`), canalímetre `150 MHz` (`C16`, `SBD 1`, directes `C4`/`C7`), `80 MHz`, xarxa `RESCAT` (TETRA), control ràdio `0/5–5/5`, pautes PTT, alfabet ICAO i vocabulari.
-  2. **Flota i material:** fitxes operatives de `S-200`, `S-401`, `S-402` i `S-403`, equipament i gestió de tablets.
-  3. **Guàrdia i Pla Alfa:** convocatòries (<48 h), pas a pas d'inici/fi de vigilància, rols incompatibles i nivells Pla Alfa (`0` a `4`).
-  4. **Intervenció i fum:** activació fora d'horari (prealerta/alerta), guia de cant de columnes, posicionament segur del vehicle, `L.A.C.E.S. / OCEL` i regla `30-30-30`.
-  5. **Bomba, hidrant i fuel:** engegada de motobomba (8 passos), hidrant EDAR Sant Pau de Riu-sec (amb enllaç a Google Maps) i protocol de targetes de combustible.
-  6. **Primers auxilis:** criteris de cremades greus (112), actuació en cremades lleus (5 passos), cop de calor i inhalació de fum (CO).
-  7. **Telèfons institucionals:** 112, Control Central ADF, FADFVOC, Control Vallès, Agents Rurals i REMN Bombers.
-
-### 5. Pestanya «Cabina» (Eines operatives de camp)
-* **GPS i fum:** conversió directa del GPS del mòbil (sense dades) a coordenades **ETRS89 UTM Fus 31T** + assistent de **cant de columna** llest per ràdio o per enviar per WhatsApp al **Cap Operatiu**.
-* **Triangulació de columnes:**
-  * Accés directe a **[TowerCat.cat](https://towercat.cat/)** (xarxa oficial de torres de guaita de Catalunya) en pantalla completa o incrustat.
-  * **Triangulador natiu de voluntaris (UTM 31T):** creua 2, 3 o més visuals (intersecció exacta o mínims quadrats amb radi d'incertesa ±m), amb punts predefinits d'alta visibilitat (**Bon Vilar**, **Turó de Sant Pau** i **Serra Sant Iscle / Espartanos**), lectura de GPS, **brúixola tàctica en directe** (multi-motor Android/iOS), mapa interactiu **Leaflet** amb 3 capes (**Topogràfic ICGC**, **Satèl·lit ICGC** i **Mapa carrers OSM** + radar esquemàtic offline) i enviament al **Cap Operatiu**.
-* **Checklist de vehicle:** revisió de 8 punts (`S-200`, `S-401`, `S-402`, `S-403`) per a inici, durant la guàrdia, fi de servei o post-intervenció. Registra les revisions a la pestanya `Incidencies` del Google Sheet i permet avisar per WhatsApp el **Responsable de Manteniment**.
-* **Entrenador de ràdio (offline):** pràctiques ràpides de canals, indicatius, escala `0/5–5/5`, vocabulari i deletreig **ICAO** amb ratxa i rècord local.
-
-### 6. Pestanya «Temari»
-* Resum estructurat de les 6 sessions oficials (`F1` a `F6`):
-  * **F1:** ADF, incendis forestals, eines i EPIs
-  * **F2:** Comunicacions, cartografia i primers auxilis
-  * **F3:** Combustibles i atac indirecte + pràctica d'eines
-  * **F4:** Meteorologia, orientació i Pla Alfa
-  * **F5:** Conducció 4×4 i atac directe + pràctica
-  * **F6:** Protocols i simulacre final
-* Sincronització automàtica amb la pestanya `Calendari` del Google Sheet i descàrrega d'esdeveniments **`.ics`** (Android i iPhone, amb recordatori 24 h abans).
-
-### 7. Panell de Ponent / Projector
-* Obertura de sala amb QR, llista de voluntaris connectats, control de temps amb sons Web Audio, gràfic de respostes en directe, podi animat amb confeti i resum preparat per a WhatsApp.
-* Control en 1 clic per **Bloquejar / Desbloquejar el Mode Refresc**.
-* **Radar de punts fluixos:** mostra automàticament les 3 preguntes més fallades en acabar la sessió i permet consultar l'històric acumulat per formació.
+Funciona com una app nativa instal·lable a Android i iPhone, amb **mode 100% offline** per a les eines crítiques de muntanya i sincronització en temps real amb **Google Sheets + Google Apps Script** (sense servidors de pagament).
 
 ---
 
-## Arquitectura i fitxers
+## 🚀 Característiques Generals
 
-### Frontend (GitHub Pages)
-```text
-├── index.html             # Aplicació principal (HTML + CSS + JS)
-├── manifest.json          # Configuració PWA (nom "ADF 247" i icones)
-├── sw.js                  # Service Worker per a funcionament offline (v6)
-├── logo.png               # Escut ADF Sabadell 247
-├── favicon.png            # Icona del navegador (64×64)
-├── apple-touch-icon.png   # Icona iOS (180×180)
-├── icon-192.png           # Icona PWA estàndard (192×192)
-├── icon-512.png           # Icona PWA alta resolució (512×512)
-├── icon-maskable-192.png  # Icona adaptativa Android (192×192)
-├── icon-maskable-512.png  # Icona adaptativa Android (512×512)
-└── README.md              # Aquesta documentació
-```
+* **PWA Instal·lable i Offline (`sw.js` v14.1):** Accés directe a la pantalla d'inici del mòbil. El Manual de guàrdia, el GPS UTM 31T, el Triangulador manual, el Temari i l'Entrenador funcionen **sense cobertura mòbil**.
+* **Mode Nit (Pantalla Fosca):** Canvi ràpid entre *Dia* i *Nit* a la barra superior per no enlluernar dins la cabina dels vehicles en guàrdies o intervencions nocturnes.
+* **Botó d'Emergència `112` (1 toc):** Sempre accessible a la barra superior. Obre una pantalla de lletra gegant amb:
+  * Posició GPS actual en **ETRS89 UTM Fus 31T** i Lat/Lon (per dictar directament al 112).
+  * Botó directe de trucada al **112** i còpia ràpida de coordenades.
+  * Recordatori del **Protocol PAS** i criteris de **cremades greus**.
+* **Seguretat per PIN:** Porta d'accés restringida per al voluntariat i PIN separat de comandament per al **Panell de Ponent / Projector**.
+
+---
+
+## 🧭 Mòduls de l'Aplicació
+
+### 1. Cabina i Camp (Eines Operatives)
+
+Dividit en 4 subpestanyes operatives + configuració privada local de telèfons WhatsApp (Cap Operatiu i Responsable de Manteniment, desats només al mòbil):
+
+#### 📍 Camp i GPS
+* **GPS ETRS89 UTM Fus 31T (Offline):** Càlcul matemàtic local de coordenades UTM, precisió en metres, altitud, còpia ràpida i obertura a Google Maps.
+* **Mapa d'hidrants, accessos i cadenes:** Accés directe al mapa operatiu de l'ADF 247.
+* **Meteo en directe + Regla 30-30-30:** Lectura automàtica de l'estació oficial **XEMA Sabadell - Parc Agrari** (temperatura, humitat relativa, vent i ratxes en hora local) amb semàfor automàtic de risc `0/3` a `3/3`.
+* **Pla Alfa d'avui (Automàtic):** Consulta automàtica a la capa oficial d'Agents Rurals (ArcGIS `pla_alfa_municipal_avui_wgs84`, municipi `081878` Sabadell) pintant el nivell del dia (`Alfa 0` a `Alfa 4`) amb el color oficial i enllaç al mapa. Inclou pla B manual des del Panell de Ponent i actualització automàtica diària a les 08:15 h.
+* **Assistent de Cant de Columna (Guia Bombers):** Formulari tàctil per generar el guió reglamentari (ubicació UTM, forma, densitat, color, focus, alineacions `0/3` a `3/3` i afectació) llest per cantar per ràdio o enviar per WhatsApp al Cap Operatiu.
+
+#### 🚒 Vehicles i km (Flota 360º)
+* **Formulari oficial de km:** Enllaç directe al registre de quilòmetres d'inici i fi de servei (`ja.cat/CampanyaADF247`).
+* **Semàfor d'estat de la flota en temps real (`S-401`, `S-402`, `S-403`, `S-200`):**
+  * **Avaries persistents (`Oberta` / `Resolta`):** Si un vehicle té una incidència o falta material, l'avís es manté visible al semàfor encara que es facin revisions posteriors, fins que Manteniment la tanca.
+  * **Control de caducitats (`Flota_Caducitats`):** Alertes automàtiques en groc (<30 dies) o vermell (caducat) per a ITV, assegurances, extintors, farmacioles o revisions de motobomba.
+* **Check-List complet per vehicle:** Integra íntegrament el **Check-List oficial del S-401 (0993 FVY)** en 9 blocs desplegables (*Zona Davantera/Motor, Interior, Laterals Dret/Esquerra amb danys previs documentats, Zona Darrera, Bomba i Aigua, Caixa d'Eines/Racords BCN, Eines Manuals, Eines Mecàniques/Motoserra i Altres*), més plantilles específiques per a **S-402**, **S-403** i **S-200**. Inclou botó *Marcar bloc OK*, registre directe al Google Sheet i enviament formatat a Manteniment per WhatsApp.
+* **Registre ràpid d'Intervenció d'Incendi:** Alimenta la taula oficial de 18 columnes i el mapa de la Memòria anual (amb Pla Alfa autoomplert i botó *GPS aquí*).
+* **Registre d'Activitat / Hores de Guàrdia:** Per anotar guàrdies forestals, operatius especials, preventius, actes divulgatius i formacions externes.
+
+#### 🔺 Triangulació de Columnes
+* **Integració TowerCat.cat:** Accés directe a la xarxa oficial de torres de guaita de Catalunya (pantalla completa o incrustat).
+* **Triangulació Col·laborativa en Directe:**
+  * Cada vehicle indica el seu indicatiu, captura **GPS** i **Brúixola** i prem *Enviar visual en directe*.
+  * **Sincronització automàtica intel·ligent:** Refresca cada 6 segons només mentre la pestanya de Triangulació està oberta i la pantalla encesa (zero consum en segon pla).
+  * Quan hi ha 2 o més dotacions actives, el mapa dibuixa automàticament les visuals, el punt **FUM (UTM 31T)** i el cercle d'incertesa sobre capes **ICGC Topogràfic**, **ICGC Satèl·lit (Ortofoto)** o **OpenStreetMap**.
+  * Botó **Passar a Intervenció** que carrega directament les coordenades triangulades al formulari de la Memòria.
+* **Triangulador Manual / Offline:** Permet creuar 2 o més punts sense cobertura (amb punts d'alta visibilitat predefinits del Vallès, importació ràpida de missatges de WhatsApp, modal de **Brúixola tàctica** compatible amb Android i iOS, i radar SVG de suport offline).
+
+#### 📻 Entrenador Operatiu (Offline)
+* Qüestionaris infinits sense connexió amb comptador de ratxa i rècord personal per practicar:
+  * **Decisions tàctiques de camp** (posicionament vehicle, rols incompatibles, L.A.C.E.S., 30-30-30, cremades, fum/CO).
+  * **Canals i indicatius** (150 MHz, 80 MHz, RESCAT).
+  * **Alfabet aeronàutic ICAO** (lletres i codis reals com `L247`, `S401`, `SOC`).
+  * **Control ràdio (0/5–5/5) i vocabulari PTT**.
+
+---
+
+### 2. Manual i Xuleta de Guàrdia (100% Offline)
+
+Inclou un **cercador instantani offline** que filtra per tot el contingut i 7 pestanyes operatives:
+1. **Ràdio i indicatius:** Indicatius interns (`Sabadell 10–80`), canalímetre 150 MHz, 80 MHz, RESCAT, indicatius comarcals (`FADFVOC`), control ràdio, pautes PTT, alfabet ICAO i vocabulari.
+2. **Flota i material:** Estat en temps real + fitxes d'equipament de `S-200`, `S-401`, `S-402`, `S-403` i ús de tablets.
+3. **Guàrdia i Pla Alfa:** Convocatòries (<48 h), inici/fi de vigilància, rols incompatibles, normes de base i operativa per nivell del Pla Alfa (`0–4`).
+4. **Intervenció i fum:** Activació fora d'horari, cant de columnes, prioritaris (Hospital Parc Taulí, `AUX1`), posicionament segur, L.A.C.E.S. / OCEL i línies vermelles.
+5. **Bomba, hidrant i fuel:** Mapa d'hidrants, engegada de motobomba en 8 passos, protocol de l'**hidrant EDAR Sant Pau de Riu-sec** (24 h, coordenades i volum per vehicle) i targetes de combustible.
+6. **Primers auxilis:** Criteris de cremades greus (112), actuació en cremades lleus en 5 passos, cop de calor i monòxid de carboni (CO).
+7. **Telèfons:** Accés directe de trucada als telèfons institucionals (112, Control Central ADF, FADFVOC, Agents Rurals, REMN Bombers).
+
+---
+
+### 3. Formacions, Quiz en Directe i Lliga 2027
+
+* **Quiz en Directe (tipus Kahoot):**
+  * El ponent obre sala i projecta el **codi QR** i codi de sala.
+  * Preguntes amb temporitzador sincronitzat, sons natius (Web Audio API), suport per a fotografies ampliables, ratxes d'encerts, **Pregunta Final x2 punts**, gràfics de barres en directe, **podi animat amb confeti** i botó *Copiar resum WhatsApp*.
+  * **Mini-valoració (10 segons):** Al final de cada test, el voluntari puntua la sessió (1–5) i pot anotar dubtes.
+* **Mode Refresc (al meu ritme):** Controlat pel ponent (bloquejat fins passada la formació). Tall d'apte a **7/10** amb explicació immediata de cada resposta.
+* **Lliga Formacions 2027 i «El meu progrés»:** Classificació general i per sessió, més un cercador individual amb el **semàfor F1–F6** per comprovar l'objectiu del **>51%** d'assistència/superació.
+* **Temari F1–F6 i Calendari:** Resums d'estudi de les 6 formacions oficials amb integració de dates des del Google Sheet i descàrrega d'esdeveniments **`.ics`** per afegir al calendari del mòbil.
+
+---
+
+### 4. Panell de Ponent i Memòria d'Activitat en 1 Clic
+
+Accessible amb el PIN de comandament:
+* **Control de sala del Quiz** i **Radar de punts fluixos** (detecta les 3 preguntes més fallades de cada sessió).
+* **Bloqueig / Desbloqueig del Mode Refresc** i **Selector manual del Pla Alfa**.
+* **Flota 360º · Avaries obertes:** Llista d'incidències pendents amb botó **Marcar resolta** en 1 toc.
+* **Memòria d'Activitat Anual en 1 clic (PDF oficial):**
+  * Replica l'estructura institucional completa de la Memòria de l'ADF Sabadell 247: **Portada**, **1. Introducció (SFADF/Federacions)**, **2. Orígens i marc normatiu (INFOCAT, DUPROCIM, PPI 2023–2028)**, **3. Organigrama i cens de voluntariat**, **4. Vehicles**, **5. Comunicacions**, **6. Xarxes socials**, **7. Pla Alfa**, **8. Activitats realitzades (Sectors 1–3, Taula 01 Catalunya 2000–actual, Taula d'actuacions de 18 columnes, KPIs i jornades de 8 h, Mapa 03 interactiu, Gràfics històrics vectorials 2020–actual, Operatius especials, Preventives, Culturals i Formacions)**, **Noves activitats previstes**, **Galeria d'imatges** (compatible amb enllaços de Google Drive) i **Contraportada**.
+  * Exportació directa a **PDF A4** net (`Imprimir / Desar PDF`) i còpia de resum executiu per a la Junta.
+
+---
+
+## 🗂️ Estructura del Projecte
+
+### Fitxers Frontend (GitHub Pages)
+* `index.html` — Aplicació completa (HTML, CSS i JS en un sol fitxer).
+* `sw.js` — Service Worker per a funcionament offline i gestió de memòria cau (`v14.1`).
+* `manifest.json` — Configuració PWA (nom, colors, icones i mode pantalla completa).
+* `logo.png`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-*.png` — Identitat visual de l'ADF Sabadell 247.
 
 ### Backend (Google Apps Script + Google Sheets)
-El fitxer **`Code.gs`** s'executa com a Aplicació Web dins del Google Sheet de control (**Extensions → Apps Script**) i gestiona 6 pestanyes:
-
-| Pestanya | Funció |
-| :--- | :--- |
-| `Preguntes` | Banc de preguntes per sessió (`QUIZ` o `VF`, temps, explicació i URL d'imatge opcional a la columna L). |
-| `Resultats` | Registre automàtic de totes les notes i puntuacions (Directe i Refresc) que alimenta la Lliga i El meu progrés. |
-| `Valoracions` | Puntuacions (1–5) i comentaris post-sessió dels voluntaris. |
-| `Incidencies` | Registre de checklists de vehicles, quilometratge i avaries comunicades des de Cabina. |
-| `Calendari` | Dates oficials (`YYYY-MM-DD`), horaris i ubicació de les sessions `F1`–`F6` per generar els arxius `.ics`. |
-| `Estadistiques` | Percentatge d'encert per pregunta que alimenta el Radar de punts fluixos del ponent. |
+* `Code.gs` — API REST completa (`doGet` / `doPost`), memòria cau ràpida (`CacheService`), connectors externs (XEMA Dades Obertes i ArcGIS Pla Alfa) i menú personalitzat **`ADF 247 Quiz`** al Google Sheet.
+* **Pestanyes del Google Sheet** (creades automàticament amb `ADF 247 Quiz → Verificar / crear pestanyes`):
+  * `Preguntes`, `Resultats`, `Valoracions`, `Calendari` — Formacions, Quiz i Lliga.
+  * `Incidencies`, `Flota_Caducitats` — Flota 360º, checklists, avaries obertes/resoltes i caducitats.
+  * `Intervencions`, `Activitats`, `Historic_Anys`, `Memoria_Config`, `Memoria_Fotos`, `Memoria_Resum` — Dades operatives i generació de la Memòria anual.
 
 ---
 
-## Seguretat i privacitat
+## ⚙️ Guia Ràpida de Desplegament i Manteniment
 
-* **Zero credencials ni PINs al repositori públic:** tant el PIN d'accés del voluntariat (`CONFIG.ACCESS_PIN`) com el PIN de ponent (`CONFIG.ADMIN_PIN`) es verifiquen exclusivament al servidor (`Code.gs`).
-* **Canvi remot de PIN:** modificant `CONFIG.ACCESS_VERSION` a `Code.gs` es força el tancament de sessió a tots els dispositius per demanar el nou PIN.
-* **Telèfons personals només en local:** l'app pública no inclou cap telèfon mòbil personal. Cada voluntari pot desar opcionalment el telèfon del **Cap Operatiu** i del **Responsable de Manteniment** dins el seu propi mòbil (`localStorage`) per agilitzar els avisos per WhatsApp.
+1. **Google Apps Script (`Code.gs`):**
+   * Enganxa `Code.gs` a **Extensions → Apps Script** del Google Sheet.
+   * Assegura't que `appsscript.json` inclou els permisos `spreadsheets`, `script.external_request` i `script.scriptapp`.
+   * Publica a **Implementar → Gestionar implementaciones → Nova versió** (accés: *Qualsevol usuari*).
+   * Al Google Sheet, executa **`ADF 247 Quiz → Verificar / crear pestanyes`** i **`Activar actualització diària Pla Alfa (08:15 h)`**.
+2. **GitHub Pages (`index.html` + `sw.js`):**
+   * Verifica que `API_URL` dins d'`index.html` apunta a l'URL `/exec` de la implementació d'Apps Script.
+   * Puja `index.html` i `sw.js` a l'arrel del repositori. En ~1 minut els mòbils actualitzaran el Service Worker automàticament.
 
 ---
 
-## Desplegament i actualitzacions
-
-1. **Actualitzar el frontend (GitHub Pages):** pujar els canvis de `index.html`, `manifest.json` o `sw.js` a la branca `main`. Si es modifiquen arxius estàtics, incrementar la versió de `CACHE_NAME` dins de `sw.js` per forçar l'actualització de la memòria cau offline.
-2. **Actualitzar el backend (Google Apps Script):** enganxar el codi a `Code.gs`, desar i anar a **Implementa → Gestiona les implementacions → Edita → Nova versió → Implementa** (mantenint la mateixa URL `/exec` configurada a `API_URL` dins de `index.html`).
-3. **Control ràpid des del Google Sheet:** el menú superior **`ADF 247 Quiz`** permet reiniciar una sala en directe, bloquejar/desbloquejar el Mode Refresc, recarregar les preguntes a la memòria cau i verificar totes les pestanyes.
+*Desenvolupat per al voluntariat de l'**ADF Sabadell 247** · Campanya Forestal 2026–2027.*
