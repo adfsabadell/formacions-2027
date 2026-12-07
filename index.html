@@ -113,10 +113,10 @@
       z-index: 30;
       background: var(--white);
       border-top: 1.5px solid var(--rule);
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 3px calc(8px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
       box-shadow: 0 -4px 18px rgba(24,28,25,0.06);
     }
 
@@ -303,18 +303,108 @@
     .nav-btn {
       background: transparent;
       border: none;
-      border-radius: 10px;
-      padding: 7px 6px;
+      border-radius: 9px;
+      padding: 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
     }
+    /* PORTAL DE GESTIÓ PER ROLS (ADMIN / FORMACIONS / MANTENIMENT) */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 8px;
+    }
+    @media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      border-top: 5px solid var(--green);
+      border-radius: 13px;
+      padding: 16px 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .role-card:hover { box-shadow: 0 6px 18px rgba(18,50,33,0.1); }
+    .role-card:active { transform: scale(0.985); }
+    .role-card.role-admin { border-top-color: var(--green-dark); }
+    .role-card.role-formacions { border-top-color: var(--yellow); }
+    .role-card.role-manteniment { border-top-color: var(--ember); }
+    .role-card.selected {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 0 0 2px var(--yellow);
+    }
+    .role-card-title { font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 3px; }
+    .role-card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .role-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+    .role-badge.unlocked { background: var(--green); color: #fff; }
+    .panel-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--rule);
+    }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 135px auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 7px;
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      .exp-row { grid-template-columns: 1fr 1fr; }
+    }
+    .exp-row.is-expired { border-color: var(--ember); background: var(--ember-soft); }
+    .exp-row.is-soon { border-color: #C49B00; background: var(--yellow-soft); }
+    .exp-row input[type="date"] {
+      padding: 6px 8px;
+      font-size: 12.5px;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule);
+      background: var(--white);
+      color: var(--ink);
+      width: 100%;
+    }
+    .adm-kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .adm-kpi-mini-grid { grid-template-columns: 1fr; } }
     .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; }
     .nav-btn.active {
       background: var(--green-soft);
@@ -2411,7 +2501,8 @@
       }
       .topbar, .bottom-nav, .offline-banner, .mem-toolbar, #splashScreen,
       #viewAccessGate, #viewPlayerHome, #viewPlayerLive, #viewStandalone,
-      #viewLeague, #viewCheatsheet, #viewCabina, #viewFormacions, #viewAdminPin, #viewAdmin {
+      #viewLeague, #viewCheatsheet, #viewCabina, #viewMemoriaHub, #viewFormacions,
+      #viewGestioPortal, #viewAdminPin, #viewAdmin, #viewPanelAdmin, #viewPanelManteniment {
         display: none !important;
       }
       #viewMemoria {
@@ -2833,7 +2924,7 @@
       <button id="btnSosTop" class="top-action sos-btn hidden" onclick="openEmergencyModal()" aria-label="Emergència 112">112</button>
       <button id="btnThemeToggle" class="top-action" onclick="toggleDarkMode()" aria-label="Canviar mode nit">Nit</button>
       <button id="btnSoundToggle" class="top-action sound-on hidden" onclick="toggleSound()">So: ON</button>
-      <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Accés Ponent</button>
+      <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Gestió</button>
     </div>
   </header>
   <div id="offlineBanner" class="offline-banner hidden">Mode sense cobertura (Offline) · Manual, Cabina, GPS, Triangulador i Temari disponibles</div>
@@ -2853,7 +2944,7 @@
       <div id="accessPinErr" class="err-msg hidden"></div>
 
       <button id="btnAccessPin" class="btn btn-primary" style="margin-top:16px;" onclick="submitAccessPin()">Entrar a l'aplicació</button>
-      <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="toggleAdminEntry()">Soc el ponent / projector</button>
+      <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="toggleAdminEntry()">Accés Gestió (Admin / Formacions / Manteniment)</button>
       <button type="button" id="btnInstallGate" class="btn btn-yellow hidden" style="margin-top:10px;" onclick="triggerInstallApp()">Instal·lar l'app al mòbil</button>
     </div>
   </main>
@@ -3963,7 +4054,84 @@
           </div>
         </details>
 
-        <!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
+      </div>
+
+      <!-- CABINA 4: ENTRENADOR OPERATIU OFFLINE (RÀDIO + DECISIONS TÀCTIQUES) -->
+      <div id="cabPanel_train" class="hidden">
+        <div class="op-block">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <h3 style="margin:0;">Entrenador operatiu (offline)</h3>
+            <span id="trnScoreBadge" class="code-tag">Ratxa: 0 · Rècord: 0</span>
+          </div>
+          <p class="sub" style="font-size:13px; margin-bottom:10px;">Practica canals, alfabet ICAO, control ràdio i <strong>decisions tàctiques de camp</strong> sense cobertura ni desbloquejar el Mode Refresc.</p>
+
+          <div class="pill-row" id="trnModePills">
+            <button type="button" class="pick-pill active" onclick="setTrainerMode('all',this)">Mixt</button>
+            <button type="button" class="pick-pill" onclick="setTrainerMode('tactic',this)">Decisions tàctiques</button>
+            <button type="button" class="pick-pill" onclick="setTrainerMode('canals',this)">Canals i indicatius</button>
+            <button type="button" class="pick-pill" onclick="setTrainerMode('icao',this)">Alfabet ICAO</button>
+            <button type="button" class="pick-pill" onclick="setTrainerMode('control',this)">Control ràdio</button>
+          </div>
+
+          <div id="trnCard" style="background:var(--white); border:1.5px solid var(--rule); border-radius:12px; padding:14px; margin-top:10px;">
+            <div id="trnTag" class="eyebrow" style="margin-bottom:4px;">REPTE RÀPID</div>
+            <div id="trnQuestion" style="font-size:17px; font-weight:900; margin-bottom:12px; line-height:1.3;"></div>
+            <div id="trnOptions" class="options-grid"></div>
+            <div id="trnFeedback" class="hidden" style="margin-top:12px;">
+              <div id="trnFbBox" class="feedback-box" style="margin-bottom:10px;">
+                <div id="trnFbTitle" class="feedback-title" style="font-size:18px;"></div>
+                <div id="trnFbSub" style="font-size:13.5px; font-weight:700;"></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextTrainerDrill()" style="width:100%;">Següent repte</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuració privada local de telèfons WhatsApp (al peu de Cabina) -->
+      <details class="study-acc" style="margin-top:10px; margin-bottom:0;">
+        <summary style="padding:10px 13px; font-size:12.5px;">
+          <span>Configurar telèfons WhatsApp (Cap Operatiu i Manteniment)</span>
+          <span id="capOpSavedTag" style="color:var(--muted); font-size:11.5px;">Opcional</span>
+        </summary>
+        <div class="study-body" style="padding:10px 13px;">
+          <p class="sub" style="font-size:12.5px; margin-bottom:8px;">Es guarden <strong>només al teu mòbil</strong> (mai a internet). Si deixes algun camp buit, s'obrirà el selector de contactes de WhatsApp.</p>
+          <div class="two-col" style="margin-bottom:10px;">
+            <div>
+              <label class="field-lbl" for="inpCapOpPhone" style="margin-top:0;">Cap Operatiu (Fum / Triangulació)</label>
+              <input type="text" id="inpCapOpPhone" inputmode="tel" placeholder="Ex: 600123456" maxlength="15" />
+            </div>
+            <div>
+              <label class="field-lbl" for="inpMantPhone" style="margin-top:0;">Resp. Manteniment (Checklist / Avaries)</label>
+              <input type="text" id="inpMantPhone" inputmode="tel" placeholder="Ex: 600654321" maxlength="15" />
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span id="phonesSaveFeedback" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden">Telèfons desats al mòbil!</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveLocalPhones()">Desar telèfons</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 5M: MEMÒRIA D'ACTIVITAT (APARTAT PROPI: REGISTRE + GENERADOR PDF)-->
+  <!-- ====================================================================== -->
+  <main id="viewMemoriaHub" class="wrap hidden">
+    <div class="card" style="padding-bottom:16px;">
+      <div class="eyebrow">Campanya i Històric · ADF Sabadell 247</div>
+      <h1 style="margin-bottom:8px;">Memòria d'Activitat</h1>
+      <p class="sub" style="margin-bottom:12px;">Tot el registre de campanya (intervencions, hores de guàrdia, activitats i fotografies) i generació del document oficial en PDF.</p>
+
+      <div class="subtabs">
+        <button type="button" id="memHubTabReg" class="subtab-btn active" onclick="showMemoriaHubTab('reg')">Registrar campanya</button>
+        <button type="button" id="memHubTabPdf" class="subtab-btn" onclick="showMemoriaHubTab('pdf')">Generar PDF i Configuració (Admin)</button>
+      </div>
+
+      <!-- SUBTAB 1: REGISTRE DE CAMPANYA (INTERVENCIÓ, ACTIVITAT/GUÀRDIA, FOTOS) -->
+      <div id="memHubPanel_reg">
+<!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
         <details id="accIntMemoria" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
             <span style="color:var(--ember);">Registrar intervenció d'incendi (Memòria)</span>
@@ -4151,62 +4319,67 @@
         </div>
       </div>
 
-      <!-- CABINA 4: ENTRENADOR OPERATIU OFFLINE (RÀDIO + DECISIONS TÀCTIQUES) -->
-      <div id="cabPanel_train" class="hidden">
-        <div class="op-block">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <h3 style="margin:0;">Entrenador operatiu (offline)</h3>
-            <span id="trnScoreBadge" class="code-tag">Ratxa: 0 · Rècord: 0</span>
-          </div>
-          <p class="sub" style="font-size:13px; margin-bottom:10px;">Practica canals, alfabet ICAO, control ràdio i <strong>decisions tàctiques de camp</strong> sense cobertura ni desbloquejar el Mode Refresc.</p>
+      <!-- SUBTAB 2: GENERADOR OFICIAL PDF + CONFIGURACIÓ ANUAL (AMB PIN ADMINISTRACIÓ) -->
+      <div id="memHubPanel_pdf" class="hidden">
+        <div id="memPdfLockBox" class="op-block" style="text-align:center; padding:20px 16px;">
+          <div class="eyebrow">Accés restringit · Administració</div>
+          <h3 style="margin-bottom:6px;">Generació i edició de la Memòria Oficial</h3>
+          <p class="sub" style="font-size:13px; margin-bottom:12px;">Introdueix el <strong>PIN d'Administració</strong> per generar el PDF oficial de qualsevol any o editar les dades del cens i Catalunya.</p>
+          <input type="password" id="inpMemAdminPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') unlockMemoriaAdminPanel()" />
+          <div id="memAdminPinErr" class="err-msg hidden"></div>
+          <button type="button" id="btnUnlockMemAdmin" class="btn btn-primary" style="max-width:260px; margin:12px auto 0;" onclick="unlockMemoriaAdminPanel()">Desbloquejar Memòria PDF</button>
+        </div>
 
-          <div class="pill-row" id="trnModePills">
-            <button type="button" class="pick-pill active" onclick="setTrainerMode('all',this)">Mixt</button>
-            <button type="button" class="pick-pill" onclick="setTrainerMode('tactic',this)">Decisions tàctiques</button>
-            <button type="button" class="pick-pill" onclick="setTrainerMode('canals',this)">Canals i indicatius</button>
-            <button type="button" class="pick-pill" onclick="setTrainerMode('icao',this)">Alfabet ICAO</button>
-            <button type="button" class="pick-pill" onclick="setTrainerMode('control',this)">Control ràdio</button>
-          </div>
-
-          <div id="trnCard" style="background:var(--white); border:1.5px solid var(--rule); border-radius:12px; padding:14px; margin-top:10px;">
-            <div id="trnTag" class="eyebrow" style="margin-bottom:4px;">REPTE RÀPID</div>
-            <div id="trnQuestion" style="font-size:17px; font-weight:900; margin-bottom:12px; line-height:1.3;"></div>
-            <div id="trnOptions" class="options-grid"></div>
-            <div id="trnFeedback" class="hidden" style="margin-top:12px;">
-              <div id="trnFbBox" class="feedback-box" style="margin-bottom:10px;">
-                <div id="trnFbTitle" class="feedback-title" style="font-size:18px;"></div>
-                <div id="trnFbSub" style="font-size:13.5px; font-weight:700;"></div>
+        <div id="memPdfUnlockedBox" class="hidden">
+          <div class="op-block alert-green" style="padding:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0 0 3px;">Generar Memòria d'Activitat (PDF oficial)</h3>
+                <div style="font-size:12.5px; color:var(--muted);">Portada, KPIs, taula d'intervencions, mapa, gràfics 2020–actual, activitats, formacions i fotos.</div>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="nextTrainerDrill()" style="width:100%;">Següent repte</button>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <select id="selMemoriaYear" style="width:auto; padding:8px 12px; font-size:14px; font-weight:800;">
+                  <option value="2027">2027</option>
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openPhotoUploadModal($('selMemoriaYear') ? $('selMemoriaYear').value : '')">+ Pujar foto</button>
+                <button type="button" id="btnOpenMemoria" class="btn btn-primary btn-sm" onclick="generateMemoriaOneClick()">Generar Memòria (1 clic)</button>
+              </div>
             </div>
+            <div id="memGenErr" class="err-msg hidden" style="margin-top:8px;"></div>
           </div>
+
+          <details class="study-acc" style="margin-bottom:0;">
+            <summary style="padding:12px 14px; font-size:14px;">
+              <span style="color:var(--green);">Editar dades anuals de la Memòria (Cens i Catalunya)</span>
+              <span style="color:var(--muted); font-size:12px;">Memoria_Config</span>
+            </summary>
+            <div class="study-body" style="padding:12px 14px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); gap:6px;">
+                <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); gap:6px; margin-top:8px;">
+                <div><label class="field-lbl" for="memCatInc" style="margin:0 0 3px; font-size:10px;">Cat. Incendis</label><input type="text" id="memCatInc" placeholder="Ex: 444" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatHa" style="margin:0 0 3px; font-size:10px;">Cat. Ha total</label><input type="text" id="memCatHa" placeholder="4.026,89" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatArb" style="margin:0 0 3px; font-size:10px;">Arbrada</label><input type="text" id="memCatArb" placeholder="2.098,51" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatNoArb" style="margin:0 0 3px; font-size:10px;">No arbrada</label><input type="text" id="memCatNoArb" placeholder="1.199,09" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatPct" style="margin:0 0 3px; font-size:10px;">% forestal</label><input type="text" id="memCatPct" placeholder="0,25" style="padding:7px; font-size:12.5px;" /></div>
+              </div>
+              <label class="field-lbl" for="memCtxText" style="margin-top:8px;">Context meteorològic i balanç campanya (apartat 8.1)</label>
+              <textarea id="memCtxText" rows="2" placeholder="Deixa en blanc per mantenir el text desat a la pestanya «Memoria_Config»..." style="font-size:12.5px; padding:8px;"></textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                <span id="memCfgSaveMsg" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden"></span>
+                <button type="button" id="btnSaveMemCfg" class="btn btn-outline btn-sm" onclick="saveMemoriaConfigFromAdmin()">Desar dades de l'any al Sheet</button>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
-
-      <!-- Configuració privada local de telèfons WhatsApp (al peu de Cabina) -->
-      <details class="study-acc" style="margin-top:10px; margin-bottom:0;">
-        <summary style="padding:10px 13px; font-size:12.5px;">
-          <span>Configurar telèfons WhatsApp (Cap Operatiu i Manteniment)</span>
-          <span id="capOpSavedTag" style="color:var(--muted); font-size:11.5px;">Opcional</span>
-        </summary>
-        <div class="study-body" style="padding:10px 13px;">
-          <p class="sub" style="font-size:12.5px; margin-bottom:8px;">Es guarden <strong>només al teu mòbil</strong> (mai a internet). Si deixes algun camp buit, s'obrirà el selector de contactes de WhatsApp.</p>
-          <div class="two-col" style="margin-bottom:10px;">
-            <div>
-              <label class="field-lbl" for="inpCapOpPhone" style="margin-top:0;">Cap Operatiu (Fum / Triangulació)</label>
-              <input type="text" id="inpCapOpPhone" inputmode="tel" placeholder="Ex: 600123456" maxlength="15" />
-            </div>
-            <div>
-              <label class="field-lbl" for="inpMantPhone" style="margin-top:0;">Resp. Manteniment (Checklist / Avaries)</label>
-              <input type="text" id="inpMantPhone" inputmode="tel" placeholder="Ex: 600654321" maxlength="15" />
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <span id="phonesSaveFeedback" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden">Telèfons desats al mòbil!</span>
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveLocalPhones()">Desar telèfons</button>
-          </div>
-        </div>
-      </details>
     </div>
   </main>
 
@@ -4363,27 +4536,220 @@
   </main>
 
   <!-- ====================================================================== -->
-  <!-- VISTA 6: PONENT / PROJECTOR                                            -->
+  <!-- VISTA 6A: PORTAL DE GESTIÓ (ADMINISTRACIÓ · FORMACIONS · MANTENIMENT)  -->
   <!-- ====================================================================== -->
-  <main id="viewAdminPin" class="wrap hidden">
+  <main id="viewGestioPortal" class="wrap wide hidden">
     <div class="card">
-      <div class="eyebrow">Control de Sala</div>
-      <h1>Accés ponent / projector</h1>
-      <p class="sub">Introdueix el PIN de comandament per obrir la sala i controlar el quiz en directe.</p>
-      <label class="field-lbl" for="inpPin">PIN Ponent</label>
-      <input type="password" id="inpPin" inputmode="numeric" placeholder="PIN de comandament" autocomplete="off" onkeydown="if(event.key==='Enter') submitAdminPin()" />
-      <div id="adminPinErr" class="err-msg hidden"></div>
-      <div class="btn-row" style="margin-top:16px;">
-        <button id="btnAdminPin" class="btn btn-primary" onclick="submitAdminPin()">Entrar</button>
-        <button class="btn btn-outline" onclick="backToHome()">Tornar</button>
+      <div class="panel-head-bar" style="margin-bottom:10px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Comandament i Gestió · ADF Sabadell 247</div>
+          <h1 style="margin:0;">Tria l'àrea de gestió</h1>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="backToHome()">Tornar a l'app</button>
+      </div>
+      <p class="sub" style="margin-bottom:10px;">Cada responsabilitat té el seu apartat independent i el seu propi PIN d'accés. El PIN d'Administració també permet accedir a totes les àrees.</p>
+
+      <div class="role-grid">
+        <button type="button" id="roleCardAdmin" class="role-card role-admin" onclick="selectGestioRole('admin')">
+          <div>
+            <div class="role-card-title">Administració</div>
+            <div class="role-card-desc">Control del Pla Alfa d'avui, estat general de campanya i accés directe a la Memòria Anual (PDF i cens).</div>
+          </div>
+          <div><span id="roleBadgeAdmin" class="role-badge">PIN Administració</span></div>
+        </button>
+
+        <button type="button" id="roleCardFormacions" class="role-card role-formacions" onclick="selectGestioRole('formacions')">
+          <div>
+            <div class="role-card-title">Formacions</div>
+            <div class="role-card-desc">Projector i Quiz en directe (QR, podi animat, resum WhatsApp), Mode Refresc i radar de punts fluixos.</div>
+          </div>
+          <div><span id="roleBadgeFormacions" class="role-badge">PIN Formacions</span></div>
+        </button>
+
+        <button type="button" id="roleCardManteniment" class="role-card role-manteniment" onclick="selectGestioRole('manteniment')">
+          <div>
+            <div class="role-card-title">Manteniment</div>
+            <div class="role-card-desc">Flota 360º: semàfor de vehicles, gestió i tancament d'avaries obertes, caducitats (ITV/assegurança) i revisions.</div>
+          </div>
+          <div><span id="roleBadgeManteniment" class="role-badge">PIN Manteniment</span></div>
+        </button>
+      </div>
+
+      <div id="gestioPinCard" class="op-block hidden" style="margin-top:14px; max-width:440px; margin-left:auto; margin-right:auto; text-align:center;">
+        <div id="gestioPinEyebrow" class="eyebrow">Accés restringit</div>
+        <h2 id="gestioPinTitle" style="font-size:19px; margin-bottom:6px;">Introdueix el PIN</h2>
+        <p id="gestioPinSub" class="sub" style="font-size:13px; margin-bottom:10px;"></p>
+        <input type="password" id="inpPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') submitRolePin()" />
+        <div id="adminPinErr" class="err-msg hidden"></div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" id="btnAdminPin" class="btn btn-primary" onclick="submitRolePin()">Entrar a l'apartat</button>
+          <button type="button" class="btn btn-outline" onclick="cancelGestioPin()">Cancel·lar</button>
+        </div>
       </div>
     </div>
   </main>
 
+  <!-- ====================================================================== -->
+  <!-- VISTA 6B: PANELL D'ADMINISTRACIÓ (PLA ALFA + RESUM + MEMÒRIA)          -->
+  <!-- ====================================================================== -->
+  <main id="viewPanelAdmin" class="wrap wide hidden">
+    <div class="card">
+      <div class="panel-head-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">ADF Sabadell 247 · Junta i Caps Operatius</div>
+          <h1 style="margin:0;">Panell d'Administració</h1>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openGestioPortal()">Canviar d'àrea</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="logoutGestioRole()">Tancar sessió</button>
+        </div>
+      </div>
+
+      <!-- Resum ràpid d'estat general -->
+      <div class="adm-kpi-mini-grid">
+        <div class="op-block" style="margin-bottom:0; padding:12px;">
+          <div class="eyebrow" style="margin-bottom:3px;">Pla Alfa · Sabadell</div>
+          <div id="admDashAlfa" style="font-size:18px; font-weight:900; color:var(--ink);">Carregant...</div>
+        </div>
+        <div class="op-block" style="margin-bottom:0; padding:12px;">
+          <div class="eyebrow" style="margin-bottom:3px;">Mode Refresc Quiz</div>
+          <div id="admDashRefresc" style="font-size:16px; font-weight:900; color:var(--ink);">—</div>
+        </div>
+        <div class="op-block" style="margin-bottom:0; padding:12px;">
+          <div class="eyebrow" style="margin-bottom:3px;">Flota · Avaries obertes</div>
+          <div id="admDashIssues" style="font-size:18px; font-weight:900; color:var(--green);">—</div>
+        </div>
+      </div>
+
+      <!-- Control Pla Alfa -->
+      <div class="adm-refresc-bar" style="margin-top:0; flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--ink);">Pla Alfa d'avui · Sabadell</div>
+            <div id="admPlaAlfaStatus" style="font-size:12px; color:var(--muted); margin-top:2px;">Sense fixar encara per avui</div>
+          </div>
+          <a class="btn btn-outline btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/pla-alfa/" target="_blank" rel="noopener noreferrer">Mapa oficial</a>
+        </div>
+        <div class="alfa-btn-row" id="admAlfaBtns">
+          <button type="button" class="alfa-pick-btn a0" onclick="adminUpdatePlaAlfa(0)">Alfa 0</button>
+          <button type="button" class="alfa-pick-btn a1" onclick="adminUpdatePlaAlfa(1)">Alfa 1</button>
+          <button type="button" class="alfa-pick-btn a2" onclick="adminUpdatePlaAlfa(2)">Alfa 2</button>
+          <button type="button" class="alfa-pick-btn a3" onclick="adminUpdatePlaAlfa(3)">Alfa 3</button>
+          <button type="button" class="alfa-pick-btn a4" onclick="adminUpdatePlaAlfa(4)">Alfa 4</button>
+        </div>
+      </div>
+
+      <!-- Accés directe a l'apartat de Memòria (ja desbloquejat amb el PIN d'Admin) -->
+      <div class="adm-refresc-bar" style="margin-top:12px; border-color:var(--green); background:var(--green-soft);">
+        <div>
+          <div style="font-size:14px; font-weight:900; color:var(--green);">Memòria d'Activitat (Apartat dedicat)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el PDF oficial (A4 Vertical / Horitzontal), edita el cens anual o puja fotografies de campanya.</div>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openMemoriaFromAdmin('pdf')">Obrir Generador Memòria</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMemoriaFromAdmin('reg')">Registrar campanya</button>
+        </div>
+      </div>
+
+      <!-- Accés ràpid d'Administració a les altres àrees -->
+      <div class="adm-refresc-bar" style="margin-top:12px;">
+        <div>
+          <div style="font-size:13.5px; font-weight:900; color:var(--ink);">Accés ràpid a altres àrees (clau mestra)</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Com a Administració pots entrar directament a Formacions o Manteniment sense tornar a posar PIN.</div>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" class="btn btn-yellow btn-sm" onclick="enterRoleDirect('formacions')">Obrir Formacions</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="enterRoleDirect('manteniment')">Obrir Manteniment</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 6C: PANELL DE MANTENIMENT (FLOTA 360º · AVARIES · CADUCITATS)    -->
+  <!-- ====================================================================== -->
+  <main id="viewPanelManteniment" class="wrap wide hidden">
+    <div class="card">
+      <div class="panel-head-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px; color:var(--ember);">ADF Sabadell 247 · Flota 360º</div>
+          <h1 style="margin:0;">Panell de Manteniment</h1>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" id="btnMantRefresh" class="btn btn-outline btn-sm" onclick="loadMaintenancePanel(true)">Actualitzar</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openGestioPortal()">Canviar d'àrea</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="logoutGestioRole()">Tancar sessió</button>
+        </div>
+      </div>
+
+      <!-- 1. Semàfor complet de flota -->
+      <div class="op-block" style="margin-bottom:14px;">
+        <h3 style="margin-bottom:6px;">Estat actual de la flota</h3>
+        <div id="mantFleetStatusGrid" class="fleet-status-grid">
+          <div class="fst-card"><div class="fst-top"><span class="fst-name">Carregant estat de flota...</span></div></div>
+        </div>
+      </div>
+
+      <!-- 2. Avaries obertes -->
+      <div class="op-block" style="margin-bottom:14px; border-color:var(--ember);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0; color:var(--ember);">Avaries i incidències obertes</h3>
+            <div style="font-size:12px; color:var(--muted);">Queden actives al semàfor fins que Manteniment les marca com a resoltes.</div>
+          </div>
+          <input type="text" id="mantResolvedBy" placeholder="Resolt per (ex: Nom)" maxlength="40" style="max-width:200px; padding:7px 10px; font-size:13px;" />
+        </div>
+        <div id="admOpenIssuesBox"><p class="sub">Carregant avaries...</p></div>
+      </div>
+
+      <!-- 3. Caducitats ITV, Assegurança, Extintors -->
+      <details class="study-acc" open style="margin-bottom:14px;">
+        <summary style="padding:12px 14px; font-size:14.5px;">
+          <span style="color:var(--green);">Caducitats de flota (ITV · Assegurança · Extintor / Farmaciola)</span>
+          <span style="color:var(--muted); font-size:12px;">Editable</span>
+        </summary>
+        <div class="study-body" style="padding:12px 14px;">
+          <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Actualitza qualsevol data i prem <strong>Desar</strong>. Les alertes surten automàticament al semàfor quan falten menys de 45 dies.</p>
+          <div id="mantExpiriesBox"><p class="sub">Carregant caducitats...</p></div>
+          <div id="mantExpiryMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
+        </div>
+      </details>
+
+      <!-- 4. Històric recent de Check-Lists -->
+      <details class="study-acc" style="margin-bottom:14px;">
+        <summary style="padding:12px 14px; font-size:14.5px;">
+          <span style="color:var(--ink);">Històric recent de Check-Lists (últimes 20 revisions)</span>
+          <span style="color:var(--muted); font-size:12px;">Desplegar</span>
+        </summary>
+        <div class="study-body" style="padding:12px 14px;">
+          <div id="mantRecentChecksBox"><p class="sub">Carregant revisions...</p></div>
+        </div>
+      </details>
+
+      <!-- Accessos ràpids de manteniment -->
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openChecklistFromMant()">Omplir Check-List de vehicle</button>
+        <a class="btn btn-outline btn-sm" style="text-decoration:none;" href="https://ja.cat/CampanyaADF247" target="_blank" rel="noopener noreferrer">Formulari oficial de km</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 6D: PANELL DE FORMACIONS (QUIZ EN DIRECTE · REFRESC · RADAR)     -->
+  <!-- ====================================================================== -->
   <main id="viewAdmin" class="wrap wide hidden">
     <div id="admSetup" class="card">
-      <div class="eyebrow">Panell de Ponent · ADF Sabadell 247</div>
-      <h1>Crear sala de quiz en directe</h1>
+      <div class="panel-head-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">ADF Sabadell 247 · Ponent i Projector</div>
+          <h1 style="margin:0;">Panell de Formacions</h1>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openGestioPortal()">Canviar d'àrea</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="logoutGestioRole()">Tancar sessió</button>
+        </div>
+      </div>
+
       <p class="sub">Tria la sessió del Google Sheet (pestanya «Preguntes») i obre la sala per projectar el QR.</p>
       <div style="max-width:440px;">
         <label class="field-lbl" for="selAdminSession">Sessió de formació</label>
@@ -4399,23 +4765,6 @@
         <button id="btnAdmToggleRefrescSetup" class="btn btn-outline btn-sm" onclick="toggleRefrescFromAdmin()">Desbloquejar Mode Refresc</button>
       </div>
 
-      <div class="adm-refresc-bar" style="margin-top:12px; flex-direction:column; align-items:stretch;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div>
-            <div style="font-size:13px; font-weight:800; color:var(--ink);">Pla Alfa d'avui · Sabadell</div>
-            <div id="admPlaAlfaStatus" style="font-size:12px; color:var(--muted); margin-top:2px;">Sense fixar encara per avui</div>
-          </div>
-          <a class="btn btn-outline btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/pla-alfa/" target="_blank" rel="noopener noreferrer">Mapa oficial</a>
-        </div>
-        <div class="alfa-btn-row" id="admAlfaBtns">
-          <button type="button" class="alfa-pick-btn a0" onclick="adminUpdatePlaAlfa(0)">Alfa 0</button>
-          <button type="button" class="alfa-pick-btn a1" onclick="adminUpdatePlaAlfa(1)">Alfa 1</button>
-          <button type="button" class="alfa-pick-btn a2" onclick="adminUpdatePlaAlfa(2)">Alfa 2</button>
-          <button type="button" class="alfa-pick-btn a3" onclick="adminUpdatePlaAlfa(3)">Alfa 3</button>
-          <button type="button" class="alfa-pick-btn a4" onclick="adminUpdatePlaAlfa(4)">Alfa 4</button>
-        </div>
-      </div>
-
       <div class="adm-refresc-bar" style="margin-top:12px;">
         <div>
           <div style="font-size:13px; font-weight:800; color:var(--ink);">Radar de punts fluixos (històric)</div>
@@ -4424,61 +4773,6 @@
         <button id="btnLoadWeakSpots" class="btn btn-outline btn-sm" onclick="loadHistoricalWeakSpots()">Veure punts fluixos</button>
       </div>
       <div id="admHistWeakBox" class="hidden" style="margin-top:12px;"></div>
-
-      <div class="adm-refresc-bar" style="margin-top:12px; flex-direction:column; align-items:stretch;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div>
-            <div style="font-size:13px; font-weight:800; color:var(--ink);">Flota 360º · Avaries obertes (Manteniment)</div>
-            <div id="admFleetIssuesMeta" style="font-size:12px; color:var(--muted); margin-top:2px;">Les avaries queden obertes fins que Manteniment les marca com a resoltes.</div>
-          </div>
-          <button type="button" id="btnAdmLoadIssues" class="btn btn-outline btn-sm" onclick="loadFleetStatus(true)">Actualitzar flota</button>
-        </div>
-        <div id="admOpenIssuesBox" style="margin-top:8px;"></div>
-      </div>
-
-      <div class="adm-refresc-bar" style="margin-top:14px; flex-direction:column; align-items:stretch; border-color:var(--green); background:var(--green-soft);">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-          <div>
-            <div style="font-size:14px; font-weight:900; color:var(--green);">Memòria d'Activitat anual en 1 clic (PDF oficial)</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el document complet amb portada, KPIs, taula d'intervencions, mapa, gràfics 2020–actual, activitats i formacions.</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="selMemoriaYear" style="width:auto; padding:7px 12px; font-size:14px; font-weight:800;">
-              <option value="2027">2027</option>
-              <option value="2026" selected>2026</option>
-              <option value="2025">2025</option>
-            </select>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openPhotoUploadModal($('selMemoriaYear') ? $('selMemoriaYear').value : '')">+ Pujar foto</button>
-            <button type="button" id="btnOpenMemoria" class="btn btn-primary btn-sm" onclick="generateMemoriaOneClick()">Generar Memòria (1 clic)</button>
-          </div>
-        </div>
-        <details style="margin-top:8px;">
-          <summary style="font-size:12px; font-weight:800; color:var(--green); cursor:pointer;">Editar dades anuals de l'any seleccionat (cens, resum i Catalunya)</summary>
-          <div style="margin-top:8px;">
-            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
-              <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
-              <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
-              <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
-              <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
-              <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:8px;">
-              <div><label class="field-lbl" for="memCatInc" style="margin:0 0 3px; font-size:10px;">Cat. Incendis</label><input type="text" id="memCatInc" placeholder="Ex: 444" style="padding:7px; font-size:12.5px;" /></div>
-              <div><label class="field-lbl" for="memCatHa" style="margin:0 0 3px; font-size:10px;">Cat. Ha total</label><input type="text" id="memCatHa" placeholder="4.026,89" style="padding:7px; font-size:12.5px;" /></div>
-              <div><label class="field-lbl" for="memCatArb" style="margin:0 0 3px; font-size:10px;">Arbrada</label><input type="text" id="memCatArb" placeholder="2.098,51" style="padding:7px; font-size:12.5px;" /></div>
-              <div><label class="field-lbl" for="memCatNoArb" style="margin:0 0 3px; font-size:10px;">No arbrada</label><input type="text" id="memCatNoArb" placeholder="1.199,09" style="padding:7px; font-size:12.5px;" /></div>
-              <div><label class="field-lbl" for="memCatPct" style="margin:0 0 3px; font-size:10px;">% forestal</label><input type="text" id="memCatPct" placeholder="0,25" style="padding:7px; font-size:12.5px;" /></div>
-            </div>
-            <label class="field-lbl" for="memCtxText" style="margin-top:8px;">Context meteorològic i balanç campanya (apartat 8.1)</label>
-            <textarea id="memCtxText" rows="2" placeholder="Deixa en blanc per mantenir el text desat a la pestanya «Memoria_Config»..." style="font-size:12.5px; padding:8px;"></textarea>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
-              <span id="memCfgSaveMsg" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden"></span>
-              <button type="button" id="btnSaveMemCfg" class="btn btn-outline btn-sm" onclick="saveMemoriaConfigFromAdmin()">Desar dades de l'any al Sheet</button>
-            </div>
-          </div>
-        </details>
-        <div id="memGenErr" class="err-msg hidden" style="margin-top:8px;"></div>
-      </div>
     </div>
 
     <div id="admLobby" class="hidden">
@@ -4643,6 +4937,10 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       <span>Cabina</span>
     </button>
+    <button type="button" id="navMemoria" class="nav-btn" onclick="switchBottomTab('memoria')">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Memòria</span>
+    </button>
     <button type="button" id="navFormacions" class="nav-btn" onclick="switchBottomTab('formacions')">
       <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       <span>Temari</span>
@@ -4672,6 +4970,10 @@
       carnet: localStorage.getItem('adf247_carnet') || 'Verd',
       sessions: ['Formació 1'],
       adminPin: '',
+      rolePins: { admin: '', formacions: '', manteniment: '' },
+      activeRole: '',
+      pendingRoleTarget: '',
+      memoriaReturnView: 'viewMemoriaHub',
       soundOn: true,
       lastBeepSec: -1,
       liveGameId: null,
@@ -4852,18 +5154,28 @@
     var activeManualTab = 'radio';
 
     function showOnly(viewId) {
-      var all = ['viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone', 'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewFormacions', 'viewAdminPin', 'viewAdmin', 'viewMemoria'];
-      all.forEach(function(v) { $(v).classList.add('hidden'); });
-      $(viewId).classList.remove('hidden');
+      var all = [
+        'viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone',
+        'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewMemoriaHub', 'viewFormacions',
+        'viewGestioPortal', 'viewPanelAdmin', 'viewPanelManteniment', 'viewAdmin', 'viewMemoria'
+      ];
+      all.forEach(function(v) { if ($(v)) $(v).classList.add('hidden'); });
+      if ($(viewId)) $(viewId).classList.remove('hidden');
 
-      var showNav = state.accessUnlocked && (viewId === 'viewPlayerHome' || viewId === 'viewLeague' || viewId === 'viewCheatsheet' || viewId === 'viewCabina' || viewId === 'viewFormacions');
+      var showNav = state.accessUnlocked && (
+        viewId === 'viewPlayerHome' || viewId === 'viewLeague' || viewId === 'viewCheatsheet' ||
+        viewId === 'viewCabina' || viewId === 'viewMemoriaHub' || viewId === 'viewFormacions'
+      );
       $('bottomNav').classList.toggle('hidden', !showNav);
       document.body.classList.toggle('has-bottom-nav', showNav);
 
-      var isAdminView = (viewId === 'viewAdmin');
-      $('btnSoundToggle').classList.toggle('hidden', !isAdminView);
+      var isMgmtView = (viewId === 'viewAdmin' || viewId === 'viewPanelAdmin' || viewId === 'viewPanelManteniment' || viewId === 'viewGestioPortal');
+      $('btnSoundToggle').classList.toggle('hidden', viewId !== 'viewAdmin');
+      if ($('btnSwitchRole')) {
+        $('btnSwitchRole').textContent = isMgmtView ? 'Vista Voluntari' : 'Gestió';
+      }
       if ($('btnSosTop')) {
-        $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isAdminView || viewId === 'viewAdminPin' || viewId === 'viewMemoria');
+        $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
       }
       if (viewId !== 'viewCabina' && typeof stopLiveTriSync === 'function') {
         stopLiveTriSync();
@@ -4930,19 +5242,8 @@
         $('inpAccessPin').value = '';
         applyRefrescLockUI();
 
-        if (res.isAdmin) {
-          state.adminPin = pin;
-          var adm = await apiPost('adminCheckPin', { pin: pin });
-          populateSelect('selAdminSession', adm.sessions || state.sessions);
-          populateSelect('selStandaloneSession', adm.sessions || state.sessions);
-          showOnly('viewAdmin');
-          $('btnSwitchRole').textContent = 'Vista Mòbil';
-          if (adm.state && adm.state.phase && adm.state.phase !== 'CLOSED') {
-            renderAdminState(adm.state, [], 0, Date.now());
-            startAdminPolling();
-          } else {
-            showAdminSub('admSetup');
-          }
+        if (res.role === 'admin' || res.role === 'formacions' || res.role === 'manteniment') {
+          await completeRoleLogin(res.role, pin);
           return;
         }
 
@@ -4958,7 +5259,9 @@
     }
 
     async function toggleRefrescFromAdmin() {
-      if (!state.adminPin) return;
+      var fPin = getPinForRole('formacions');
+      if (!fPin) return;
+      state.adminPin = fPin;
       var target = !state.refrescEnabled;
       setBtnBusy('btnAdmToggleRefrescSetup', true, 'Actualitzant...');
       setBtnBusy('btnAdmToggleRefrescFinal', true, 'Actualitzant...');
@@ -4986,6 +5289,7 @@
       $('navLeague').classList.toggle('active', tab === 'league');
       $('navXuleta').classList.toggle('active', tab === 'xuleta');
       $('navCabina').classList.toggle('active', tab === 'cabina');
+      if ($('navMemoria')) $('navMemoria').classList.toggle('active', tab === 'memoria');
       $('navFormacions').classList.toggle('active', tab === 'formacions');
 
       if (tab === 'quiz') {
@@ -5006,6 +5310,10 @@
       } else if (tab === 'cabina') {
         showOnly('viewCabina');
         initCabinaOnce();
+      } else if (tab === 'memoria') {
+        showOnly('viewMemoriaHub');
+        initMemoriaFormsDefaults();
+        refreshMemoriaAdminLockUI();
       } else if (tab === 'formacions') {
         showOnly('viewFormacions');
       }
@@ -5167,7 +5475,7 @@
       applyRefrescLockUI();
 
       if (INITIAL_MODE === 'admin') {
-        showOnly('viewAdminPin');
+        openGestioPortal();
       } else if (!state.accessUnlocked) {
         showOnly('viewAccessGate');
       } else {
@@ -5233,16 +5541,14 @@
 
     function toggleAdminEntry() {
       stopTimers();
-      if (!$('viewAdmin').classList.contains('hidden')) {
+      var inMgmt = !$('viewGestioPortal').classList.contains('hidden')
+        || !$('viewAdmin').classList.contains('hidden')
+        || !$('viewPanelAdmin').classList.contains('hidden')
+        || !$('viewPanelManteniment').classList.contains('hidden');
+      if (inMgmt) {
         backToHome();
-      } else if (state.adminPin) {
-        showOnly('viewAdmin');
-        $('btnSwitchRole').textContent = 'Vista Mòbil';
-        loadFleetStatus(true);
-        startAdminPolling();
       } else {
-        showOnly('viewAdminPin');
-        $('inpPin').focus();
+        openGestioPortal();
       }
     }
 
@@ -5254,8 +5560,8 @@
       $('navLeague').classList.remove('active');
       $('navXuleta').classList.remove('active');
       $('navCabina').classList.remove('active');
+      if ($('navMemoria')) $('navMemoria').classList.remove('active');
       $('navFormacions').classList.remove('active');
-      $('btnSwitchRole').textContent = 'Accés Ponent';
       if (!state.accessUnlocked) {
         showOnly('viewAccessGate');
         return;
@@ -5741,35 +6047,349 @@
     /* ========================================================================
      * PONENT / PROJECTOR
      * ======================================================================== */
-    async function submitAdminPin() {
+    /* ========================================================================
+     * GESTIÓ PER ROLS (ADMINISTRACIÓ · FORMACIONS · MANTENIMENT · MEMÒRIA)
+     * ======================================================================== */
+    function getPinForRole(role) {
+      if (state.rolePins[role]) return state.rolePins[role];
+      if (state.rolePins.admin) return state.rolePins.admin;
+      return '';
+    }
+
+    function updateGestioBadges() {
+      var map = [
+        { k: 'admin', id: 'roleBadgeAdmin', idle: 'PIN Administració' },
+        { k: 'formacions', id: 'roleBadgeFormacions', idle: 'PIN Formacions' },
+        { k: 'manteniment', id: 'roleBadgeManteniment', idle: 'PIN Manteniment' }
+      ];
+      map.forEach(function(item) {
+        var el = $(item.id);
+        if (!el) return;
+        var has = !!getPinForRole(item.k);
+        el.textContent = has ? 'Sessió activa' : item.idle;
+        el.className = 'role-badge' + (has ? ' unlocked' : '');
+      });
+    }
+
+    function openGestioPortal() {
+      stopTimers();
+      state.pendingRoleTarget = '';
+      if ($('gestioPinCard')) $('gestioPinCard').classList.add('hidden');
+      ['roleCardAdmin', 'roleCardFormacions', 'roleCardManteniment'].forEach(function(id) {
+        if ($(id)) $(id).classList.remove('selected');
+      });
+      updateGestioBadges();
+      showOnly('viewGestioPortal');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectGestioRole(role) {
+      tapFeedback();
+      var existingPin = getPinForRole(role);
+      if (existingPin) {
+        enterRoleDirect(role);
+        return;
+      }
+      state.pendingRoleTarget = role;
+      ['roleCardAdmin', 'roleCardFormacions', 'roleCardManteniment'].forEach(function(id) {
+        if ($(id)) $(id).classList.remove('selected');
+      });
+      var cardId = role === 'admin' ? 'roleCardAdmin' : (role === 'formacions' ? 'roleCardFormacions' : 'roleCardManteniment');
+      if ($(cardId)) $(cardId).classList.add('selected');
+
+      var meta = {
+        admin: { eye: 'Administració · Junta i Caps Operatius', title: 'Accés Administració', sub: 'Introdueix el PIN d\'Administració (també desbloqueja Memòria PDF).' },
+        formacions: { eye: 'Formacions · Ponent i Projector', title: 'Accés Formacions', sub: 'Introdueix el PIN de Formacions (o d\'Administració).' },
+        manteniment: { eye: 'Manteniment · Flota 360º', title: 'Accés Manteniment', sub: 'Introdueix el PIN de Manteniment (o d\'Administració).' }
+      }[role];
+
+      $('gestioPinEyebrow').textContent = meta.eye;
+      $('gestioPinTitle').textContent = meta.title;
+      $('gestioPinSub').textContent = meta.sub;
+      $('inpPin').value = '';
+      hideErr('adminPinErr');
+      $('gestioPinCard').classList.remove('hidden');
+      $('gestioPinCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(function() { $('inpPin').focus(); }, 80);
+    }
+
+    function cancelGestioPin() {
+      state.pendingRoleTarget = '';
+      if ($('gestioPinCard')) $('gestioPinCard').classList.add('hidden');
+      ['roleCardAdmin', 'roleCardFormacions', 'roleCardManteniment'].forEach(function(id) {
+        if ($(id)) $(id).classList.remove('selected');
+      });
+    }
+
+    async function submitRolePin() {
+      var role = state.pendingRoleTarget || 'admin';
       var pin = $('inpPin').value.trim();
       hideErr('adminPinErr');
-      setBtnBusy('btnAdminPin', true, 'Verificant...', 'Entrar');
-      getAudioCtx(); // desbloqueja Web Audio en interacció d'usuari
+      if (!pin) {
+        showErr('adminPinErr', 'Introdueix el PIN d\'aquest apartat.');
+        return;
+      }
+      setBtnBusy('btnAdminPin', true, 'Verificant...', 'Entrar a l\'apartat');
+      getAudioCtx();
       try {
-        var res = await apiPost('adminCheckPin', { pin: pin });
-        state.adminPin = pin;
-        state.accessUnlocked = true;
-        state.refrescEnabled = !!res.refrescEnabled;
-        if (res.plaAlfa) saveAndRenderPlaAlfa(res.plaAlfa, false);
-        if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
+        await completeRoleLogin(role, pin);
         $('inpPin').value = '';
-        populateSelect('selAdminSession', res.sessions || ['Formació 1']);
-        populateSelect('selStandaloneSession', res.sessions || ['Formació 1']);
-        applyRefrescLockUI();
+      } catch (err) {
+        showErr('adminPinErr', err.message || 'PIN incorrecte.');
+      } finally {
+        setBtnBusy('btnAdminPin', false, null, 'Entrar a l\'apartat');
+      }
+    }
+
+    async function completeRoleLogin(role, pin) {
+      var res = await apiPost('roleCheckPin', { pin: pin, role: role });
+      state.accessUnlocked = true;
+      state.refrescEnabled = !!res.refrescEnabled;
+      if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
+
+      if (res.grantedRole === 'admin') {
+        state.rolePins.admin = pin;
+        state.rolePins.formacions = pin;
+        state.rolePins.manteniment = pin;
+      } else {
+        state.rolePins[role] = pin;
+      }
+      state.adminPin = pin;
+      state.activeRole = role;
+      applyRefrescLockUI();
+      updateGestioBadges();
+      refreshMemoriaAdminLockUI();
+
+      if (res.sessions && res.sessions.length) {
+        state.sessions = res.sessions;
+        populateSelect('selAdminSession', res.sessions);
+        populateSelect('selStandaloneSession', res.sessions);
+      }
+
+      if (role === 'admin') {
+        if (res.plaAlfa) saveAndRenderPlaAlfa(res.plaAlfa, false);
+        showOnly('viewPanelAdmin');
+        renderAdminDashboard(res.plaAlfa, res.fleet);
+        if (!res.fleet) loadFleetStatus(true);
+      } else if (role === 'formacions') {
         showOnly('viewAdmin');
-        $('btnSwitchRole').textContent = 'Vista Mòbil';
         if (res.state && res.state.phase && res.state.phase !== 'CLOSED') {
           renderAdminState(res.state, [], 0, Date.now());
           startAdminPolling();
         } else {
           showAdminSub('admSetup');
         }
-      } catch (err) {
-        showErr('adminPinErr', err.message || 'PIN incorrecte.');
-      } finally {
-        setBtnBusy('btnAdminPin', false, null, 'Entrar');
+      } else if (role === 'manteniment') {
+        showOnly('viewPanelManteniment');
+        if (res.maintenance) {
+          renderMaintenancePanel(res.maintenance);
+        } else {
+          loadMaintenancePanel(true);
+        }
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function enterRoleDirect(role) {
+      var pin = getPinForRole(role);
+      if (!pin) {
+        openGestioPortal();
+        selectGestioRole(role);
+        return;
+      }
+      try {
+        await completeRoleLogin(role, pin);
+      } catch (err) {
+        state.rolePins[role] = '';
+        openGestioPortal();
+        selectGestioRole(role);
+        showErr('adminPinErr', err.message || 'Torna a introduir el PIN.');
+      }
+    }
+
+    function logoutGestioRole() {
+      stopTimers();
+      state.rolePins = { admin: '', formacions: '', manteniment: '' };
+      state.adminPin = '';
+      state.activeRole = '';
+      updateGestioBadges();
+      refreshMemoriaAdminLockUI();
+      backToHome();
+    }
+
+    function renderAdminDashboard(pa, fleetObj) {
+      if ($('admDashAlfa')) {
+        var lvl = (pa && pa.level !== null && pa.level !== undefined && pa.level !== '') ? ('Alfa ' + pa.level) : 'Pendent';
+        $('admDashAlfa').textContent = lvl;
+      }
+      if ($('admDashRefresc')) {
+        $('admDashRefresc').textContent = state.refrescEnabled ? 'Obert (voluntaris)' : 'Bloquejat';
+        $('admDashRefresc').style.color = state.refrescEnabled ? 'var(--green)' : 'var(--ember)';
+      }
+      if ($('admDashIssues') && fleetObj) {
+        var nOpen = (fleetObj.openIssues || []).length;
+        $('admDashIssues').textContent = nOpen === 0 ? '0 (Tot OK)' : (nOpen + (nOpen === 1 ? ' oberta' : ' obertes'));
+        $('admDashIssues').style.color = nOpen === 0 ? 'var(--green)' : 'var(--ember)';
+      }
+    }
+
+    /* --- MEMÒRIA HUB (APARTAT PROPI) --- */
+    function showMemoriaHubTab(tab) {
+      tapFeedback();
+      if ($('memHubTabReg')) $('memHubTabReg').classList.toggle('active', tab === 'reg');
+      if ($('memHubTabPdf')) $('memHubTabPdf').classList.toggle('active', tab === 'pdf');
+      if ($('memHubPanel_reg')) $('memHubPanel_reg').classList.toggle('hidden', tab !== 'reg');
+      if ($('memHubPanel_pdf')) $('memHubPanel_pdf').classList.toggle('hidden', tab !== 'pdf');
+      if (tab === 'pdf') refreshMemoriaAdminLockUI();
+    }
+
+    function refreshMemoriaAdminLockUI() {
+      var unlocked = !!state.rolePins.admin;
+      if ($('memPdfLockBox')) $('memPdfLockBox').classList.toggle('hidden', unlocked);
+      if ($('memPdfUnlockedBox')) $('memPdfUnlockedBox').classList.toggle('hidden', !unlocked);
+    }
+
+    async function unlockMemoriaAdminPanel() {
+      var pin = ($('inpMemAdminPin') ? $('inpMemAdminPin').value : '').trim();
+      hideErr('memAdminPinErr');
+      if (!pin) {
+        showErr('memAdminPinErr', 'Introdueix el PIN d\'Administració.');
+        return;
+      }
+      setBtnBusy('btnUnlockMemAdmin', true, 'Verificant...', 'Desbloquejar Memòria PDF');
+      try {
+        var res = await apiPost('roleCheckPin', { pin: pin, role: 'admin' });
+        if (res.grantedRole !== 'admin') throw new Error('Cal el PIN d\'Administració.');
+        state.rolePins.admin = pin;
+        state.rolePins.formacions = pin;
+        state.rolePins.manteniment = pin;
+        state.adminPin = pin;
+        if ($('inpMemAdminPin')) $('inpMemAdminPin').value = '';
+        updateGestioBadges();
+        refreshMemoriaAdminLockUI();
+      } catch (err) {
+        showErr('memAdminPinErr', err.message || 'PIN d\'Administració incorrecte.');
+      } finally {
+        setBtnBusy('btnUnlockMemAdmin', false, null, 'Desbloquejar Memòria PDF');
+      }
+    }
+
+    function openMemoriaFromAdmin(subTab) {
+      state.memoriaReturnView = 'viewPanelAdmin';
+      switchBottomTab('memoria');
+      showMemoriaHubTab(subTab || 'pdf');
+    }
+
+    /* --- PANELL DE MANTENIMENT (FLOTA 360º) --- */
+    async function loadMaintenancePanel(force) {
+      var pin = getPinForRole('manteniment');
+      if (!pin) return;
+      setBtnBusy('btnMantRefresh', true, '...', 'Actualitzar');
+      try {
+        var res = await apiGet('adminGetMaintenanceData', { pin: pin, force: force ? '1' : '0' });
+        renderMaintenancePanel(res);
+      } catch (err) {
+        if ($('admOpenIssuesBox')) {
+          $('admOpenIssuesBox').innerHTML = '<div class="err-msg">Error carregant Manteniment: ' + escapeHtml(err.message) + '</div>';
+        }
+      } finally {
+        setBtnBusy('btnMantRefresh', false, null, 'Actualitzar');
+      }
+    }
+
+    function renderMaintenancePanel(data) {
+      if (!data) return;
+      if (data.fleet && data.fleet.vehicles) {
+        try { localStorage.setItem('adf247_fleet_cache', JSON.stringify(data.fleet)); } catch (e) {}
+        renderFleetStatusGrids(data.fleet.vehicles, false, data.fleet.openIssues || []);
+      }
+
+      // Caducitats editables
+      var expBox = $('mantExpiriesBox');
+      if (expBox) {
+        var list = data.expiriesList || [];
+        if (!list.length) {
+          expBox.innerHTML = '<p class="sub">No hi ha files a «Flota_Caducitats».</p>';
+        } else {
+          expBox.innerHTML = list.map(function(ex) {
+            var cls = ex.status === 'expired' ? ' is-expired' : (ex.status === 'soon' ? ' is-soon' : '');
+            var badge = '';
+            if (ex.daysLeft !== null && ex.daysLeft !== undefined) {
+              badge = ex.daysLeft < 0
+                ? (' <span class="code-tag warn">CADUCAT (' + Math.abs(ex.daysLeft) + ' d)</span>')
+                : (ex.daysLeft <= 45 ? (' <span class="code-tag warn">En ' + ex.daysLeft + ' d</span>') : (' <span class="code-tag">OK</span>'));
+            }
+            return '<div class="exp-row' + cls + '">'
+              + '<strong>' + escapeHtml(ex.vehicle) + '</strong>'
+              + '<div>' + escapeHtml(ex.element) + badge + '</div>'
+              + '<input type="date" id="expDate_' + ex.rowNum + '" value="' + escapeHtml(ex.isoDate || '') + '" />'
+              + '<button type="button" class="btn btn-primary btn-sm" style="padding:6px 10px; font-size:12px;" onclick="saveFleetExpiryRow(' + ex.rowNum + ', this)">Desar</button>'
+              + '</div>';
+          }).join('');
+        }
+      }
+
+      // Històric recent de check-lists
+      var recBox = $('mantRecentChecksBox');
+      if (recBox) {
+        var checks = data.recentChecks || [];
+        if (!checks.length) {
+          recBox.innerHTML = '<p class="sub">Encara no hi ha check-lists registrats.</p>';
+        } else {
+          recBox.innerHTML = '<div class="mem-table-wrap"><table class="ref-table" style="margin-bottom:0; font-size:12.5px;">'
+            + '<thead><tr><th>Data</th><th>Veh.</th><th>Km</th><th>Resp.</th><th>Check</th><th>Estat / Incidència</th></tr></thead><tbody>'
+            + checks.map(function(c) {
+              var st = c.estat || (c.gravetat !== 'Cap' ? 'Oberta' : 'OK');
+              var stCls = st.toLowerCase() === 'oberta' ? ' warn' : '';
+              return '<tr>'
+                + '<td style="white-space:nowrap;">' + escapeHtml(c.date) + '</td>'
+                + '<td><strong>' + escapeHtml(c.vehicle) + '</strong></td>'
+                + '<td>' + escapeHtml(c.km || '—') + '</td>'
+                + '<td>' + escapeHtml(c.responsable || '—') + '</td>'
+                + '<td>' + escapeHtml(c.checksOk || '—') + '</td>'
+                + '<td><span class="code-tag' + stCls + '">' + escapeHtml(st) + '</span> ' + escapeHtml(c.incidencia || '') + '</td>'
+                + '</tr>';
+            }).join('') + '</tbody></table></div>';
+        }
+      }
+    }
+
+    async function saveFleetExpiryRow(rowNum, btn) {
+      var pin = getPinForRole('manteniment');
+      if (!pin) return;
+      var inp = $('expDate_' + rowNum);
+      if (!inp) return;
+      tapFeedback();
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
+      var msg = $('mantExpiryMsg');
+      if (msg) msg.classList.add('hidden');
+      try {
+        var res = await apiPost('adminSaveFleetExpiry', {
+          pin: pin,
+          rowNum: rowNum,
+          date: inp.value || ''
+        });
+        renderMaintenancePanel(res);
+        if (msg) {
+          msg.style.color = 'var(--green)';
+          msg.textContent = 'Data de caducitat actualitzada al Google Sheet i al semàfor de flota!';
+          msg.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (msg) {
+          msg.style.color = 'var(--ember)';
+          msg.textContent = 'Error desant caducitat: ' + err.message;
+          msg.classList.remove('hidden');
+        }
+        if (btn) { btn.disabled = false; btn.textContent = 'Desar'; }
+      }
+    }
+
+    function openChecklistFromMant() {
+      switchBottomTab('cabina');
+      showCabinaTab('check');
+      var acc = $('accVehicleChecklist');
+      if (acc) acc.open = true;
     }
 
     function showAdminSub(id) {
@@ -8100,7 +8720,9 @@
     }
 
     async function loadHistoricalWeakSpots() {
-      if (!state.adminPin) return;
+      var fPin = getPinForRole('formacions');
+      if (!fPin) return;
+      state.adminPin = fPin;
       var sess = $('selAdminSession').value || '';
       var box = $('admHistWeakBox');
       setBtnBusy('btnLoadWeakSpots', true, 'Analitzant...', 'Veure punts fluixos');
@@ -8459,6 +9081,7 @@
         }
       }
 
+      if ($('admDashAlfa')) $('admDashAlfa').textContent = hasLvl ? ('Alfa ' + lvl) : 'Pendent';
       if (admSt) {
         admSt.textContent = hasLvl
           ? ('Actual: Alfa ' + lvl + (isToday ? ' (avui)' : ' (anterior)')
@@ -8558,7 +9181,9 @@
     }
 
     async function adminUpdatePlaAlfa(lvl) {
-      if (!state.adminPin) return;
+      var aPin = getPinForRole('admin');
+      if (!aPin) return;
+      state.adminPin = aPin;
       tapFeedback();
       if ($('admPlaAlfaStatus')) $('admPlaAlfaStatus').textContent = 'Desant Alfa ' + lvl + '...';
       try {
@@ -8622,6 +9247,12 @@
 
       if ($('cabinaFleetStatusGrid')) $('cabinaFleetStatusGrid').innerHTML = htmlCards;
       if ($('manualFleetStatusGrid')) $('manualFleetStatusGrid').innerHTML = htmlCards;
+      if ($('mantFleetStatusGrid')) $('mantFleetStatusGrid').innerHTML = htmlCards;
+      if ($('admDashIssues')) {
+        var nOpenD = (allOpenIssues || []).length;
+        $('admDashIssues').textContent = nOpenD === 0 ? '0 (Tot OK)' : (nOpenD + (nOpenD === 1 ? ' oberta' : ' obertes'));
+        $('admDashIssues').style.color = nOpenD === 0 ? 'var(--green)' : 'var(--ember)';
+      }
       if ($('fleetStatusUpdated')) {
         $('fleetStatusUpdated').textContent = fromCache
           ? 'Última lectura guardada (sense connexió)'
@@ -8650,18 +9281,21 @@
     }
 
     async function adminResolveOpenIssue(rowNum, btn) {
-      if (!state.adminPin) return;
+      var mPin = getPinForRole('manteniment');
+      if (!mPin) return;
+      state.adminPin = mPin;
       tapFeedback();
       if (btn) { btn.disabled = true; btn.textContent = 'Tancant...'; }
       try {
         var res = await apiPost('adminResolveIncident', {
           pin: state.adminPin,
           rowNum: rowNum,
-          resolvedBy: 'Manteniment / Ponent'
+          resolvedBy: ($('mantResolvedBy') && $('mantResolvedBy').value.trim()) ? $('mantResolvedBy').value.trim() : 'Manteniment'
         });
         if (res && res.fleet && res.fleet.vehicles) {
           try { localStorage.setItem('adf247_fleet_cache', JSON.stringify(res.fleet)); } catch (e) {}
           renderFleetStatusGrids(res.fleet.vehicles, false, res.fleet.openIssues || []);
+          if (!$('viewPanelManteniment').classList.contains('hidden')) loadMaintenancePanel(true);
         }
       } catch (err) {
         alert(err.message || 'No s\'ha pogut tancar la incidència.');
@@ -8679,7 +9313,6 @@
       if (navigator.onLine === false) return;
 
       setBtnBusy('btnReloadFleet', true, '...', 'Actualitzar');
-      setBtnBusy('btnAdmLoadIssues', true, '...', 'Actualitzar flota');
       try {
         var res = await apiGet('getFleetStatus', force ? { force: '1' } : {});
         if (res && res.vehicles) {
@@ -8689,7 +9322,6 @@
         }
       } catch (e) {} finally {
         setBtnBusy('btnReloadFleet', false, null, 'Actualitzar');
-        setBtnBusy('btnAdmLoadIssues', false, null, 'Actualitzar flota');
       }
     }
 
@@ -8912,7 +9544,8 @@
     function passTriToIntervention() {
       if (!lastTriResult) return;
       tapFeedback();
-      showCabinaTab('check');
+      switchBottomTab('memoria');
+      showMemoriaHubTab('reg');
       var acc = $('accIntMemoria');
       if (acc) acc.open = true;
       if ($('intCoords')) $('intCoords').value = lastTriResult.lat.toFixed(5) + ', ' + lastTriResult.lon.toFixed(5);
@@ -9204,7 +9837,9 @@
     }
 
     async function saveMemoriaConfigFromAdmin() {
-      if (!state.adminPin) return;
+      var aPin = getPinForRole('admin');
+      if (!aPin) return;
+      state.adminPin = aPin;
       var year = $('selMemoriaYear') ? $('selMemoriaYear').value : String((new Date()).getFullYear());
       var msg = $('memCfgSaveMsg');
       setBtnBusy('btnSaveMemCfg', true, 'Desant...', 'Desar dades de l\'any al Sheet');
@@ -9240,7 +9875,9 @@
     }
 
     async function generateMemoriaOneClick() {
-      if (!state.adminPin) return;
+      var aPin = getPinForRole('admin');
+      if (!aPin) return;
+      state.adminPin = aPin;
       hideErr('memGenErr');
       var year = $('selMemoriaYear') ? $('selMemoriaYear').value : String((new Date()).getFullYear());
       setBtnBusy('btnOpenMemoria', true, 'Generant...', 'Generar Memòria (1 clic)');
@@ -10070,8 +10707,12 @@
     }
 
     function closeMemoriaView() {
-      showOnly('viewAdmin');
-      showAdminSub('admSetup');
+      if (state.memoriaReturnView === 'viewPanelAdmin' && getPinForRole('admin')) {
+        showOnly('viewPanelAdmin');
+      } else {
+        switchBottomTab('memoria');
+        showMemoriaHubTab('pdf');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
