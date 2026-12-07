@@ -1989,6 +1989,111 @@
     }
     .chk-mini input { width: 17px; height: 17px; accent-color: var(--green); }
 
+    .mem-inst-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #1C4D32;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #1C4D32;
+      letter-spacing: 0.5px;
+    }
+    .mem-sfadf-box {
+      border: 2px solid #1C4D32;
+      border-radius: 12px;
+      background: #FAF7EC;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .mem-hierarchy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 12px 0;
+    }
+    .mem-hier-box {
+      border: 2px solid #1A1E1B;
+      background: #FFFFFF;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 12px;
+      text-align: center;
+      max-width: 460px;
+      width: 100%;
+    }
+    .mem-hier-arrow { font-weight: 900; font-size: 16px; color: #1C4D32; line-height: 1; }
+    .mem-alfa-badge {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-weight: 900;
+      font-size: 11px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+    .mem-sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    @media (max-width: 720px) { .mem-sectors-grid { grid-template-columns: 1fr; } }
+    .mem-sector-card {
+      background: #FAF7EC;
+      border: 1.5px solid #D4CEB8;
+      border-top: 4px solid #1C4D32;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .mem-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 620px) { .mem-gallery-grid { grid-template-columns: 1fr; } }
+    .mem-photo-fig {
+      margin: 0;
+      border: 1.5px solid #D4CEB8;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #FAF7EC;
+      text-align: center;
+    }
+    .mem-photo-fig img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .mem-photo-fig figcaption {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5B645E;
+    }
+    .mem-backcover {
+      text-align: center;
+      padding: 64px 20px;
+      border: 3px solid #1C4D32;
+      border-radius: 14px;
+      background: #FAF7EC;
+      margin-top: 24px;
+      page-break-before: always;
+      break-before: page;
+    }
+    .mem-backcover img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       body, html, html.dark-mode {
@@ -3377,9 +3482,11 @@
                 <select id="actCat">
                   <option value="Guàrdia forestal">Guàrdia forestal (suma hores)</option>
                   <option value="Operatiu especial">Operatiu especial (Sant Joan, PPA...)</option>
-                  <option value="Preventiva a Sabadell">Preventiva a Sabadell (hidrants, arbres...)</option>
+                  <option value="Preventiva prèvia">Preventiva prèvia (hidrants, basses, borrissol)</option>
+                  <option value="Preventiva a Sabadell">Preventiva a Sabadell (arbres, preventius...)</option>
                   <option value="Preventiva fora de Sabadell">Preventiva fora de Sabadell</option>
                   <option value="Cultural i divulgativa">Cultural i divulgativa (xerrades, escoles...)</option>
+                  <option value="Formació interna">Formació interna (jornada pràctica/teòrica)</option>
                   <option value="Formació externa">Formació externa (Federació / ISPC)</option>
                 </select>
               </div>
@@ -3707,13 +3814,28 @@
           </div>
         </div>
         <details style="margin-top:8px;">
-          <summary style="font-size:12px; font-weight:800; color:var(--green); cursor:pointer;">Ajustar cens de voluntariat per a la Memòria (opcional)</summary>
-          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:8px;">
-            <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10.5px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
-            <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10.5px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
-            <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10.5px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
-            <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10.5px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
-            <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10.5px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+          <summary style="font-size:12px; font-weight:800; color:var(--green); cursor:pointer;">Editar dades anuals de l'any seleccionat (cens, resum i Catalunya)</summary>
+          <div style="margin-top:8px;">
+            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;">
+              <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
+              <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+              <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
+              <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
+              <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:8px;">
+              <div><label class="field-lbl" for="memCatInc" style="margin:0 0 3px; font-size:10px;">Cat. Incendis</label><input type="text" id="memCatInc" placeholder="Ex: 444" style="padding:7px; font-size:12.5px;" /></div>
+              <div><label class="field-lbl" for="memCatHa" style="margin:0 0 3px; font-size:10px;">Cat. Ha total</label><input type="text" id="memCatHa" placeholder="4.026,89" style="padding:7px; font-size:12.5px;" /></div>
+              <div><label class="field-lbl" for="memCatArb" style="margin:0 0 3px; font-size:10px;">Arbrada</label><input type="text" id="memCatArb" placeholder="2.098,51" style="padding:7px; font-size:12.5px;" /></div>
+              <div><label class="field-lbl" for="memCatNoArb" style="margin:0 0 3px; font-size:10px;">No arbrada</label><input type="text" id="memCatNoArb" placeholder="1.199,09" style="padding:7px; font-size:12.5px;" /></div>
+              <div><label class="field-lbl" for="memCatPct" style="margin:0 0 3px; font-size:10px;">% forestal</label><input type="text" id="memCatPct" placeholder="0,25" style="padding:7px; font-size:12.5px;" /></div>
+            </div>
+            <label class="field-lbl" for="memCtxText" style="margin-top:8px;">Context meteorològic i balanç campanya (apartat 8.1)</label>
+            <textarea id="memCtxText" rows="2" placeholder="Deixa en blanc per mantenir el text desat a la pestanya «Memoria_Config»..." style="font-size:12.5px; padding:8px;"></textarea>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
+              <span id="memCfgSaveMsg" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden"></span>
+              <button type="button" id="btnSaveMemCfg" class="btn btn-outline btn-sm" onclick="saveMemoriaConfigFromAdmin()">Desar dades de l'any al Sheet</button>
+            </div>
           </div>
         </details>
         <div id="memGenErr" class="err-msg hidden" style="margin-top:8px;"></div>
@@ -7664,6 +7786,50 @@
       return html + '</ul>';
     }
 
+    function normalizeDrivePhotoUrl(url) {
+      var u = String(url || '').trim();
+      if (!u) return '';
+      var m = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i) || u.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+      if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
+      return u;
+    }
+
+    async function saveMemoriaConfigFromAdmin() {
+      if (!state.adminPin) return;
+      var year = $('selMemoriaYear') ? $('selMemoriaYear').value : String((new Date()).getFullYear());
+      var msg = $('memCfgSaveMsg');
+      setBtnBusy('btnSaveMemCfg', true, 'Desant...', 'Desar dades de l\'any al Sheet');
+      msg.classList.add('hidden');
+      try {
+        var payload = {
+          pin: state.adminPin,
+          year: year,
+          volTotal: $('memVolTotal').value.trim(),
+          volVerd: $('memVolVerd').value.trim(),
+          volGroc: $('memVolGroc').value.trim(),
+          permB1: $('memPermB').value.trim(),
+          permC: $('memPermC').value.trim()
+        };
+        if ($('memCatInc').value.trim()) payload.catIncendis = $('memCatInc').value.trim();
+        if ($('memCatHa').value.trim()) payload.catHaTotal = $('memCatHa').value.trim();
+        if ($('memCatArb').value.trim()) payload.catHaArbrada = $('memCatArb').value.trim();
+        if ($('memCatNoArb').value.trim()) payload.catHaNoArbrada = $('memCatNoArb').value.trim();
+        if ($('memCatPct').value.trim()) payload.catPct = $('memCatPct').value.trim();
+        if ($('memCtxText').value.trim()) payload.textContextCampanya = $('memCtxText').value.trim();
+
+        await apiPost('adminSaveMemoriaConfig', payload);
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Configuració ' + year + ' desada a «Memoria_Config»!';
+        msg.classList.remove('hidden');
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error: ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSaveMemCfg', false, null, 'Desar dades de l\'any al Sheet');
+      }
+    }
+
     async function generateMemoriaOneClick() {
       if (!state.adminPin) return;
       hideErr('memGenErr');
@@ -7672,11 +7838,24 @@
       try {
         var data = await apiGet('adminGetMemoriaData', { pin: state.adminPin, year: year });
         lastMemoriaData = data;
+        if (data.config) {
+          if ($('memVolTotal')) $('memVolTotal').value = data.config.volTotal || 25;
+          if ($('memVolVerd')) $('memVolVerd').value = data.config.volVerd || 6;
+          if ($('memVolGroc')) $('memVolGroc').value = data.config.volGroc || 19;
+          if ($('memPermB')) $('memPermB').value = data.config.permB1 || 24;
+          if ($('memPermC')) $('memPermC').value = data.config.permC || 6;
+          if ($('memCatInc')) $('memCatInc').value = data.config.catIncendis || '';
+          if ($('memCatHa')) $('memCatHa').value = data.config.catHaTotal || '';
+          if ($('memCatArb')) $('memCatArb').value = data.config.catHaArbrada || '';
+          if ($('memCatNoArb')) $('memCatNoArb').value = data.config.catHaNoArbrada || '';
+          if ($('memCatPct')) $('memCatPct').value = data.config.catPct || '';
+          if ($('memCtxText')) $('memCtxText').value = data.config.textContextCampanya || '';
+        }
         renderMemoriaDocument(data);
         showOnly('viewMemoria');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
-        showErr('memGenErr', err.message || 'No s\'ha pogut generar la Memòria. Assegura\'t d\'haver actualitzat Code.gs (v12).');
+        showErr('memGenErr', err.message || 'No s\'ha pogut generar la Memòria. Assegura\'t d\'haver actualitzat Code.gs (v13).');
       } finally {
         setBtnBusy('btnOpenMemoria', false, null, 'Generar Memòria (1 clic)');
       }
@@ -7685,21 +7864,28 @@
     function renderMemoriaDocument(d) {
       var y = d.year;
       var k = d.kpis || {};
-      var vTotal = ($('memVolTotal') ? $('memVolTotal').value : '25') || '25';
-      var vVerd = ($('memVolVerd') ? $('memVolVerd').value : '6') || '6';
-      var vGroc = ($('memVolGroc') ? $('memVolGroc').value : '19') || '19';
-      var vB1 = ($('memPermB') ? $('memPermB').value : '24') || '24';
-      var vC = ($('memPermC') ? $('memPermC').value : '6') || '6';
+      var cfg = d.config || {};
+      var vTotal = cfg.volTotal || 25;
+      var vVerd = cfg.volVerd || 6;
+      var vGroc = cfg.volGroc || 19;
+      var vB1 = cfg.permB1 || 24;
+      var vC = cfg.permC || 6;
 
       $('memToolbarTitle').textContent = 'Memòria d\'Activitat ' + y + ' · ADF Sabadell 247';
 
-      // Taula intervencions (18 columnes oficials)
+      // Taula 01: Històric Catalunya 2000-ANY
+      var catRowsHtml = (d.catalunyaHistory || []).map(function(row) {
+        var hi = (row.year === y) ? ' style="font-weight:900; background:#FFF5C2;"' : '';
+        return '<tr' + hi + '><td>' + row.year + '</td><td>' + escapeHtml(row.incendis) + '</td><td>' + escapeHtml(row.totalHa) + '</td><td>' + escapeHtml(row.arbrada) + '</td><td>' + escapeHtml(row.noArbrada) + '</td><td>' + escapeHtml(row.pct) + '</td></tr>';
+      }).join('');
+
+      // Taula actuacions Campanya (18 columnes oficials exactes)
       var intTableHtml = '';
       if (d.interventions && d.interventions.length) {
         intTableHtml = '<div class="mem-table-wrap"><table class="mem-table"><thead><tr>'
           + '<th>Data</th><th>Hora</th><th>Alfa</th><th>Població</th><th>Sector</th><th>Avís</th>'
-          + '<th>Arrib.</th><th>Tipus</th><th>Sup. (m²)</th><th>Fi</th><th>Vol.</th><th>Veh.</th>'
-          + '<th>1a</th><th>Bomb.</th><th>Altres</th><th>Remat</th><th>Veh.+</th><th>Vol.+</th>'
+          + '<th>Hora arribada</th><th>Tipus incendi</th><th>Superfície (m²)</th><th>Hora Finalització</th><th>Voluntaris</th><th>Vehicle</th>'
+          + '<th>Primera intervenció</th><th>Suport a Bombers</th><th>Altres ADF</th><th>Remat</th><th>Vehicles propis afegits</th><th>Voluntaris afegits</th>'
           + '</tr></thead><tbody>'
           + d.interventions.map(function(x) {
             return '<tr>'
@@ -7714,119 +7900,267 @@
               + '</tr>';
           }).join('') + '</tbody></table></div>';
       } else {
-        intTableHtml = '<p style="color:#5B645E; font-style:italic;">Encara no hi ha intervencions detallades registrades a la pestanya «Intervencions» per a l\'any ' + y + '. Qualsevol actuació entrada des de Cabina → Vehicles i km apareixerà aquí automàticament.</p>';
+        intTableHtml = '<p style="color:#5B645E; font-style:italic;">Encara no hi ha actuacions enregistrades a la pestanya «Intervencions» per a l\'any ' + y + '. Qualsevol intervenció registrada des de Cabina → Vehicles i km apareixerà automàticament en aquesta taula.</p>';
       }
 
-      // Taula formacions internes (des de Resultats)
-      var trainHtml = '';
+      // Secció 4: Vehicles (inclou S-600 només per a 2025 o anteriors)
+      var vehiclesIntro = cfg.textVehiclesNovetat || 'L\'ADF de Sabadell disposa de 3 vehicles lleugers tipus pick-up equipats amb sistema d\'aigua d\'alta pressió destinats a Primeres Intervencions Ràpides (S-401, S-402 i S-403) i un camió tipus 4×4 (S-200) dotat d\'un equip de baixa pressió. Tots els vehicles estan dotats d\'emissores fixes.';
+      var vehiclesListHtml = '';
+      if (y <= 2025) {
+        vehiclesListHtml += '<p><strong>&rarr; Sabadell 600 (S-600), Land Rover Discovery</strong>, vehicle lleuger sense kit d\'extinció (donat de baixa al setembre de 2025 i substituït pel S-403). Té assignades com a funcions principals el transport de voluntaris, eines i avituallament. Amb capacitat per a 4–5 persones.</p>';
+      }
+      vehiclesListHtml += ''
+        + '<p><strong>&rarr; Sabadell 401 (S-401), Pick-Up Isuzu</strong>, vehicle lleuger equipat amb un sistema d\'alta pressió i amb una capacitat de 600 L. Disposa de mànegues d\'aigua, eines manuals, serra mecànica, material divers utilitzat en cas d\'actuació i combustible per a la bomba a pressió i per a la serra mecànica. La seva tasca principal, com la del S-402 i S-403, és la d\'actuar com a vehicle de Primera Intervenció. Com a tasques secundàries té el transport de voluntaris, eines i avituallament. Amb capacitat per a 4–5 persones.</p>'
+        + '<p><strong>&rarr; Sabadell 402 (S-402), Pick-Up Mitsubishi L200</strong>, equipat amb un sistema d\'alta pressió i amb una capacitat de 500–600 L. Disposa de mànegues d\'aigua, eines manuals, serra mecànica, material divers utilitzat en cas d\'actuació i combustible per a la bomba a pressió i per a la serra mecànica. La seva tasca principal, com la del S-401 i S-403, és la d\'actuar com a vehicle de Primera Intervenció. Com a tasques secundàries té el transport de voluntaris, eines i avituallament. Amb capacitat per a 4–5 persones.</p>'
+        + '<p><strong>&rarr; Sabadell 403 (S-403), Pick-Up Toyota Hilux</strong>, equipat amb un sistema d\'alta pressió i amb una capacitat de 600 L. Disposa de mànegues d\'aigua, eines manuals, serra mecànica, material divers utilitzat en cas d\'actuació i combustible per a la bomba a pressió i per a la serra mecànica. La seva tasca principal, com la del S-401 i S-402, és la d\'actuar com a vehicle de Primera Intervenció. Com a tasques secundàries té el transport de voluntaris, eines i avituallament. Amb capacitat per a 4–5 persones.</p>'
+        + '<p><strong>&rarr; Sabadell 200 (S-200), Camió Renault 4×4</strong> amb cabrestant frontal, equipat amb un sistema de baixa pressió i amb una capacitat de 2.500 L. Disposa de mànegues d\'aigua, eines manuals, serra mecànica, material divers utilitzat en cas d\'actuació i combustible per a la bomba a pressió i per a la serra mecànica. La seva tasca principal és la d\'actuar com a vehicle d\'Intervenció i de suport a Bombers mitjançant el trasllat d\'aigua. Com a tasques secundàries té el transport de voluntaris, eines i avituallament. Amb capacitat per a 3–4 persones.</p>'
+        + '<p><strong>Núm. total de places: 19 &nbsp;&nbsp;·&nbsp;&nbsp; Núm. total de litres: 4.200 L</strong></p>';
+
+      // Resum revisions/km flota si hi ha registres a Incidencies aquell any
+      var fleetCheckHtml = '';
+      if (d.fleet && d.fleet.totalChecks > 0) {
+        var fRows = (d.fleet.vehicles || []).map(function(fv) {
+          return '<tr><td><strong>' + escapeHtml(fv.vehicle) + '</strong></td><td>' + fv.checks + '</td><td>' + fv.avaries + '</td><td>' + (fv.kmRecorreguts ? (fmtNumCat(fv.kmRecorreguts) + ' km') : '—') + '</td></tr>';
+        }).join('');
+        fleetCheckHtml = '<h3>Control operatiu de flota (' + y + ')</h3>'
+          + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th>Vehicle</th><th>Revisions registrades</th><th>Incidències notificades</th><th>Km controlats</th></tr></thead><tbody>' + fRows + '</tbody></table></div>';
+      }
+
+      // Formacions internes (manual + automàtic del Quiz)
+      var trainTableHtml = '';
       if (d.training && d.training.sessions && d.training.sessions.length) {
-        trainHtml = '<div class="mem-table-wrap"><table class="mem-table"><thead><tr>'
-          + '<th>Sessió</th><th>Voluntaris participants</th><th>Tests realitzats</th><th>Aptes (&ge;7/10)</th><th>Nota mitjana</th>'
-          + '</tr></thead><tbody>'
+        trainTableHtml = '<p>Seguiment registrat a l\'app operativa (' + y + '): <strong>' + d.training.sessions.length + ' sessions</strong>, <strong>' + d.training.uniqueVolunteers + ' voluntaris participants</strong>, <strong>' + d.training.passedTests + '/' + d.training.totalTests + ' tests aptes (&ge;7/10)</strong> i nota mitjana de <strong>' + Number(d.training.avgGrade || 0).toFixed(1).replace('.', ',') + ' / 10</strong>.</p>'
+          + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th>Sessió</th><th>Participants</th><th>Tests</th><th>Aptes (&ge;7/10)</th><th>Nota mitjana</th></tr></thead><tbody>'
           + d.training.sessions.map(function(s) {
             return '<tr><td><strong>' + escapeHtml(s.session) + '</strong></td><td>' + s.participants + '</td><td>' + s.attempts + '</td><td>' + s.passed + '</td><td>' + s.avgGrade.toFixed(1).replace('.', ',') + ' / 10</td></tr>';
           }).join('') + '</tbody></table></div>';
-      } else {
-        trainHtml = '<p style="color:#5B645E; font-style:italic;">Les sessions de formació interna realitzades amb l\'app (F1–F6) s\'hi incorporaran automàticament des de «Resultats».</p>';
       }
-
-      // Taula flota
-      var fleetRows = (d.fleet && d.fleet.vehicles ? d.fleet.vehicles : []).map(function(fv) {
-        var desc = fv.vehicle === 'S-200' ? 'Camió Renault 4×4 · 2.500 L (Baixa pressió · 3–4 places)'
-          : (fv.vehicle === 'S-401' ? 'Pick-Up Isuzu 4×4 · 600 L (Alta pressió · 4–5 places)'
-          : (fv.vehicle === 'S-402' ? 'Pick-Up Mitsubishi L200 4×4 · 500 L (Alta pressió · 4–5 places)'
-          : 'Pick-Up Toyota Hilux Automàtic 4×4 · 600 L (Alta pressió · 4–5 places)'));
-        return '<tr><td><strong>' + escapeHtml(fv.vehicle) + '</strong></td><td>' + desc + '</td><td>' + fv.checks + '</td><td>' + fv.avaries + '</td><td>' + (fv.kmRecorreguts ? (fmtNumCat(fv.kmRecorreguts) + ' km') : '—') + '</td></tr>';
-      }).join('');
 
       var geoPoints = (d.interventions || []).filter(function(x) { return x.lat !== null && x.lon !== null; });
 
+      // Galeria d'imatges
+      var galleryHtml = '';
+      if (d.photos && d.photos.length) {
+        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2><div class="mem-gallery-grid">'
+          + d.photos.map(function(ph, idx) {
+            var src = normalizeDrivePhotoUrl(ph.url);
+            return '<figure class="mem-photo-fig"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ph.peu || ('Fotografia ' + (idx + 1))) + '" loading="lazy" /><figcaption>Fotografia ' + String(idx + 1).padStart(2, '0') + '. ' + escapeHtml(ph.peu || ph.seccio) + '</figcaption></figure>';
+          }).join('') + '</div></section>';
+      } else {
+        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2><p style="color:#5B645E; font-style:italic;">Per incloure fotografies de la campanya aquí, afegeix els enllaços (Google Drive o URL directa) i el peu de foto a la pestanya <strong>«Memoria_Fotos»</strong> del Google Sheet amb l\'any ' + y + '.</p></section>';
+      }
+
       var docHtml = ''
+        // PORTADA OFICIAL
         + '<section class="mem-cover">'
+        + '<div class="mem-inst-header"><span>AGRUPACIÓ DE DEFENSA FORESTAL · SABADELL 247</span><span>MEMÒRIA ' + y + '</span></div>'
         + '<img src="logo.png" alt="Escut ADF Sabadell 247" />'
-        + '<div style="font-size:12px; font-weight:900; letter-spacing:2px; color:#1C4D32; text-transform:uppercase;">Agrupació de Defensa Forestal · Registre núm. 247</div>'
+        + '<div style="font-size:13px; font-weight:900; letter-spacing:2px; color:#1C4D32; text-transform:uppercase;">A.D. Forestal Sabadell · Núm. 247</div>'
         + '<div class="mem-cover-title">MEMÒRIA D\'ACTIVITAT ' + y + '</div>'
-        + '<div style="font-size:16px; font-weight:800; color:#1C4D32;">ADF Sabadell 247 · Vallès Occidental</div>'
-        + '<p class="mem-cover-sub">Membre del Secretariat de Federacions d\'Agrupacions de Defensa Forestal de Catalunya (SFADF) i de la Federació d\'ADF del Vallès Occidental · Amb la col·laboració de l\'Ajuntament de Sabadell.</p>'
-        + '<div style="margin-top:18px; font-size:11.5px; font-weight:700; color:#5B645E;">Document generat automàticament des de la Base de Dades Operativa · ' + escapeHtml(d.generatedAt || '') + '</div>'
+        + '<div class="mem-sfadf-box" style="margin-top:26px; margin-bottom:0;">'
+        + '<p style="margin:0 0 10px; font-weight:700;">L\'ADF de Sabadell forma part del Secretariat de les Federacions d\'Agrupacions de Defensa Forestal (SFADF) que agrupa sota una estructura funcional la gran majoria de les ADF de Catalunya, per tal de tenir una única veu davant les administracions en les polítiques de prevenció i ajudes.</p>'
+        + '<div style="font-weight:900; color:#123221; font-size:13.5px;">Secretariat ADF de Catalunya &nbsp;&nbsp;·&nbsp;&nbsp; Amb la col·laboració de l\'Ajuntament de Sabadell</div>'
+        + '</div>'
+        + '<div style="margin-top:16px; font-size:11px; font-weight:700; color:#5B645E;">Generat automàticament el ' + escapeHtml(d.generatedAt || '') + '</div>'
         + '</section>'
 
+        // 1. INTRODUCCIÓ
         + '<section class="mem-sec">'
-        + '<h2>1. Introducció, orígens i marc normatiu</h2>'
-        + '<p>Les Agrupacions de Defensa Forestal (ADF) són entitats sense afany de lucre formades per propietaris forestals, ajuntaments i voluntariat que tenen com a finalitat la prevenció, vigilància i suport a l\'extinció d\'incendis forestals, regulades a Catalunya des del 1986 arran del programa <em>Foc Verd</em>.</p>'
-        + '<p>L\'<strong>ADF Sabadell</strong> figura inscrita al Registre d\'ADF de Catalunya amb el <strong>núm. 247</strong> (adhesió del Ple de l\'Ajuntament de Sabadell el 27 de setembre de 1995; conveni municipal vigent d\'estacionament, manteniment i suport del 2 d\'octubre de 2018). El terme municipal de Sabadell està qualificat pel Pla <strong>INFOCAT</strong> com a municipi d\'alt risc d\'incendi forestal i disposa del <strong>DUPROCIM</strong> (homologat el 27/06/2023) i del <strong>Pla Municipal de Prevenció d\'Incendis Forestals (PPI 2023–2028)</strong>.</p>'
+        + '<h2>1. INTRODUCCIÓ:</h2>'
+        + '<p>Les Agrupacions de Defensa Forestal (ADF) són entitats sense afany de lucre formades per propietaris forestals, ajuntaments dels municipis del seu àmbit territorial, voluntaris i voluntàries i entitats municipals adherides segons conveni que tenen com a finalitat la prevenció, vigilància i lluita contra els incendis forestals. Les Agrupacions de Defensa Forestal es varen regular a partir de l\'any 1986 com a conseqüència del programa «Foc Verd» elaborat pel Departament d\'Agricultura, Ramaderia i Pesca de la Generalitat de Catalunya amb posterioritat a la primera gran onada d\'incendis forestals que es va produir al país.</p>'
+        + '<p><strong>Els objectius principals d\'una ADF són:</strong></p>'
+        + '<ul>'
+        + '<li>Elaboració i execució col·lectiva de programes de vigilància i prevenció d\'incendis forestals.</li>'
+        + '<li>Col·laboració activa en l\'organització, el control i l\'execució de mesures dictades o que es dictin per la Direcció General del Medi Natural en matèria de prevenció, o amb qualsevol altre organisme que tingui autoritat i competència en la lluita contra els incendis forestals.</li>'
+        + '<li>Realització de campanyes de divulgació entre els titulars de terrenys forestals sobre les accions de prevenció i lluita contra els incendis forestals.</li>'
+        + '<li>Sensibilització sobre la població rural i urbana en el territori de l\'ADF.</li>'
+        + '<li>Execució de plans de prevenció, creació i manteniment d\'infraestructura, xarxa de camins i punts d\'aigua.</li>'
+        + '<li>Suport a l\'extinció d\'incendis forestals.</li>'
+        + '</ul>'
+        + '<p>Jeràrquica i majoritàriament a Catalunya les ADF s\'organitzen de la següent manera:</p>'
+        + '<div class="mem-hierarchy">'
+        + '<div class="mem-hier-box">SECRETARIAT DE FEDERACIONS D\'AGRUPACIONS DE DEFENSA FORESTAL</div>'
+        + '<div class="mem-hier-arrow">&darr;</div>'
+        + '<div class="mem-hier-box">FEDERACIONS COMARCALS D\'AGRUPACIONS DE DEFENSA FORESTAL</div>'
+        + '<div class="mem-hier-arrow">&darr;</div>'
+        + '<div class="mem-hier-box">AGRUPACIONS DE DEFENSA FORESTAL D\'ÀMBIT MUNICIPAL O SUPRAMUNICIPAL</div>'
+        + '</div>'
+        + '<p><strong>SECRETARIAT DE FEDERACIONS D\'AGRUPACIONS DE DEFENSA FORESTAL:</strong> Es va crear l\'any 1999 per tal d\'agrupar sota una estructura funcional totes les ADF de Catalunya i així tenir una única veu davant les administracions en les polítiques de prevenció i ajudes. El secretariat està registrat com a associació sense ànim de lucre al registre d\'associacions de la Direcció General de Dret i d\'Entitats Jurídiques del Departament de Justícia, Drets i Memòria. Les funcions bàsiques del Secretariat s\'estructuren en tres blocs: actuacions coordinades de suport a les ADF i Federacions; representació de les mateixes davant les administracions a nivell nacional; i assessorament a l\'administració en matèria de Prevenció d\'Incendis Forestals.</p>'
+        + '<p><strong>FEDERACIONS D\'AGRUPACIONS DE DEFENSA FORESTAL:</strong> Les Federacions d\'ADF són entitats sense afany de lucre constituïdes per a promocionar, gestionar i coordinar les ADF que en formen part, donant suport a les seves actuacions i representant-les quan això sigui pertinent. Actualment n\'estan constituïdes les següents: Federació ADF\'s del Berguedà, Federació ADF\'s del Vallès Oriental, Federació ADF\'s del Vallès Occidental, Federació ADF\'s del Penedès/Garraf, Federació ADF\'s del Bages/Moianès, Federació ADF\'s d\'Osona, Federació ADF\'s del Maresme, Federació ADF\'s de l\'Anoia, Federació ADF\'s de l\'Alt Empordà, Federació d\'ADF\'s de les Gavarres i Federació ADF\'s del Baix Llobregat.</p>'
         + '</section>'
 
+        // 2. ORÍGENS I OBJECTIUS DE L'ADF SABADELL
         + '<section class="mem-sec">'
-        + '<h2>2. Organització i cens de voluntariat (' + y + ')</h2>'
+        + '<h2>2. ORÍGENS I OBJECTIUS DE L\'ADF SABADELL</h2>'
+        + '<p>L\'Agrupació de Defensa Forestal de Sabadell, d\'ara endavant «ADF Sabadell», és una agrupació constituïda a l\'empara de la Llei 6/1988, de 30 de març, forestal de Catalunya i l\'Ordre de 6 d\'octubre de 1986 per la qual es regulen les Agrupacions de Defensa Forestal. Figura inscrita, des del 28 de setembre de 1996, al registre d\'Agrupacions de Defensa Forestal de Catalunya que gestiona en l\'actualitat el Departament d\'Agricultura, Ramaderia i Pesca de la Generalitat de Catalunya al Volum 3, Foli 17 i el núm. 247, al foli 17.</p>'
+        + '<p>L\'origen de la seva constitució va ser amb el record present dels incendis del 1994 que varen afectar tant a Sabadell com la resta de país, en els que va quedar palès que no es disposava dels mitjans tècnics ni humans necessaris per abordar focs d\'aquesta envergadura (G.I.F.). L\'Agrupació està integrada per propietaris forestals i persones voluntàries.</p>'
+        + '<p>D\'acord a l\'article 4 dels seus estatuts vigents, els objectius i finalitats de l\'ADF Sabadell, amb caràcter enunciatiu i no limitatiu, són els següents:</p>'
+        + '<ol type="a">'
+        + '<li>L\'elaboració i execució col·lectiva d\'un programa d\'actuacions urgents en cas d\'incendi forestal, així com de programes de reforestació dels terrenys afectats, si s\'escau.</li>'
+        + '<li>La col·laboració activa en l\'organització, el control i l\'execució de mesures dictades o que dicti el Departament de Territori i Sostenibilitat de la Generalitat de Catalunya o qualsevol altre organisme que el pogués substituir en les seves funcions i els que en resultin competents pel que fa a les funcions de prevenció i lluita contra els incendis forestals.</li>'
+        + '<li>La planificació i execució de les mesures adequades de prevenció d\'incendis forestals mitjançant el corresponent Pla de Prevenció amb l\'ajut tècnic i econòmic establert en cada moment per l\'Administració competent, ja sigui per voluntat de la pròpia ADF o per estar qualificat, en el seu cas, el terme municipal com a zona d\'alt risc d\'incendi forestal en la forma prevista per la Llei 6/1988, així com l\'elaboració i execució col·lectiva de programes i protocols de vigilància i prevenció d\'incendis forestals.</li>'
+        + '<li>La creació i execució de campanyes de divulgació i sensibilització entre els propietaris de terrenys forestals i els ciutadans del terme municipal, respecte de les accions de prevenció i lluita contra els incendis forestals.</li>'
+        + '<li>La coordinació i col·laboració amb la Federació d\'ADF del Vallès Occidental i d\'altres ADF\'s, especialment pel que fa a les constituïdes als municipis veïns.</li>'
+        + '<li>L\'elaboració i execució col·lectiva de programes i protocols de vigilància i prevenció d\'incendis forestals.</li>'
+        + '</ol>'
+        + '<p>El Ple de l\'Ajuntament, en sessió plenària del 27 de setembre de 1995, va aprovar l\'adhesió de l\'Ajuntament de Sabadell a l\'Agrupació de Defensa Forestal.</p>'
+        + '<p>El Pla de Protecció Civil per a risc d\'incendis a Catalunya (INFOCAT) determina que el nivell de risc d\'incendis que afecta el terme municipal de Sabadell és alt. La qualificació del terme municipal de Sabadell com a municipi d\'alt risc d\'incendi i zona de vulnerabilitat mitja recollides en el Pla INFOCAT obliguen a la redacció d\'un Pla d\'Actuació Municipal específic per a risc d\'incendis forestals, incorporat dins del Document Únic de Protecció Civil Municipal (DUPROCIM) de Sabadell homologat el 27 de juny de 2023 per la Comissió de Protecció Civil de Catalunya i amb una vigència de 4 anys.</p>'
+        + '<p>El Ple de l\'Ajuntament de Sabadell, en sessió del 25 d\'octubre de 2000, va aprovar el Pla municipal de Prevenció d\'Incendis forestals (PPI) de Sabadell redactat per primera vegada el 31/12/1997 des de l\'OTPMIF de la Diputació de Barcelona (revisions el 2004, 2008, 2012 i 2018). L\'última actualització del PPI de Sabadell 2023–2028 (6a revisió) té vigència fins al 31/12/2028. En data 2 d\'octubre de 2018 l\'Ajuntament de Sabadell i l\'ADF Sabadell han subscrit un conveni de col·laboració per a l\'estacionament i manteniment dels vehicles destinats a la prevenció d\'incendis forestals, així com l\'ús dels vestuaris i suport del camió-cisterna.</p>'
+        + '</section>'
+
+        // 3. ORGANITZACIÓ
+        + '<section class="mem-sec">'
+        + '<h2>3. ORGANITZACIÓ DE L\'AGRUPACIÓ DE DEFENSA FORESTAL DE SABADELL EL ' + y + ':</h2>'
         + '<div class="mem-org-box">'
         + '<div class="mem-org-node" style="background:#123221; color:#F2C418;">JUNTA DIRECTIVA</div>'
-        + '<div class="mem-org-row"><div class="mem-org-node">1r Cap Operatiu</div><div class="mem-org-node">2n Cap Operatiu · Administració</div></div>'
-        + '<div class="mem-org-row"><div class="mem-org-node">Cap de Colla · Formació i Manteniment</div><div class="mem-org-node">Cap de Colla · Nous Voluntaris</div><div class="mem-org-node">Cap de Colla · Convocatòries</div><div class="mem-org-node">Caps de Colla · Suport</div></div>'
-        + '<div class="mem-org-node">VOLUNTARIAT OPERATIU (GRUP D\'INTERVENCIÓ I GRUP D\'ACTUACIÓ)</div>'
+        + '<div class="mem-org-row"><div class="mem-org-node">1r. CAP OPERATIU</div><div class="mem-org-node">2n. CAP OPERATIU<br/><small>Resp. Administració</small></div></div>'
+        + '<div class="mem-org-row">'
+        + '<div class="mem-org-node">CAP DE COLLA<br/><small>Resp. Formació i Manteniment</small></div>'
+        + '<div class="mem-org-node">CAP DE COLLA<br/><small>Resp. Nous Voluntaris i Voluntàries</small></div>'
+        + '<div class="mem-org-node">CAP DE COLLA<br/><small>Suport</small></div>'
+        + '<div class="mem-org-node">CAP DE COLLA<br/><small>Resp. Convocatòries</small></div>'
+        + '<div class="mem-org-node">CAP DE COLLA<br/><small>Suport</small></div>'
         + '</div>'
-        + '<div class="mem-kpi-grid">'
-        + '<div class="mem-kpi"><strong>' + escapeHtml(vTotal) + '</strong><span>Voluntaris actius</span><small>Cens operatiu ' + y + '</small></div>'
-        + '<div class="mem-kpi"><strong>' + escapeHtml(vGroc) + '</strong><span>Grup d\'Intervenció</span><small>Carnet Groc</small></div>'
-        + '<div class="mem-kpi"><strong>' + escapeHtml(vVerd) + '</strong><span>Grup d\'Actuacions</span><small>Carnet Verd</small></div>'
-        + '<div class="mem-kpi"><strong>' + escapeHtml(vB1) + ' / ' + escapeHtml(vC) + '</strong><span>Permisos B1 / C</span><small>Conductors habilitats</small></div>'
+        + '<div class="mem-org-node">VOLUNTÀRIES I VOLUNTARIS</div>'
         + '</div>'
+        + '<p>El primer Cap Operatiu és el responsable del bon funcionament dels voluntaris i coordinació de les tasques realitzades per aquests. Alhora també és la persona de coordinació entre els voluntaris i els membres de la Junta de l\'ADF. El segon Cap Operatiu realitza tasques de suport del primer Cap Operatiu i assumeix les tasques d\'aquest en cas que no ho pugui fer ell. Per sota dels dos Caps Operatius hi han els Caps de Colla que coordinen el treball dels voluntaris al bosc i realitzen tasques logístiques, administratives, acollida, formació, dinamització i manteniment dels vehicles i eines.</p>'
+        + '<p><strong>Persones voluntàries:</strong> El voluntari forestal és aquella persona que participa lliurement i de forma altruista a favor del medi ambient de manera organitzada i a través d\'entitats amb voluntariat que disposen de projectes dedicats a la conservació dels terrenys forestals; des de les tasques d\'educació i sensibilització ambientals fins a la protecció i millora directa.</p>'
+        + '<ul>'
+        + '<li><strong>Núm. de voluntaris:</strong> ' + escapeHtml(vTotal) + '</li>'
+        + '<li><strong>Núm. de voluntaris del Grup d\'Actuacions (antic Carnet Verd):</strong> ' + escapeHtml(vVerd) + '</li>'
+        + '<li><strong>Núm. de voluntaris del Grup d\'Intervenció (antic Carnet Groc):</strong> ' + escapeHtml(vGroc) + '</li>'
+        + '<li><strong>Núm. de voluntaris amb permís de conducció B1:</strong> ' + escapeHtml(vB1) + '</li>'
+        + '<li><strong>Núm. de voluntaris amb permís de conducció C:</strong> ' + escapeHtml(vC) + '</li>'
+        + '</ul>'
         + '</section>'
 
+        // 4. VEHICLES
         + '<section class="mem-sec">'
-        + '<h2>3. Flota de vehicles i comunicacions</h2>'
-        + '<p>Flota operativa de <strong>4 vehicles 4×4</strong> (19 places totals i 4.200 L de capacitat conjunta d\'aigua) dotats d\'emissores mòbils de 80 MHz i 150 MHz, 22 portàtils de 150 MHz, 2 emissores fixes a la Base de La Salut i emissora RESCAT.</p>'
-        + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th>Indicatiu</th><th>Tipus i dotació</th><th>Revisions ' + y + '</th><th>Incidències</th><th>Km controlats</th></tr></thead><tbody>'
-        + fleetRows
+        + '<h2>4. VEHICLES:</h2>'
+        + '<p>' + escapeHtml(vehiclesIntro) + '</p>'
+        + vehiclesListHtml
+        + fleetCheckHtml
+        + '</section>'
+
+        // 5. COMUNICACIONS
+        + '<section class="mem-sec">'
+        + '<h2>5. COMUNICACIONS:</h2>'
+        + '<p>Les comunicacions són fonamentals en les nostres tasques. Disposem d\'emissores mòbils a cada vehicle, tant de 80 MHz com de 150 MHz; portàtils de 150 MHz i 2 emissores fixes a la Base de La Salut. A més, també disposem d\'una emissora connectada a la xarxa RESCAT per estar comunicats amb el Control Central de les ADF de Catalunya en cas que fos necessari.</p>'
+        + '<div class="mem-table-wrap"><table class="mem-table" style="max-width:440px;"><thead><tr><th>EMISSORES</th><th>FREQÜÈNCIA</th><th>QUANTITAT</th></tr></thead><tbody>'
+        + '<tr><td>PORTÀTILS</td><td>150 MHz</td><td>22</td></tr>'
+        + '<tr><td>MÒBILS</td><td>80 MHz</td><td>4</td></tr>'
+        + '<tr><td>MÒBILS</td><td>150 MHz</td><td>4</td></tr>'
+        + '<tr><td>FIXES</td><td>80 MHz</td><td>1</td></tr>'
+        + '<tr><td>FIXES</td><td>150 MHz</td><td>1</td></tr>'
         + '</tbody></table></div>'
         + '</section>'
 
+        // 6. XARXES SOCIALS I APLICACIONS
         + '<section class="mem-sec">'
-        + '<h2>4. Resum de la Campanya Forestal ' + y + '</h2>'
+        + '<h2>6. XARXES SOCIALS I APLICACIONS:</h2>'
+        + '<p>La presència de l\'ADF Sabadell a les xarxes socials obertes la podem trobar per tres vies: <strong>Facebook:</strong> ADF247Sabadell · <strong>Instagram:</strong> @adfsabadell · <strong>X:</strong> Adf247Sabadell · <strong>Correu:</strong> adfsabadell@hotmail.com.</p>'
+        + '<p>Respecte a les xarxes que usem per la feina interna disposem de diversos grups de WhatsApp: <strong>Grup de Voluntaris</strong> (obert a tots els voluntaris per relacions socials), <strong>Grup d\'Intervenció</strong> (canal unidireccional per comunicats, emergències i intervencions) i el grup de <strong>Caps Operatius</strong> amb la Federació d\'ADF del Vallès Occidental.</p>'
+        + '<p>Per a la generació d\'informes i donar-se d\'alta o baixa de servei o guàrdia, tots els voluntaris tenen accés a l\'aplicació <strong>ControlADF</strong> creada per la Federació del Vallès Occidental, amb localitzadors als vehicles per conèixer en temps real els recursos propis, d\'ADF veïnes i del GEPIF. Així mateix, cada vehicle lleuger disposa d\'una tablet equipada amb formularis digitals i l\'<strong>App Operativa ADF Sabadell 247</strong> (manual offline, GPS UTM, triangulació, meteo XEMA, Pla Alfa i formacions).</p>'
+        + '</section>'
+
+        // 7. PLA ALFA
+        + '<section class="mem-sec">'
+        + '<h2>7. PLA ALFA:</h2>'
+        + '<p>El Pla Alfa és el procediment operatiu establert pel Cos d\'Agents Rurals que defineix les actuacions dels efectius de vigilància i prevenció d\'incendis forestals desplegats sobre el territori, davant les situacions de perill d\'incendi forestal que es puguin produir. Aquest pla és vigent durant tot l\'any i avalua diàriament les situacions de perill en una escala de 5 nivells operatius a escala municipal, que van del 0 (perill baix) al 4 (perill extrem).</p>'
+        + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th style="width:165px;">Nivell</th><th>Actuacions bàsiques</th></tr></thead><tbody>'
+        + '<tr><td><span class="mem-alfa-badge" style="background:#FFFFFF; color:#1A1E1B;">NIVELL 0</span><br/>Perill baix d\'incendi</td><td>Cal seguir les mesures preventives bàsiques.</td></tr>'
+        + '<tr><td><span class="mem-alfa-badge" style="background:#F2C418; color:#181C19;">NIVELL 1</span><br/>Perill moderat d\'incendi</td><td>Estan regulades determinades activitats amb risc d\'incendi a menys de 500 metres de terreny forestal, com ara crema de restes vegetals, focs d\'esbarjo i fogonets de gas.</td></tr>'
+        + '<tr><td><span class="mem-alfa-badge" style="background:#E67E22; color:#FFFFFF;">NIVELL 2</span><br/>Perill alt d\'incendi</td><td>Estan regulades o suspeses la major part d\'activitats amb risc d\'incendi. A les restriccions del nivell 1 s\'hi sumen pirotècnia, castells de focs, barbacoes i certes tasques agrícoles. S\'activa la fase de prealerta del Pla INFOCAT.</td></tr>'
+        + '<tr><td><span class="mem-alfa-badge" style="background:#C94022; color:#FFFFFF;">NIVELL 3</span><br/>Perill molt alt d\'incendi</td><td>Suspeses totes les activitats de risc amb algunes excepcions d\'activitats essencials com certes tasques agrícoles, que queden regulades. Continua activa la fase de prealerta del Pla INFOCAT.</td></tr>'
+        + '<tr><td><span class="mem-alfa-badge" style="background:#900202; color:#FFFFFF;">NIVELL 4</span><br/>Perill extrem d\'incendi</td><td>Es pot restringir l\'accés als espais naturals protegits i altres zones forestals d\'alta freqüentació, excepte per al veïnat i els serveis essencials. S\'activa la fase d\'alerta del Pla INFOCAT.</td></tr>'
+        + '</tbody></table></div>'
+        + '</section>'
+
+        // 8. ACTIVITATS REALITZADES [ANY]
+        + '<section class="mem-sec">'
+        + '<h2>8. ACTIVITATS REALITZADES ' + y + ':</h2>'
+        + '<p>Durant aquest any ' + y + ' els voluntaris de l\'ADF de Sabadell han realitzat tasques principalment en 3 àmbits: <strong>actuacions de prevenció, vigilància i extinció d\'incendis durant la campanya d\'estiu</strong> (Operatiu de Sant Joan, vigilància en punts estàtics i rutes, extinció i sensibilització), <strong>campanyes de suport a la ciutat</strong> (remullades, Cavalcada de Reis, retirada d\'arbres i revisió de camins, operatiu del Castell de Focs de Festa Major) i <strong>altres activitats</strong> (recerca de desapareguts, campanyes solidàries, events esportius, formacions internes i taules rodones de voluntariat).</p>'
+
+        // 8.1 RESUM CAMPANYA FORESTAL
+        + '<h3>8.1 Resum campanya forestal ' + y + '</h3>'
+        + '<p>Durant les sortides diàries es realitzen tasques de vigilància pel Rodal de Sabadell (punts estàtics i rutes) dividides en tres sectors per actuar amb la màxima eficàcia:</p>'
+        + '<div class="mem-sectors-grid">'
+        + '<div class="mem-sector-card"><strong>Sector 1</strong><br/>Can Piteu · Can Fadó Nou · Can Mimó · Ca n\'Alzina · Can Mauri · La Salut · Can Manent · Can Domènech · Torre del Canonge · Togores · Can Moragues · Torre Turull.<br/><em>Enllaç: Polinyà, Sentmenat i Castellar del Vallès.</em></div>'
+        + '<div class="mem-sector-card"><strong>Sector 2</strong><br/>Can Cunill · Can Gambús · Can Llong · Castellarnau · Mas Canals · Can Ustrell · Can Argelaguet · Cruïlla Matadepera.<br/><em>Enllaç: Sant Quirze, Terrassa, Matadepera i Castellar del Vallès.</em></div>'
+        + '<div class="mem-sector-card"><strong>Sector 3</strong><br/>Parc Agrari · Zona Aeroport i Sant Pau.<br/><em>Enllaç: Barberà del Vallès, Badia del Vallès, Cerdanyola del Vallès i Bellaterra.</em></div>'
+        + '</div>'
+        + (cfg.textContextCampanya ? ('<p>' + escapeHtml(cfg.textContextCampanya) + '</p>') : '')
+        + '<h3>Taula 01. Històric superfície afectada a Catalunya (2000–' + y + ')</h3>'
+        + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th>Any</th><th>Incendis (nombre)</th><th>Superfície forestal afectada (ha)</th><th>Arbrada</th><th>No arbrada</th><th>% sobre superfície forestal total</th></tr></thead><tbody>' + catRowsHtml + '</tbody></table></div>'
+        + (cfg.textComarcaMunicipi ? ('<p>' + escapeHtml(cfg.textComarcaMunicipi) + '</p>') : '')
+
+        + '<h3>Llistat d\'actuacions durant la Campanya ' + y + ':</h3>'
+        + intTableHtml
+
+        + '<h3>Resum any ' + y + ':</h3>'
         + '<div class="mem-kpi-grid">'
         + '<div class="mem-kpi"><strong>' + fmtNumCat(k.intervencionsTotal) + '</strong><span>Intervencions totals</span><small>Sabadell: ' + k.intervencionsSabadell + ' · Fora: ' + k.intervencionsFora + '</small></div>'
         + '<div class="mem-kpi"><strong>' + fmtNumCat(k.superficieM2) + ' m²</strong><span>Superfície intervinguda</span><small>' + Number(k.superficieHa || 0).toFixed(4).replace('.', ',') + ' hectàrees</small></div>'
         + '<div class="mem-kpi"><strong>' + fmtNumCat(k.horesGuardia) + ' h</strong><span>Hores de guàrdia</span><small>' + fmtNumCat(k.jornades8h) + ' jornades de 8 h</small></div>'
         + '<div class="mem-kpi"><strong>' + k.primeraIntervencio + ' / ' + k.suportBombers + '</strong><span>1a Interv. / Suport Bomb.</span><small>Remat: ' + k.remat + ' · Altres ADF: ' + k.altresADF + '</small></div>'
         + '</div>'
-        + '<p><strong>Sectors de vigilància del Rodal:</strong> Sector 1 (Can Piteu, Can Fadó Nou, Can Mimó, Ca n\'Alzina, Can Mauri, La Salut, Can Manent, Can Domènech, Torre del Canonge, Togores, Can Moragues, Torre Turull) · Sector 2 (Can Cunill, Can Gambús, Can Llong, Castellarnau, Mas Canals, Can Ustrell, Can Argelaguet, Cruïlla Matadepera) · Sector 3 (Parc Agrari, Aeroport i Sant Pau).</p>'
-        + '<h3>4.1 Llistat d\'actuacions registrades (' + y + ')</h3>'
-        + intTableHtml
-        + (geoPoints.length ? ('<h3>4.2 Mapa d\'intervencions (' + geoPoints.length + ' punts geolocalitzats)</h3><div id="memLeafletMap"></div>') : '')
-        + '<h3>4.3 Evolució històrica (2020–' + y + ')</h3>'
-        + '<div class="mem-charts-grid">'
-        + '<div class="mem-chart-card"><h4>Comparativa intervencions / superfície intervinguda (m²)</h4>' + buildHistorySvgChart(d.history, 'interventions') + '</div>'
-        + '<div class="mem-chart-card"><h4>Evolució hores de guàrdia forestal</h4>' + buildHistorySvgChart(d.history, 'hours') + '</div>'
-        + '</div>'
-        + '</section>'
-
-        + '<section class="mem-sec">'
-        + '<h2>5. Operatius especials, activitats preventives i divulgatives</h2>'
-        + renderActivityBlockHtml('5.1 Operatius especials', d.activities.operatius, 'Cap operatiu especial registrat encara per a ' + y + '.')
-        + renderActivityBlockHtml('5.2 Activitats preventives a Sabadell', d.activities.preventivesSbd, 'Cap activitat preventiva a Sabadell registrada encara per a ' + y + '.')
-        + renderActivityBlockHtml('5.3 Activitats preventives fora de Sabadell', d.activities.preventivesFora, 'Cap activitat preventiva fora de Sabadell registrada encara per a ' + y + '.')
-        + renderActivityBlockHtml('5.4 Activitats culturals i divulgatives', d.activities.culturals, 'Cap activitat cultural o divulgativa registrada encara per a ' + y + '.')
-        + '</section>'
-
-        + '<section class="mem-sec">'
-        + '<h2>6. Formacions internes i externes (' + y + ')</h2>'
-        + '<p>Balanç de formació interna registrada a l\'app operativa: <strong>' + (d.training.sessions.length || 0) + ' sessions</strong>, <strong>' + (d.training.uniqueVolunteers || 0) + ' voluntaris participants</strong>, <strong>' + (d.training.passedTests || 0) + '/' + (d.training.totalTests || 0) + ' tests aptes (&ge;7/10)</strong> i nota mitjana de <strong>' + Number(d.training.avgGrade || 0).toFixed(1).replace('.', ',') + ' / 10</strong>.</p>'
-        + trainHtml
-        + renderActivityBlockHtml('6.1 Formacions externes (Federació / ISPC)', d.activities.formacionsExternes, 'Cap formació externa registrada encara per a ' + y + '.')
-        + '</section>'
-
-        + '<section class="mem-sec">'
-        + '<h2>7. Reptes i prioritats per a la propera campanya</h2>'
         + '<ul>'
-        + '<li><strong>Local estable i centralitzat al nucli urbà:</strong> imprescindible per agrupar material, operativa i activitats ciutadanes (portes obertes, conferències i tallers escolars).</li>'
-        + '<li><strong>Modernització contínua de vehicles i equipament:</strong> adaptació a temporades de calor més llargues i episodis meteorològics extrems.</li>'
-        + '<li><strong>Integració operativa local:</strong> millorar la participació de l\'ADF en la gestió in situ d\'episodis de risc local i consolidar la seva presència dins el DUPROCIM.</li>'
+        + '<li><strong>Intervencions totals:</strong> ' + fmtNumCat(k.intervencionsTotal) + '</li>'
+        + '<li><strong>Superfície total intervinguda:</strong> ' + fmtNumCat(k.superficieM2) + ' m² &rarr; ' + Number(k.superficieHa || 0).toFixed(4).replace('.', ',') + ' hectàrees</li>'
+        + '<li><strong>Intervencions a Sabadell:</strong> ' + k.intervencionsSabadell + '</li>'
+        + '<li><strong>Intervencions fora de Sabadell:</strong> ' + k.intervencionsFora + '</li>'
+        + '<li><strong>Hores totals dedicades únicament a les guàrdies forestals:</strong> ' + fmtNumCat(k.horesGuardia) + ' hores, que equivalen a ' + fmtNumCat(k.jornades8h) + ' jornades de 8 hores.</li>'
         + '</ul>'
+
+        + (geoPoints.length ? ('<h3>Mapa 03. Representació visual dels punts on l\'ADF ha intervingut durant la Campanya ' + y + '</h3><div id="memLeafletMap"></div>') : '')
+
+        + '<div class="mem-charts-grid">'
+        + '<div class="mem-chart-card"><h4>Comparativa intervencions / superfície intervinguda 2020–' + y + '</h4>' + buildHistorySvgChart(d.history, 'interventions') + '</div>'
+        + '<div class="mem-chart-card"><h4>Evolució hores de guàrdia 2020–' + y + '</h4>' + buildHistorySvgChart(d.history, 'hours') + '</div>'
+        + '</div>'
+
+        + renderActivityBlockHtml('Operatius especials:', d.activities.operatius, 'Cap operatiu especial registrat encara per a ' + y + '.')
+        + renderActivityBlockHtml('Activitats preventives prèvies a la campanya:', d.activities.preventivesPrevies, 'Revisió d\'hidrants, basses d\'aigua (Togores, La Salut i Can Prim) i remullades preventives de borrissol.')
+        + '</section>'
+
+        // 8.2, 8.3, 8.4, 8.5
+        + '<section class="mem-sec">'
+        + renderActivityBlockHtml('8.2 Activitats preventives a Sabadell:', d.activities.preventivesSbd, 'Cap activitat preventiva a Sabadell registrada encara per a ' + y + '.')
+        + renderActivityBlockHtml('8.3 Activitats preventives fora de Sabadell:', d.activities.preventivesFora, 'Cap activitat preventiva fora de Sabadell registrada encara per a ' + y + '.')
+        + renderActivityBlockHtml('8.4 Activitats culturals i divulgatives:', d.activities.culturals, 'Cap activitat cultural o divulgativa registrada encara per a ' + y + '.')
+        + '<h3>8.5 Formacions:</h3>'
+        + '<p>Durant l\'any realitzem diverses jornades de formació als nous voluntaris i de reciclatge de coneixements a la resta.</p>'
+        + renderActivityBlockHtml('Formacions internes (jornades i pràctiques):', d.activities.formacionsInternesManual, 'Sessions del Pla Formatiu intern de l\'ADF Sabadell 247.')
+        + trainTableHtml
+        + renderActivityBlockHtml('Formacions externes (Federació / DARPA / ISPC):', d.activities.formacionsExternes, 'Cap formació externa registrada encara per a ' + y + '.')
+        + '</section>'
+
+        // NOVES ACTIVITATS PREVISTES
+        + '<section class="mem-sec">'
+        + '<h2>NOVES ACTIVITATS PREVISTES D\'INCORPORAR PER A LA PROPERA CAMPANYA</h2>'
+        + '<p>La nostra capacitat de creixement, amb les condicions i pressupostos actuals, considerem que ha arribat al seu punt màxim. Si volem ampliar les nostres activitats i serveis amb garanties els mitjans materials han d\'augmentar i renovar els actuals.</p>'
+        + '<p>Com a reivindicació històrica, considerem que sense un local estable on puguem centralitzar serveis, material i activitats, i dins del nucli urbà on puguem estar a prop de la ciutadania, no seria efectiu plantejar altres activitats més enllà de les que estem realitzant. L\'adquisició d\'un local centralitzat suposaria un punt d\'inflexió molt important per a l\'Agrupació ja que es podrien realitzar activitats enfocades en altres àmbits com ara:</p>'
+        + '<ul>'
+        + '<li>Jornades de portes obertes a la ciutadania en dates assenyalades amb activitats lúdiques.</li>'
+        + '<li>Jornades d\'activitats, relacionades amb el medi ambient i extinció d\'incendis, amb calendari, per a la lliure assistència dels ciutadans interessats.</li>'
+        + '<li>Cicle de conferències, amb convidats externs, relacionades amb el medi ambient, prevenció i extinció d\'incendis forestals.</li>'
+        + '<li>Tallers orientats a l\'educació ambiental a escoles.</li>'
+        + '</ul>'
+        + '<p>Cal recordar que en l\'actual context de canvi climàtic el règim de pluviometria serà cada cop menor i torrencial i les temporades de calor seran més llargues i s\'alternaran cada cop més amb episodis d\'onades de calor més intensos i sostinguts en el temps; per tant és molt necessari modernitzar els mitjans i vehicles dels quals actualment disposem i adquirir nou equipament per tal de donar una resposta eficient i adequada a les necessitats del territori i de la ciutat. En aquest sentit també demanem millorar la participació de l\'ADF en la gestió in situ d\'episodis de risc local així com la inclusió de l\'ADF en el DUPROCIM (Document Únic de Protecció Civil Municipal).</p>'
+        + (cfg.textNovesExtra ? ('<p>' + escapeHtml(cfg.textNovesExtra) + '</p>') : '')
+        + '</section>'
+
+        // GALERIA D'IMATGES + CONTRAPORTADA
+        + galleryHtml
+        + '<section class="mem-backcover">'
+        + '<img src="logo.png" alt="Escut ADF Sabadell 247" />'
+        + '<div style="margin-top:16px; font-size:20px; font-weight:900; color:#123221;">A.D. FORESTAL SABADELL 247</div>'
+        + '<div style="margin-top:6px; font-size:13px; font-weight:700; color:#5B645E;">adfsabadell@hotmail.com · @adfsabadell · Memòria d\'Activitat ' + y + '</div>'
         + '</section>';
 
       $('memDocContainer').innerHTML = docHtml;
 
-      // Renderitzar mapa Leaflet si hi ha intervencions amb GPS
+      // Renderitzar Mapa 03 (Leaflet) si hi ha intervencions amb GPS
       if (geoPoints.length && typeof L !== 'undefined') {
         setTimeout(function() {
           if (memMapInstance) {
