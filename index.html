@@ -490,6 +490,34 @@
       cursor: pointer;
     }
     .role-chk-pill input { width: 16px; height: 16px; accent-color: var(--green); }
+    .remember-chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .remember-chk input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .sess-expired-banner {
+      background: var(--yellow-soft);
+      border: 1.5px solid #C49B00;
+      border-left: 4px solid var(--ember);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: left;
+    }
     .session-pill-info {
       display: flex;
       align-items: center;
@@ -3112,7 +3140,9 @@
       <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
       <div class="eyebrow">Accés voluntariat · ADF Sabadell 247</div>
       <h1>Inicia sessió</h1>
-      <p class="sub">Entra amb el teu usuari i PIN personal de 4 dígits. La sessió queda guardada al mòbil (també offline).</p>
+      <p class="sub">Entra amb el teu usuari i PIN personal. La sessió caduca en tancar l'app o per inactivitat (45 min), com una web real.</p>
+
+      <div id="sessionExpiredBanner" class="sess-expired-banner hidden"></div>
 
       <div style="text-align:left; max-width:340px; margin:0 auto;">
         <label class="field-lbl" for="inpLoginUser">Usuari (o nom complet)</label>
@@ -3120,6 +3150,11 @@
 
         <label class="field-lbl" for="inpLoginPin">PIN personal (4 dígits)</label>
         <input type="password" id="inpLoginPin" class="gate-pin-input" style="max-width:100%;" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
+
+        <label class="remember-chk">
+          <input type="checkbox" id="chkRememberSession" />
+          <span>Mantenir sessió iniciada en aquest dispositiu (7 dies)</span>
+        </label>
       </div>
 
       <div id="userLoginErr" class="err-msg hidden"></div>
@@ -5283,13 +5318,23 @@
       localStorage.setItem('adf247_pid', PLAYER_ID);
     }
 
+    var SESSION_INACTIVITY_MS = 45 * 60 * 1000; // 45 min d'inactivitat per a sessió estàndard
+    var SESSION_DEFAULT_TTL_MS = 8 * 60 * 60 * 1000; // 8 hores màxim per a sessió estàndard
+    var SESSION_REMEMBER_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 dies si es marca «Mantenir sessió»
+    var LEGACY_SESSION_TTL_MS = 4 * 60 * 60 * 1000; // 4 hores (només sessionStorage) per codi general
+
     var state = {
-      accessUnlocked: !!localStorage.getItem('adf247_gate_ver'),
+      accessUnlocked: false,
       refrescEnabled: false,
       playerName: '',
       carnet: localStorage.getItem('adf247_carnet') || 'Verd',
       sessions: ['Formació 1'],
-      sessionToken: localStorage.getItem('adf247_session_token') || '',
+      sessionToken: '',
+      sessionExpiresAt: 0,
+      sessionRemember: false,
+      sessionLegacy: false,
+      sessionLastActivity: Date.now(),
+      sessionExpiredMsg: '',
       user: null,
       oneSignalAppId: localStorage.getItem('adf247_os_appid') || '',
       oneSignalReady: false,
@@ -5507,7 +5552,11 @@
         $('btnNotifBell').classList.toggle('hidden', !state.accessUnlocked || viewId === 'viewMemoria');
       }
       if ($('btnUserProfile')) {
-        $('btnUserProfile').classList.toggle('hidden', !state.accessUnlocked || !state.user || viewId === 'viewMemoria');
+        $('btnUserProfile').classList.toggle('hidden', !state.accessUnlocked || viewId === 'viewMemoria');
+        if (state.accessUnlocked && !state.user) {
+          $('btnUserProfile').textContent = 'Sortir';
+          $('btnUserProfile').title = 'Tancar sessió i anar a Iniciar sessió';
+        }
       }
       if (viewId !== 'viewCabina' && typeof stopLiveTriSync === 'function') {
         stopLiveTriSync();
@@ -5568,10 +5617,14 @@
       setBtnBusy('btnAccessPin', true, 'Verificant...', 'Entrar a l\'aplicació');
       try {
         var res = await apiPost('checkAccessPin', { pin: pin });
-        state.accessUnlocked = true;
         state.refrescEnabled = !!res.refrescEnabled;
-        localStorage.setItem('adf247_gate_ver', res.accessVersion || '2027-v1');
         $('inpAccessPin').value = '';
+        hideSessionExpiredBanner();
+        saveLocalUserSession('', null, {
+          legacyMode: true,
+          remember: false,
+          expiresAt: Date.now() + LEGACY_SESSION_TTL_MS
+        });
         applyRefrescLockUI();
 
         if (res.role === 'admin' || res.role === 'formacions' || res.role === 'manteniment') {
@@ -5843,15 +5896,8 @@
         updateLiveBanner(info);
         applyRefrescLockUI();
 
-        if (info.accessVersion) {
-          var savedVer = localStorage.getItem('adf247_gate_ver');
-          if (savedVer && savedVer !== info.accessVersion) {
-            localStorage.removeItem('adf247_gate_ver');
-            state.accessUnlocked = false;
-            if (INITIAL_MODE !== 'admin' && !state.adminPin) {
-              showOnly('viewAccessGate');
-            }
-          }
+        if (state.sessionExpiredMsg && !state.accessUnlocked) {
+          showSessionExpiredBanner(state.sessionExpiredMsg);
         }
 
         if (state.accessUnlocked && state.refrescEnabled) {
@@ -11071,43 +11117,208 @@
     /* ========================================================================
      * v16.0: USUARIS INDIVIDUALS + PERFIL + CENTRE NOTIFICACIONS + ONESIGNAL
      * ======================================================================== */
-    function restoreCachedUserSession() {
+    function formatExpiryLabel(ts, remember, legacy) {
+      if (!ts) return 'Caduca en tancar l\'app';
+      var d = new Date(Number(ts));
+      var hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' h';
+      var dd = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+      if (remember) return 'Sessió recordada · Caduca el ' + dd + ' a les ' + hh;
+      if (legacy) return 'Accés temporal (codi general) · Caduca en tancar l\'app o a les ' + hh;
+      return 'Sessió activa fins a les ' + hh + ' (caduca en tancar l\'app o als 45 min d\'inactivitat)';
+    }
+
+    function showSessionExpiredBanner(msg) {
+      var el = $('sessionExpiredBanner');
+      if (!el) return;
+      el.textContent = msg || 'La sessió ha caducat. Torna a iniciar sessió.';
+      el.classList.remove('hidden');
+    }
+
+    function hideSessionExpiredBanner() {
+      state.sessionExpiredMsg = '';
+      var el = $('sessionExpiredBanner');
+      if (el) el.classList.add('hidden');
+    }
+
+    function clearAllStoredSessions() {
+      try { sessionStorage.removeItem('adf247_sess_v16'); } catch (e) {}
+      try { localStorage.removeItem('adf247_sess_rem_v16'); } catch (e) {}
+      // Netejar claus antigues permanents de versions anteriors
+      try { localStorage.removeItem('adf247_gate_ver'); } catch (e) {}
+      try { localStorage.removeItem('adf247_session_token'); } catch (e) {}
+      try { localStorage.removeItem('adf247_session_user'); } catch (e) {}
+    }
+
+    function persistCurrentSessionObj() {
+      if (!state.accessUnlocked) return;
+      var obj = {
+        token: state.sessionToken || '',
+        user: state.user || null,
+        legacyMode: !!state.sessionLegacy,
+        remember: !!state.sessionRemember,
+        expiresAt: Number(state.sessionExpiresAt || 0),
+        lastActivity: Number(state.sessionLastActivity || Date.now())
+      };
       try {
-        var tok = localStorage.getItem('adf247_session_token') || '';
-        var uRaw = localStorage.getItem('adf247_session_user') || '';
-        if (tok && uRaw) {
-          var u = JSON.parse(uRaw);
-          if (u && u.id && u.name) {
-            state.sessionToken = tok;
-            state.user = u;
-            state.accessUnlocked = true;
-            state.playerName = u.name;
-            state.carnet = u.carnet || 'Verd';
-            if (u.roles && u.roles.indexOf('admin') !== -1) state.adminPin = tok;
-          }
+        if (state.sessionRemember && state.sessionToken && state.user) {
+          localStorage.setItem('adf247_sess_rem_v16', JSON.stringify(obj));
+          sessionStorage.removeItem('adf247_sess_v16');
+        } else {
+          sessionStorage.setItem('adf247_sess_v16', JSON.stringify(obj));
+          localStorage.removeItem('adf247_sess_rem_v16');
         }
       } catch (e) {}
     }
 
-    function saveLocalUserSession(token, user) {
-      state.sessionToken = token || '';
-      state.user = user || null;
+    function restoreCachedUserSession() {
+      // Eliminar sempre el desbloqueig permanent antic perquè tothom passi pel login real
+      try {
+        localStorage.removeItem('adf247_gate_ver');
+        localStorage.removeItem('adf247_session_token');
+        localStorage.removeItem('adf247_session_user');
+      } catch (e) {}
+
+      var raw = '';
+      var fromLocal = false;
+      try { raw = sessionStorage.getItem('adf247_sess_v16') || ''; } catch (e) {}
+      if (!raw) {
+        try {
+          raw = localStorage.getItem('adf247_sess_rem_v16') || '';
+          if (raw) fromLocal = true;
+        } catch (e) {}
+      }
+      if (!raw) return;
+
+      try {
+        var obj = JSON.parse(raw);
+        var now = Date.now();
+        var exp = Number(obj && obj.expiresAt ? obj.expiresAt : 0);
+        var lastAct = Number(obj && obj.lastActivity ? obj.lastActivity : now);
+        var rem = !!(obj && obj.remember);
+
+        if (!exp || now >= exp) {
+          clearAllStoredSessions();
+          state.sessionExpiredMsg = 'La teva sessió ha caducat. Inicia sessió de nou.';
+          return;
+        }
+        if (!rem && (now - lastAct) > SESSION_INACTIVITY_MS) {
+          clearAllStoredSessions();
+          state.sessionExpiredMsg = 'Sessió tancada automàticament per inactivitat (45 min).';
+          return;
+        }
+        if (fromLocal && !rem) {
+          clearAllStoredSessions();
+          return;
+        }
+
+        if (obj.token && obj.user && obj.user.id) {
+          state.sessionToken = obj.token;
+          state.user = obj.user;
+          state.sessionLegacy = false;
+          state.sessionRemember = rem;
+          state.sessionExpiresAt = exp;
+          state.sessionLastActivity = now;
+          state.accessUnlocked = true;
+          state.playerName = obj.user.name || '';
+          state.carnet = obj.user.carnet || 'Verd';
+          if (obj.user.roles && obj.user.roles.indexOf('admin') !== -1) state.adminPin = obj.token;
+          persistCurrentSessionObj();
+        } else if (obj.legacyMode && !fromLocal) {
+          state.sessionToken = '';
+          state.user = null;
+          state.sessionLegacy = true;
+          state.sessionRemember = false;
+          state.sessionExpiresAt = exp;
+          state.sessionLastActivity = now;
+          state.accessUnlocked = true;
+          persistCurrentSessionObj();
+        }
+      } catch (e) {
+        clearAllStoredSessions();
+      }
+    }
+
+    function saveLocalUserSession(token, user, opts) {
+      var o = opts || {};
       if (token && user) {
+        var rem = !!o.remember;
+        var defaultTtl = rem ? SESSION_REMEMBER_TTL_MS : SESSION_DEFAULT_TTL_MS;
+        state.sessionToken = token;
+        state.user = user;
+        state.sessionLegacy = false;
+        state.sessionRemember = rem;
+        state.sessionExpiresAt = Number(o.expiresAt || (Date.now() + defaultTtl));
+        state.sessionLastActivity = Date.now();
         state.accessUnlocked = true;
         state.playerName = user.name;
         state.carnet = user.carnet || 'Verd';
-        localStorage.setItem('adf247_session_token', token);
-        localStorage.setItem('adf247_session_user', JSON.stringify(user));
-        localStorage.setItem('adf247_gate_ver', '2027-v1');
         localStorage.setItem('adf247_carnet', state.carnet);
+        persistCurrentSessionObj();
+      } else if (o.legacyMode) {
+        state.sessionToken = '';
+        state.user = null;
+        state.sessionLegacy = true;
+        state.sessionRemember = false;
+        state.sessionExpiresAt = Number(o.expiresAt || (Date.now() + LEGACY_SESSION_TTL_MS));
+        state.sessionLastActivity = Date.now();
+        state.accessUnlocked = true;
+        persistCurrentSessionObj();
       } else {
-        localStorage.removeItem('adf247_session_token');
-        localStorage.removeItem('adf247_session_user');
+        state.sessionToken = '';
+        state.user = null;
+        state.sessionLegacy = false;
+        state.sessionRemember = false;
+        state.sessionExpiresAt = 0;
+        clearAllStoredSessions();
       }
       applyUserProfileToForms();
       updateGestioBadges();
       refreshMemoriaAdminLockUI();
       if (user) syncOneSignalUserTags(user);
+    }
+
+    function checkSessionStillValid() {
+      if (!state.accessUnlocked) return true;
+      var now = Date.now();
+      if (state.sessionExpiresAt && now >= state.sessionExpiresAt) {
+        expireCurrentSession('La teva sessió ha caducat. Torna a iniciar sessió.');
+        return false;
+      }
+      if (!state.sessionRemember && state.sessionLastActivity && (now - state.sessionLastActivity) > SESSION_INACTIVITY_MS) {
+        expireCurrentSession('Sessió tancada per inactivitat (45 min). Torna a iniciar sessió.');
+        return false;
+      }
+      return true;
+    }
+
+    function expireCurrentSession(reason) {
+      logoutUserAccount(reason || 'La sessió ha caducat. Torna a iniciar sessió.');
+    }
+
+    var lastActivitySaveAt = 0;
+    function touchSessionActivity() {
+      if (!state.accessUnlocked) return;
+      var now = Date.now();
+      if (!checkSessionStillValid()) return;
+      state.sessionLastActivity = now;
+      if ((now - lastActivitySaveAt) > 15000) {
+        lastActivitySaveAt = now;
+        persistCurrentSessionObj();
+      }
+    }
+
+    function initSessionWatcher() {
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+        window.addEventListener(evt, touchSessionActivity, { passive: true });
+      });
+      window.addEventListener('focus', function() {
+        if (state.accessUnlocked) {
+          if (checkSessionStillValid() && state.sessionToken) verifyStoredSessionOnline();
+        }
+      });
+      setInterval(function() {
+        if (state.accessUnlocked) checkSessionStillValid();
+      }, 30000);
     }
 
     function applyUserProfileToForms() {
@@ -11135,6 +11346,10 @@
         if ($('smokeInd') && !$('smokeInd').value) $('smokeInd').value = ind;
         if ($('triMyName') && !$('triMyName').value) $('triMyName').value = ind;
       } else {
+        if (chip && state.accessUnlocked) {
+          chip.textContent = 'Sortir';
+          chip.title = 'Tancar sessió';
+        }
         if (pill) pill.classList.add('hidden');
       }
     }
@@ -11144,7 +11359,10 @@
       try {
         var res = await apiGet('getUserSession', { token: state.sessionToken });
         if (res && res.user) {
-          saveLocalUserSession(state.sessionToken, res.user);
+          saveLocalUserSession(state.sessionToken, res.user, {
+            expiresAt: res.expiresAt || state.sessionExpiresAt,
+            remember: (typeof res.remember === 'boolean') ? res.remember : state.sessionRemember
+          });
           if (typeof res.refrescEnabled === 'boolean') {
             state.refrescEnabled = res.refrescEnabled;
             applyRefrescLockUI();
@@ -11152,8 +11370,9 @@
           if (res.latestNotifId) updateNotifUnreadBadge(res.latestNotifId);
         }
       } catch (err) {
-        if (String(err.message || '').toLowerCase().indexOf('caducada') !== -1) {
-          logoutUserAccount();
+        var m = String(err.message || '').toLowerCase();
+        if (m.indexOf('caducada') !== -1 || m.indexOf('vàlida') !== -1 || m.indexOf('desactivat') !== -1) {
+          expireCurrentSession('La sessió ha caducat o s\'ha revocat. Torna a iniciar sessió.');
         }
       }
     }
@@ -11161,23 +11380,28 @@
     async function submitUserLogin() {
       var username = ($('inpLoginUser') ? $('inpLoginUser').value : '').trim();
       var pin = ($('inpLoginPin') ? $('inpLoginPin').value : '').trim();
+      var remember = !!($('chkRememberSession') && $('chkRememberSession').checked);
       hideErr('userLoginErr');
+      hideSessionExpiredBanner();
       if (!username || !pin) {
         showErr('userLoginErr', 'Introdueix el teu usuari i el PIN personal.');
         return;
       }
       setBtnBusy('btnUserLogin', true, 'Iniciant sessió...', 'Iniciar sessió');
       try {
-        var res = await apiPost('loginUser', { username: username, pin: pin });
+        var res = await apiPost('loginUser', { username: username, pin: pin, remember: remember });
         state.refrescEnabled = !!res.refrescEnabled;
-        if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
         if (res.oneSignalAppId) {
           state.oneSignalAppId = res.oneSignalAppId;
           try { localStorage.setItem('adf247_os_appid', res.oneSignalAppId); } catch (e) {}
           initOneSignalSdk(res.oneSignalAppId);
         }
-        saveLocalUserSession(res.token, res.user);
+        saveLocalUserSession(res.token, res.user, {
+          expiresAt: res.expiresAt,
+          remember: remember
+        });
         if ($('inpLoginPin')) $('inpLoginPin').value = '';
+        if ($('chkRememberSession')) $('chkRememberSession').checked = false;
         applyRefrescLockUI();
         showOnly('viewPlayerHome');
         if (state.refrescEnabled && state.sessions.length) preloadSessionQuiz(state.sessions[0]);
@@ -11191,15 +11415,20 @@
     function openProfileModal() {
       tapFeedback();
       var u = state.user;
-      if (!u) return;
+      if (!u) {
+        logoutUserAccount();
+        return;
+      }
       $('profNameTitle').textContent = u.name;
       var rolesNice = (u.roles || ['voluntari']).map(function(r) {
         return '<span class="code-tag" style="margin-right:4px;">' + escapeHtml(r) + '</span>';
       }).join('');
+      var expText = formatExpiryLabel(state.sessionExpiresAt, state.sessionRemember, state.sessionLegacy);
       $('profDetailsBox').innerHTML = ''
         + '<div><strong>Usuari:</strong> ' + escapeHtml(u.username) + ' · <strong>ID:</strong> ' + escapeHtml(u.id) + '</div>'
         + '<div><strong>Carnet ADF:</strong> Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · <strong>Indicatiu:</strong> ' + escapeHtml(u.indicatiu)) : '') + '</div>'
-        + '<div style="margin-top:6px;"><strong>Permisos:</strong> ' + rolesNice + '</div>';
+        + '<div style="margin-top:6px;"><strong>Permisos:</strong> ' + rolesNice + '</div>'
+        + '<div style="margin-top:7px; padding-top:7px; border-top:1px solid var(--rule); font-size:12px; color:var(--muted);">' + escapeHtml(expText) + '</div>';
       if ($('inpProfCurPin')) $('inpProfCurPin').value = '';
       if ($('inpProfNewPin')) $('inpProfNewPin').value = '';
       if ($('profPinMsg')) $('profPinMsg').classList.add('hidden');
@@ -11238,15 +11467,18 @@
       }
     }
 
-    function logoutUserAccount() {
+    function logoutUserAccount(expiredReason) {
       stopTimers();
       closeProfileModal();
+      closeNotifModal();
       saveLocalUserSession('', null);
       state.accessUnlocked = false;
       state.rolePins = { admin: '', formacions: '', manteniment: '' };
       state.adminPin = '';
       state.activeRole = '';
-      localStorage.removeItem('adf247_gate_ver');
+      state.playerName = '';
+      if ($('inpName')) $('inpName').value = '';
+      if ($('inpLoginPin')) $('inpLoginPin').value = '';
       try {
         window.OneSignalDeferred = window.OneSignalDeferred || [];
         window.OneSignalDeferred.push(function(OneSignal) {
@@ -11254,6 +11486,12 @@
         });
       } catch (e) {}
       showOnly('viewAccessGate');
+      if (expiredReason) {
+        showSessionExpiredBanner(expiredReason);
+      } else {
+        hideSessionExpiredBanner();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* --- CENTRE DE NOTIFICACIONS + ONESIGNAL WEB PUSH v16 --- */
@@ -11608,6 +11846,9 @@
     });
     window.addEventListener('offline', updateOnlineBanner);
     document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible' && state.accessUnlocked) {
+        checkSessionStillValid();
+      }
       if (isLiveTriPanelVisible()) startLiveTriSync();
       else stopLiveTriSync();
     });
@@ -11622,6 +11863,7 @@
         if (cachedCal.length) renderCalendarSlots(cachedCal);
       } catch (e) {}
       splashTimer = setTimeout(dismissSplash, 3000);
+      initSessionWatcher();
       initApp();
     });
     window.addEventListener('pageshow', function() {
