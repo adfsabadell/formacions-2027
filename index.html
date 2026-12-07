@@ -1604,6 +1604,134 @@
       .login-hero { padding: 26px 20px 20px; }
       .login-body { padding: 20px 20px 22px; }
     }
+    /* PANTALLA OBLIGATÒRIA: INSTAL·LAR APP + ACTIVAR PUSH */
+    .req-step-card {
+      background: var(--paper);
+      border: 1.8px solid var(--rule);
+      border-radius: 14px;
+      padding: 15px 15px 14px;
+      margin-bottom: 13px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .req-step-card.is-active {
+      border-color: var(--green);
+      background: var(--white);
+      box-shadow: 0 6px 18px rgba(28, 77, 50, 0.08);
+    }
+    .req-step-card.is-done {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .req-step-card.is-locked {
+      opacity: 0.62;
+    }
+    .req-step-card.is-err {
+      border-color: var(--ember);
+      background: var(--ember-soft);
+    }
+    .req-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .req-step-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .req-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--yellow);
+      font-size: 12.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .req-step-card.is-done .req-num {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+    .req-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--yellow-soft);
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+    html.dark-mode .req-pill {
+      color: var(--yellow);
+    }
+    .req-pill.done {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+    html.dark-mode .req-pill.done {
+      color: #09170F;
+    }
+    .req-pill.locked {
+      background: var(--sand);
+      color: var(--muted);
+    }
+    .req-pill.err {
+      background: var(--ember);
+      color: #FFFFFF;
+    }
+    .req-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .req-guide {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .req-guide ol {
+      margin: 5px 0 0;
+      padding-left: 18px;
+    }
+    .req-guide li { margin-bottom: 4px; }
+    .req-diag {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      background: var(--sand);
+      color: var(--ink);
+      border-left: 3.5px solid var(--green);
+    }
+    .req-diag.err {
+      background: var(--ember-soft);
+      color: var(--ember);
+      border-left-color: var(--ember);
+    }
+    .req-diag.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border-left-color: var(--green);
+    }
     .gate-pin-input {
       text-align: center;
       font-size: 24px !important;
@@ -2872,7 +3000,7 @@
         margin: 0 !important;
       }
       .topbar, .bottom-nav, .offline-banner, .mem-toolbar, #splashScreen,
-      #viewAccessGate, #viewPlayerHome, #viewPlayerLive, #viewStandalone,
+      #viewMandatorySetup, #viewAccessGate, #viewPlayerHome, #viewPlayerLive, #viewStandalone,
       #viewLeague, #viewCheatsheet, #viewCabina, #viewMemoriaHub, #viewFormacions,
       #viewGestioPortal, #viewAdminPin, #viewAdmin, #viewPanelAdmin, #viewPanelManteniment {
         display: none !important;
@@ -3373,6 +3501,70 @@
     </div>
   </header>
   <div id="offlineBanner" class="offline-banner hidden">Mode sense cobertura (Offline) · Manual, Cabina, GPS, Triangulador i Temari disponibles</div>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 00: CONFIGURACIÓ OBLIGATÒRIA (INSTAL·LAR APP + ACTIVAR PUSH)     -->
+  <!-- ====================================================================== -->
+  <main id="viewMandatorySetup" class="wrap login-stage hidden">
+    <div class="card gate-card" style="max-width:450px;">
+      <div class="login-hero">
+        <div class="login-logo-ring">
+          <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
+        </div>
+        <div class="login-badge">Configuració obligatòria · L247</div>
+        <h1>Prepara l'app ADF 247</h1>
+        <p class="sub">Per accedir a l'aplicació és obligatori instal·lar-la i activar les notificacions Push.</p>
+      </div>
+
+      <div class="login-body">
+        <!-- PAS 1: INSTAL·LAR L'APP -->
+        <div id="reqCardInstall" class="req-step-card is-active">
+          <div class="req-step-head">
+            <div class="req-step-title">
+              <span id="reqNum1" class="req-num">1</span>
+              <span>Instal·lar l'app al dispositiu</span>
+            </div>
+            <span id="reqPillInstall" class="req-pill">Pendent</span>
+          </div>
+          <p id="reqInstallDesc" class="req-desc">Instal·la l'app a la pantalla d'inici per rebre avisos operatius i usar el Manual i GPS sense cobertura.</p>
+
+          <div id="reqInAppWarn" class="ios-note hidden" style="margin-top:0; margin-bottom:10px;">
+            <strong>Has obert l'enllaç des de WhatsApp o una altra app?</strong> Primer obre aquesta adreça a <strong>Chrome</strong> (Android) o <strong>Safari</strong> (iPhone) tocant els 3 punts o la icona del navegador.
+          </div>
+
+          <button type="button" id="btnMandatoryInstall" class="btn login-submit-btn hidden" style="margin-top:0;" onclick="triggerMandatoryInstall()">
+            <span>Instal·lar l'app ara</span>
+          </button>
+
+          <div id="reqInstallGuide" class="req-guide"></div>
+        </div>
+
+        <!-- PAS 2: ACTIVAR NOTIFICACIONS PUSH -->
+        <div id="reqCardPush" class="req-step-card is-locked">
+          <div class="req-step-head">
+            <div class="req-step-title">
+              <span id="reqNum2" class="req-num">2</span>
+              <span>Activar notificacions Push</span>
+            </div>
+            <span id="reqPillPush" class="req-pill locked">Pas 1 pendent</span>
+          </div>
+          <p id="reqPushDesc" class="req-desc">Necessàries per rebre avisos de Pla Alfa, avaries de flota, convocatòries i formacions.</p>
+
+          <button type="button" id="btnMandatoryPush" class="btn login-submit-btn hidden" style="margin-top:0;" onclick="requestOneSignalPermission('btnMandatoryPush')">
+            <span>Activar notificacions Push</span>
+          </button>
+
+          <button type="button" id="btnMandatoryRecheck" class="btn btn-outline btn-sm hidden" style="margin-top:8px; width:100%;" onclick="recheckMandatorySetup()">
+            Ja les he activat · Comprovar de nou
+          </button>
+
+          <div id="mandatoryPushStatus" class="req-diag hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-foot-meta">ADF Sabadell 247 · Un cop completats els 2 passos passaràs a Iniciar sessió</div>
+  </main>
 
   <!-- ====================================================================== -->
   <!-- VISTA 0: PORTA D'ACCÉS AMB PIN (VOLUNTARIS ADF SABADELL)               -->
@@ -5590,8 +5782,12 @@
       sessionLastActivity: Date.now(),
       sessionExpiredMsg: '',
       user: null,
-      oneSignalAppId: localStorage.getItem('adf247_os_appid') || '',
+      oneSignalAppId: localStorage.getItem('adf247_os_appid') || '4f86a052-d494-45cc-8be5-a0b054170470',
       oneSignalReady: false,
+      oneSignalInitialized: false,
+      oneSignalInstance: null,
+      oneSignalInitPromise: null,
+      oneSignalError: '',
       notifications: [],
       adminUsersCache: [],
       adminPin: '',
@@ -5779,36 +5975,40 @@
     var activeManualTab = 'radio';
 
     function showOnly(viewId) {
+      if (typeof needsMandatorySetup === 'function' && needsMandatorySetup() && viewId !== 'viewMandatorySetup') {
+        viewId = 'viewMandatorySetup';
+      }
       var all = [
-        'viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone',
+        'viewMandatorySetup', 'viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone',
         'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewMemoriaHub', 'viewFormacions',
         'viewGestioPortal', 'viewPanelAdmin', 'viewPanelManteniment', 'viewAdmin', 'viewMemoria'
       ];
       all.forEach(function(v) { if ($(v)) $(v).classList.add('hidden'); });
       if ($(viewId)) $(viewId).classList.remove('hidden');
 
-      var showNav = state.accessUnlocked && (
+      var isGateOrSetup = (viewId === 'viewMandatorySetup' || viewId === 'viewAccessGate');
+      var showNav = state.accessUnlocked && !isGateOrSetup && (
         viewId === 'viewPlayerHome' || viewId === 'viewLeague' || viewId === 'viewCheatsheet' ||
         viewId === 'viewCabina' || viewId === 'viewMemoriaHub' || viewId === 'viewFormacions'
       );
       $('bottomNav').classList.toggle('hidden', !showNav);
       document.body.classList.toggle('has-bottom-nav', showNav);
-      document.body.classList.toggle('is-login-view', viewId === 'viewAccessGate');
+      document.body.classList.toggle('is-login-view', isGateOrSetup);
 
       var isMgmtView = (viewId === 'viewAdmin' || viewId === 'viewPanelAdmin' || viewId === 'viewPanelManteniment' || viewId === 'viewGestioPortal');
       $('btnSoundToggle').classList.toggle('hidden', viewId !== 'viewAdmin');
       if ($('btnSwitchRole')) {
-        $('btnSwitchRole').classList.toggle('hidden', !state.accessUnlocked && !isMgmtView);
+        $('btnSwitchRole').classList.toggle('hidden', isGateOrSetup || (!state.accessUnlocked && !isMgmtView));
         $('btnSwitchRole').textContent = isMgmtView ? 'Vista Voluntari' : 'Gestió';
       }
       if ($('btnSosTop')) {
-        $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
+        $('btnSosTop').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
       }
       if ($('btnNotifBell')) {
-        $('btnNotifBell').classList.toggle('hidden', !state.accessUnlocked || viewId === 'viewMemoria');
+        $('btnNotifBell').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || viewId === 'viewMemoria');
       }
       if ($('btnUserProfile')) {
-        $('btnUserProfile').classList.toggle('hidden', !state.accessUnlocked || viewId === 'viewMemoria');
+        $('btnUserProfile').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || viewId === 'viewMemoria');
         if (state.accessUnlocked && !state.user) {
           $('btnUserProfile').textContent = 'Sortir';
           $('btnUserProfile').title = 'Tancar sessió i anar a Iniciar sessió';
@@ -6080,15 +6280,18 @@
       applyRefrescLockUI();
       applyUserProfileToForms();
 
-      if (INITIAL_MODE === 'admin') {
+      if (state.oneSignalAppId) initOneSignalSdk(state.oneSignalAppId);
+
+      if (needsMandatorySetup()) {
+        renderMandatorySetupUI();
+        showOnly('viewMandatorySetup');
+      } else if (INITIAL_MODE === 'admin') {
         openGestioPortal();
       } else if (!state.accessUnlocked) {
         showOnly('viewAccessGate');
       } else {
         showOnly('viewPlayerHome');
       }
-
-      if (state.oneSignalAppId) initOneSignalSdk(state.oneSignalAppId);
 
       try {
         var info = await apiGet('getBootInfo');
@@ -7468,8 +7671,16 @@
     var deferredInstallPrompt = null;
 
     function isAppInstalledStandalone() {
-      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
-        || (window.navigator && window.navigator.standalone === true);
+      var mm = window.matchMedia;
+      return !!(
+        (mm && (
+          mm('(display-mode: standalone)').matches ||
+          mm('(display-mode: fullscreen)').matches ||
+          mm('(display-mode: minimal-ui)').matches
+        )) ||
+        (window.navigator && window.navigator.standalone === true) ||
+        (document.referrer && document.referrer.indexOf('android-app://') === 0)
+      );
     }
 
     function isIOSDevice() {
@@ -7504,6 +7715,7 @@
           if (subEl) subEl.textContent = 'Accés directe a la pantalla d\'inici i Manual/GPS 100% offline.';
         }
       }
+      if (typeof renderMandatorySetupUI === 'function') renderMandatorySetupUI();
     }
 
     async function triggerInstallApp() {
@@ -7550,8 +7762,9 @@
       deferredInstallPrompt = null;
       if ($('installAppCard')) $('installAppCard').classList.add('hidden');
       if ($('btnInstallGate')) $('btnInstallGate').classList.add('hidden');
-            if ($('installGateWrap')) $('installGateWrap').classList.add('hidden');
+      if ($('installGateWrap')) $('installGateWrap').classList.add('hidden');
       closeInstallModal();
+      if (typeof enforceMandatoryGate === 'function') enforceMandatoryGate();
     });
 
     /* ========================================================================
@@ -11808,29 +12021,289 @@
       }
     }
 
-    function initOneSignalSdk(appId) {
-      if (!appId || state.oneSignalReady) return;
-      state.oneSignalReady = true;
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function(OneSignal) {
+    /* --- REQUISITS OBLIGATORIS (INSTAL·LAR APP + NOTIFICACIONS PUSH) --- */
+    function isMandatoryEnforcedEnv() {
+      return window.location.protocol === 'https:';
+    }
+
+    function isPushPermissionGranted() {
+      return ('Notification' in window) && Notification.permission === 'granted';
+    }
+
+    function needsMandatorySetup() {
+      if (!isMandatoryEnforcedEnv()) return false;
+      if (!isAppInstalledStandalone()) return true;
+      if (!isPushPermissionGranted()) return true;
+      return false;
+    }
+
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function renderMandatorySetupUI(customDiagMsg, customDiagType) {
+      var card1 = $('reqCardInstall');
+      var card2 = $('reqCardPush');
+      if (!card1 || !card2) return;
+
+      var installed = isAppInstalledStandalone();
+      var pushSupported = ('Notification' in window);
+      var perm = pushSupported ? Notification.permission : 'unsupported';
+      var pushOk = (perm === 'granted');
+      var ios = isIOSDevice();
+      var inApp = isInAppBrowser();
+      var mobile = isMobileDevice();
+
+      // --- PAS 1: INSTAL·LACIÓ ---
+      card1.className = 'req-step-card ' + (installed ? 'is-done' : 'is-active');
+      if ($('reqNum1')) $('reqNum1').textContent = installed ? '✓' : '1';
+      if ($('reqPillInstall')) {
+        $('reqPillInstall').textContent = installed ? 'Instal·lada' : 'Obligatori';
+        $('reqPillInstall').className = 'req-pill' + (installed ? ' done' : '');
+      }
+      if ($('reqInAppWarn')) $('reqInAppWarn').classList.toggle('hidden', installed || !inApp);
+      if ($('btnMandatoryInstall')) {
+        $('btnMandatoryInstall').classList.toggle('hidden', installed || !deferredInstallPrompt);
+      }
+      if ($('reqInstallDesc')) {
+        $('reqInstallDesc').textContent = installed
+          ? 'App instal·lada i oberta correctament en mode aplicació.'
+          : 'Instal·la l\'app a la pantalla d\'inici i obre-la des de la nova icona per continuar.';
+      }
+      var guideEl = $('reqInstallGuide');
+      if (guideEl) {
+        if (installed) {
+          guideEl.classList.add('hidden');
+        } else {
+          guideEl.classList.remove('hidden');
+          if (ios) {
+            guideEl.innerHTML = '<strong>Com instal·lar a iPhone / iPad (Safari):</strong>'
+              + '<ol>'
+              + '<li>Obre aquesta web a <strong>Safari</strong> (no des de WhatsApp).</li>'
+              + '<li>Toca el botó <strong>Compartir</strong> (quadrat amb fletxa cap amunt).</li>'
+              + '<li>Tria <strong>«Afegeix a la pantalla d\'inici»</strong> → <strong>Afegeix</strong>.</li>'
+              + '<li>Tanca Safari i <strong>obre la icona «ADF 247»</strong> de la pantalla d\'inici.</li>'
+              + '</ol>';
+          } else if (mobile) {
+            guideEl.innerHTML = (deferredInstallPrompt
+              ? '<strong>O instal·la-la manualment a Android:</strong>'
+              : '<strong>Com instal·lar a Android (Chrome / Brave):</strong>')
+              + '<ol>'
+              + '<li>Toca el menú <strong>⋮</strong> (a dalt o a baix a la dreta del navegador).</li>'
+              + '<li>Prem <strong>«Instal·la l\'aplicació»</strong> o <strong>«Afegeix a la pantalla d\'inici»</strong>.</li>'
+              + '<li>Confirma i <strong>obre l\'app «ADF 247»</strong> des de l\'escriptori del mòbil.</li>'
+              + '</ol>';
+          } else {
+            guideEl.innerHTML = (deferredInstallPrompt
+              ? '<strong>O instal·la-la des del navegador (ordinador):</strong>'
+              : '<strong>Com instal·lar a l\'ordinador (Chrome / Edge / Brave):</strong>')
+              + '<ol>'
+              + '<li>Toca la icona d\'<strong>Instal·lar app</strong> a la dreta de la barra d\'adreces (o menú ⋮ → <em>Emetre, desar i compartir</em> → <em>Instal·lar pàgina com a aplicació</em>).</li>'
+              + '<li>Un cop instal·lada, <strong>obre l\'app des de la finestra/icona «ADF 247»</strong>.</li>'
+              + '</ol>';
+          }
+        }
+      }
+
+      // --- PAS 2: NOTIFICACIONS PUSH ---
+      var btnPush = $('btnMandatoryPush');
+      var btnRecheck = $('btnMandatoryRecheck');
+      var diag = $('mandatoryPushStatus');
+
+      if (!installed) {
+        card2.className = 'req-step-card is-locked';
+        if ($('reqNum2')) $('reqNum2').textContent = '2';
+        if ($('reqPillPush')) {
+          $('reqPillPush').textContent = 'Pas 1 pendent';
+          $('reqPillPush').className = 'req-pill locked';
+        }
+        if ($('reqPushDesc')) {
+          $('reqPushDesc').textContent = 'Primer completa el Pas 1 i obre l\'app instal·lada per poder activar les notificacions Push.';
+        }
+        if (btnPush) btnPush.classList.add('hidden');
+        if (btnRecheck) btnRecheck.classList.add('hidden');
+        if (diag) diag.classList.add('hidden');
+        return;
+      }
+
+      if (pushOk) {
+        card2.className = 'req-step-card is-done';
+        if ($('reqNum2')) $('reqNum2').textContent = '✓';
+        if ($('reqPillPush')) {
+          $('reqPillPush').textContent = 'Actives';
+          $('reqPillPush').className = 'req-pill done';
+        }
+        if ($('reqPushDesc')) $('reqPushDesc').textContent = 'Notificacions activades! Entrant a l\'aplicació...';
+        if (btnPush) btnPush.classList.add('hidden');
+        if (btnRecheck) btnRecheck.classList.add('hidden');
+      } else if (!pushSupported) {
+        card2.className = 'req-step-card is-err';
+        if ($('reqNum2')) $('reqNum2').textContent = '!';
+        if ($('reqPillPush')) {
+          $('reqPillPush').textContent = 'No suportat';
+          $('reqPillPush').className = 'req-pill err';
+        }
+        if ($('reqPushDesc')) {
+          $('reqPushDesc').textContent = ios
+            ? 'Cal iOS 16.4 o superior i obrir l\'app des de la icona de la pantalla d\'inici.'
+            : 'Aquest navegador no suporta notificacions Push. Obre-la amb Chrome, Safari o Edge.';
+        }
+        if (btnPush) btnPush.classList.add('hidden');
+        if (btnRecheck) btnRecheck.classList.remove('hidden');
+      } else if (perm === 'denied') {
+        card2.className = 'req-step-card is-err';
+        if ($('reqNum2')) $('reqNum2').textContent = '!';
+        if ($('reqPillPush')) {
+          $('reqPillPush').textContent = 'Bloquejades';
+          $('reqPillPush').className = 'req-pill err';
+        }
+        if ($('reqPushDesc')) {
+          $('reqPushDesc').innerHTML = 'Tens les notificacions bloquejades per a aquesta app. Per desbloquejar-les:<br/>'
+            + (ios
+              ? '<strong>iPhone:</strong> Configuració → Notificacions → <em>ADF 247</em> → Activa <em>Permetre notificacions</em>.'
+              : '<strong>Android / PC:</strong> Ajustos de l\'app o icona de configuració de la barra → <em>Permisos → Notificacions → Permetre</em>.');
+        }
+        if (btnPush) btnPush.classList.add('hidden');
+        if (btnRecheck) btnRecheck.classList.remove('hidden');
+      } else {
+        card2.className = 'req-step-card is-active';
+        if ($('reqNum2')) $('reqNum2').textContent = '2';
+        if ($('reqPillPush')) {
+          $('reqPillPush').textContent = 'Obligatori';
+          $('reqPillPush').className = 'req-pill';
+        }
+        if ($('reqPushDesc')) {
+          $('reqPushDesc').textContent = 'Prem el botó següent i toca «Permetre» a l\'avís del sistema per activar les notificacions Push.';
+        }
+        if (btnPush) btnPush.classList.remove('hidden');
+        if (btnRecheck) btnRecheck.classList.add('hidden');
+      }
+
+      if (diag) {
+        var msgToShow = customDiagMsg || (state.oneSignalError ? ('Avís OneSignal: ' + state.oneSignalError) : '');
+        if (msgToShow) {
+          diag.textContent = msgToShow;
+          diag.className = 'req-diag' + (customDiagType ? (' ' + customDiagType) : (state.oneSignalError ? ' err' : ''));
+          diag.classList.remove('hidden');
+        } else {
+          diag.classList.add('hidden');
+        }
+      }
+    }
+
+    function enforceMandatoryGate() {
+      renderMandatorySetupUI();
+      var onSetup = $('viewMandatorySetup') && !$('viewMandatorySetup').classList.contains('hidden');
+      if (needsMandatorySetup()) {
+        if (!onSetup) showOnly('viewMandatorySetup');
+        return false;
+      }
+      if (onSetup) {
+        if (INITIAL_MODE === 'admin') openGestioPortal();
+        else if (!state.accessUnlocked) showOnly('viewAccessGate');
+        else showOnly('viewPlayerHome');
+      }
+      return true;
+    }
+
+    async function triggerMandatoryInstall() {
+      tapFeedback();
+      if (deferredInstallPrompt) {
         try {
-          await OneSignal.init({
-            appId: appId,
-            serviceWorkerParam: { scope: './' },
-            serviceWorkerPath: 'sw.js',
-            notifyButton: { enable: false },
-            allowLocalhostAsSecureOrigin: true
-          });
-          if (state.user) syncOneSignalUserTags(state.user);
-          refreshOneSignalStatusUI();
+          deferredInstallPrompt.prompt();
+          var choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            renderMandatorySetupUI('Instal·lació acceptada! Quan acabi d\'instal·lar-se, tanca el navegador i obre la nova icona «ADF 247».', 'ok');
+            return;
+          }
         } catch (e) {}
+        deferredInstallPrompt = null;
+        renderMandatorySetupUI();
+      }
+    }
+
+    function recheckMandatorySetup() {
+      tapFeedback();
+      refreshOneSignalStatusUI();
+      if (!enforceMandatoryGate()) {
+        if (isAppInstalledStandalone() && ('Notification' in window) && Notification.permission === 'denied') {
+          renderMandatorySetupUI('Encara apareixen com a bloquejades. Revisa els permisos de notificacions del navegador/mòbil i recarrega l\'app.', 'err');
+        }
+      }
+    }
+
+    /* --- ONESIGNAL WEB PUSH v16.3 (INIT + PERMISOS + SUBSCRIPCIÓ FIABLE) --- */
+    function getOneSignalSwPaths() {
+      var basePath = window.location.pathname.replace(/[^/]*$/, '') || '/';
+      if (basePath.charAt(0) !== '/') basePath = '/' + basePath;
+      if (basePath.charAt(basePath.length - 1) !== '/') basePath += '/';
+      var swPathRel = basePath.replace(/^\//, '') + 'sw.js';
+      return { scope: basePath, path: swPathRel };
+    }
+
+    function initOneSignalSdk(appId) {
+      var effectiveId = String(appId || state.oneSignalAppId || '').trim();
+      if (!effectiveId) return Promise.resolve(null);
+      state.oneSignalAppId = effectiveId;
+      if (state.oneSignalInitPromise) return state.oneSignalInitPromise;
+      state.oneSignalReady = true;
+      state.oneSignalError = '';
+
+      var swCfg = getOneSignalSwPaths();
+      state.oneSignalInitPromise = new Promise(function(resolve) {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          try {
+            await OneSignal.init({
+              appId: effectiveId,
+              serviceWorkerParam: { scope: swCfg.scope },
+              serviceWorkerPath: swCfg.path,
+              notifyButton: { enable: false },
+              allowLocalhostAsSecureOrigin: true
+            });
+            state.oneSignalInstance = OneSignal;
+            state.oneSignalInitialized = true;
+            state.oneSignalError = '';
+
+            try {
+              OneSignal.Notifications.addEventListener('permissionChange', function() {
+                refreshOneSignalStatusUI();
+                enforceMandatoryGate();
+              });
+            } catch (eEv1) {}
+            try {
+              if (OneSignal.User && OneSignal.User.PushSubscription) {
+                OneSignal.User.PushSubscription.addEventListener('change', function() {
+                  refreshOneSignalStatusUI();
+                  enforceMandatoryGate();
+                });
+                if (('Notification' in window) && Notification.permission === 'granted' && !OneSignal.User.PushSubscription.optedIn) {
+                  try { await OneSignal.User.PushSubscription.optIn(); } catch (eOpt) {}
+                }
+              }
+            } catch (eEv2) {}
+
+            if (state.user) syncOneSignalUserTags(state.user);
+            refreshOneSignalStatusUI();
+            enforceMandatoryGate();
+            resolve(OneSignal);
+          } catch (e) {
+            state.oneSignalError = (e && e.message) ? e.message : String(e || 'Error inicialitzant OneSignal');
+            refreshOneSignalStatusUI();
+            renderMandatorySetupUI();
+            resolve(null);
+          }
+        });
       });
+      return state.oneSignalInitPromise;
     }
 
     function syncOneSignalUserTags(user) {
       if (!state.oneSignalAppId || !user) return;
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function(OneSignal) {
+      var runSync = async function(OneSignal) {
+        if (!OneSignal) return;
         try {
           if (user.id) await OneSignal.login(String(user.id));
           var roles = user.roles || [];
@@ -11842,7 +12315,12 @@
             role_manteniment: roles.indexOf('manteniment') !== -1 ? '1' : '0'
           });
         } catch (e) {}
-      });
+      };
+      if (state.oneSignalInstance && state.oneSignalInitialized) {
+        runSync(state.oneSignalInstance);
+      } else {
+        initOneSignalSdk(state.oneSignalAppId).then(runSync);
+      }
     }
 
     function refreshOneSignalStatusUI() {
@@ -11865,33 +12343,130 @@
         return;
       }
       var perm = Notification.permission;
+      var osSub = (state.oneSignalInstance && state.oneSignalInstance.User && state.oneSignalInstance.User.PushSubscription)
+        ? state.oneSignalInstance.User.PushSubscription : null;
       if (perm === 'granted') {
-        stEl.textContent = 'Actives en aquest dispositiu! Rebràs avisos del teu rol i carnet.';
-        btn.textContent = 'Sincronitzar';
-        btn.classList.remove('hidden');
+        if (state.oneSignalError) {
+          stEl.textContent = 'Permís concedit, però OneSignal informa: ' + state.oneSignalError;
+          btn.textContent = 'Reintentar';
+          btn.classList.remove('hidden');
+        } else if (osSub && osSub.optedIn) {
+          stEl.textContent = 'Actives i sincronitzades amb OneSignal! Rebràs avisos del teu rol i carnet.';
+          btn.textContent = 'Sincronitzar';
+          btn.classList.remove('hidden');
+        } else {
+          stEl.textContent = 'Permís concedit. Prem Sincronitzar per vincular la subscripció amb OneSignal.';
+          btn.textContent = 'Sincronitzar';
+          btn.classList.remove('hidden');
+        }
       } else if (perm === 'denied') {
         stEl.textContent = 'Bloquejades al navegador. Activa-les als permisos del lloc web per rebre avisos.';
         btn.classList.add('hidden');
       } else {
-        stEl.textContent = 'Prem el botó per rebre avisos de Pla Alfa, Manteniment i Formacions al mòbil.';
+        stEl.textContent = state.oneSignalError
+          ? ('Error OneSignal: ' + state.oneSignalError)
+          : 'Prem el botó per rebre avisos de Pla Alfa, Manteniment i Formacions al mòbil.';
         btn.textContent = 'Activar Push';
         btn.classList.remove('hidden');
       }
     }
 
-    function requestOneSignalPermission() {
-      tapFeedback();
-      if (!state.oneSignalAppId) return;
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      window.OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          await OneSignal.Notifications.requestPermission();
-          if (state.user) await syncOneSignalUserTags(state.user);
-          refreshOneSignalStatusUI();
-        } catch (e) {
-          refreshOneSignalStatusUI();
-        }
+    function waitForOneSignalWithTimeout(ms) {
+      if (state.oneSignalInstance && state.oneSignalInitialized) {
+        return Promise.resolve(state.oneSignalInstance);
+      }
+      var initP = initOneSignalSdk(state.oneSignalAppId);
+      var timeoutP = new Promise(function(resolve) {
+        setTimeout(function() { resolve(null); }, ms || 4500);
       });
+      return Promise.race([initP, timeoutP]);
+    }
+
+    async function requestOneSignalPermission(triggerBtnId) {
+      tapFeedback();
+      var btnId = triggerBtnId || 'btnEnablePush';
+      var btn = $(btnId);
+      var origLabel = btn ? btn.textContent : '';
+      var setFeedback = function(msg, type) {
+        if ($('pushStatusText')) $('pushStatusText').textContent = msg;
+        renderMandatorySetupUI(msg, type);
+      };
+
+      if (!('Notification' in window)) {
+        setFeedback('Aquest navegador no suporta notificacions Push. Obre l\'app instal·lada amb Chrome o Safari.', 'err');
+        return;
+      }
+      if (isIOSDevice() && !isAppInstalledStandalone()) {
+        setFeedback('A iPhone primer has d\'instal·lar l\'app a la pantalla d\'inici i obrir-la des d\'allà.', 'err');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        setFeedback('Les notificacions estan bloquejades al navegador. Activa-les als permisos del lloc web i torna-ho a provar.', 'err');
+        refreshOneSignalStatusUI();
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Activant...';
+      }
+      setFeedback('Sol·licitant permís de notificacions al dispositiu...', '');
+
+      try {
+        // 1. Demanar permís natiu directament dins del clic (mai perd el gest d'usuari a iOS/Android/Chrome)
+        var perm = Notification.permission;
+        if (perm === 'default') {
+          perm = await Notification.requestPermission();
+        }
+
+        if (perm === 'denied') {
+          setFeedback('Has denegat el permís. Cal activar les notificacions als permisos del navegador per poder entrar.', 'err');
+          refreshOneSignalStatusUI();
+          return;
+        }
+        if (perm !== 'granted') {
+          setFeedback('Has tancat l\'avís sense acceptar. Prem «Activar notificacions Push» i toca «Permetre».', 'err');
+          refreshOneSignalStatusUI();
+          return;
+        }
+
+        // 2. Un cop concedit el permís natiu, vincular la subscripció Push a OneSignal (amb timeout anti-bloqueig)
+        setFeedback('Permís acceptat! Vinculant dispositiu amb OneSignal...', '');
+        var OneSignal = await waitForOneSignalWithTimeout(5000);
+        if (OneSignal && OneSignal.User && OneSignal.User.PushSubscription) {
+          try {
+            await OneSignal.User.PushSubscription.optIn();
+          } catch (eOpt) {
+            state.oneSignalError = (eOpt && eOpt.message) ? eOpt.message : String(eOpt);
+          }
+          if (state.user) {
+            await syncOneSignalUserTags(state.user);
+          }
+          refreshOneSignalStatusUI();
+          if (state.oneSignalError) {
+            setFeedback('Permís activat, però OneSignal ha donat un error: ' + state.oneSignalError, 'err');
+          } else {
+            setFeedback('Notificacions Push activades i sincronitzades correctament!', 'ok');
+          }
+        } else {
+          refreshOneSignalStatusUI();
+          var blockedHint = state.oneSignalError
+            ? ('Permís activat. Avís OneSignal: ' + state.oneSignalError)
+            : 'Permís del navegador activat, però OneSignal no ha respost (si uses Brave o un bloquejador d\'anuncis, desactiva els escuts per a aquesta web i prem Sincronitzar).';
+          setFeedback(blockedHint, 'err');
+        }
+
+        // 3. Reavaluar la pantalla obligatòria (si ja té App + Push, deixa passar immediatament!)
+        setTimeout(function() { enforceMandatoryGate(); }, 450);
+      } catch (err) {
+        setFeedback('No s\'han pogut activar les notificacions: ' + (err && err.message ? err.message : String(err)), 'err');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          if (origLabel) btn.textContent = origLabel;
+        }
+        refreshOneSignalStatusUI();
+      }
     }
 
     /* --- ADMINISTRACIÓ: ENVIAR NOTIFICACIONS + USUARIS + ONESIGNAL --- */
@@ -12105,8 +12680,9 @@
     });
     window.addEventListener('offline', updateOnlineBanner);
     document.addEventListener('visibilitychange', function() {
-      if (document.visibilityState === 'visible' && state.accessUnlocked) {
-        checkSessionStillValid();
+      if (document.visibilityState === 'visible') {
+        if (typeof enforceMandatoryGate === 'function') enforceMandatoryGate();
+        if (state.accessUnlocked) checkSessionStillValid();
       }
       if (isLiveTriPanelVisible()) startLiveTriSync();
       else stopLiveTriSync();
