@@ -1379,15 +1379,230 @@
       font-size: 15px;
       font-weight: 800;
     }
+    /* PANTALLA D'INICI DE SESSIÓ MODERNA */
+    body.is-login-view {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(28, 77, 50, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(242, 196, 24, 0.14) 0%, transparent 48%),
+        var(--paper);
+    }
+    html.dark-mode body.is-login-view {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(59, 178, 115, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(242, 196, 24, 0.08) 0%, transparent 46%),
+        var(--paper);
+    }
+    .login-stage {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 16px 36px;
+      max-width: 100%;
+    }
     .gate-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 0;
+      margin: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(28, 77, 50, 0.16);
+      background: var(--white);
+      box-shadow: 0 22px 54px rgba(18, 50, 33, 0.14), 0 4px 14px rgba(18, 50, 33, 0.06);
+      animation: loginRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    html.dark-mode .gate-card {
+      border-color: rgba(59, 178, 115, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes loginRise {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .login-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(242, 196, 24, 0.18) 0%, transparent 52%),
+        linear-gradient(150deg, #0F2A1C 0%, #1C4D32 62%, #133824 100%);
+      color: #FAF7EC;
+      padding: 30px 26px 24px;
       text-align: center;
-      padding: 28px 22px;
+      border-bottom: 3.5px solid var(--yellow);
+    }
+    .login-logo-ring {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1.5px solid rgba(242, 196, 24, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(6px);
     }
     .gate-logo {
-      width: 82px;
-      height: 82px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
+      margin: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+    }
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(242, 196, 24, 0.15);
+      border: 1px solid rgba(242, 196, 24, 0.42);
+      color: var(--yellow);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
       margin-bottom: 10px;
+    }
+    .login-hero h1 {
+      margin: 0 0 5px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #FFFFFF;
+    }
+    .login-hero .sub {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #C7D7CE;
+    }
+    .login-body {
+      padding: 24px 26px 26px;
+      text-align: left;
+    }
+    .login-field {
+      margin-bottom: 15px;
+    }
+    .login-field .field-lbl {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      transition: stroke 0.16s ease;
+    }
+    .input-icon-wrap input {
+      padding: 13px 14px 13px 42px;
+      border-radius: 12px;
+      border: 1.8px solid var(--rule);
+      background: var(--paper);
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .input-icon-wrap.has-toggle input {
+      padding-right: 76px !important;
+    }
+    .input-icon-wrap input:focus {
+      border-color: var(--green);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(28, 77, 50, 0.12);
+    }
+    html.dark-mode .input-icon-wrap input:focus {
+      background: #1B2B23;
+      box-shadow: 0 0 0 4px rgba(59, 178, 115, 0.18);
+    }
+    .input-icon-wrap:focus-within .input-icon {
+      stroke: var(--green);
+    }
+    .login-submit-btn {
+      margin-top: 6px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: linear-gradient(135deg, #1C4D32 0%, #143A26 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(28, 77, 50, 0.26);
+      transition: transform 0.1s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .login-submit-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(28, 77, 50, 0.34);
+    }
+    html.dark-mode .login-submit-btn {
+      background: linear-gradient(135deg, #3BB273 0%, #278E58 100%);
+      color: #08170F;
+      box-shadow: 0 8px 22px rgba(59, 178, 115, 0.25);
+    }
+    .login-submit-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .login-install-wrap {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+    .login-install-btn {
+      background: var(--yellow-soft);
+      color: var(--charcoal);
+      border: 1.5px solid rgba(196, 155, 0, 0.55);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    html.dark-mode .login-install-btn {
+      color: var(--yellow);
+      border-color: rgba(242, 196, 24, 0.45);
+    }
+    .login-install-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .login-foot-meta {
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    @media (max-width: 440px) {
+      .login-stage { padding: 18px 14px 28px; }
+      .login-hero { padding: 26px 20px 20px; }
+      .login-body { padding: 20px 20px 22px; }
     }
     .gate-pin-input {
       text-align: center;
@@ -3154,7 +3369,7 @@
       <button id="btnUserProfile" class="top-action user-chip-btn hidden" onclick="openProfileModal()">Perfil</button>
       <button id="btnThemeToggle" class="top-action" onclick="toggleDarkMode()" aria-label="Canviar mode nit">Nit</button>
       <button id="btnSoundToggle" class="top-action sound-on hidden" onclick="toggleSound()">So: ON</button>
-      <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Gestió</button>
+      <button id="btnSwitchRole" class="top-action hidden" onclick="toggleAdminEntry()">Gestió</button>
     </div>
   </header>
   <div id="offlineBanner" class="offline-banner hidden">Mode sense cobertura (Offline) · Manual, Cabina, GPS, Triangulador i Temari disponibles</div>
@@ -3162,48 +3377,54 @@
   <!-- ====================================================================== -->
   <!-- VISTA 0: PORTA D'ACCÉS AMB PIN (VOLUNTARIS ADF SABADELL)               -->
   <!-- ====================================================================== -->
-  <main id="viewAccessGate" class="wrap hidden">
+  <main id="viewAccessGate" class="wrap login-stage hidden">
     <div class="card gate-card">
-      <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
-      <div class="eyebrow">Accés voluntariat · ADF Sabadell 247</div>
-      <h1>Inicia sessió</h1>
-      <p class="sub">Entra amb el teu usuari i contrasenya.</p>
-
-      <div id="sessionExpiredBanner" class="sess-expired-banner hidden"></div>
-
-      <div style="text-align:left; max-width:340px; margin:0 auto;">
-        <label class="field-lbl" for="inpLoginUser">Usuari (o nom complet)</label>
-        <input type="text" id="inpLoginUser" placeholder="Ex: admin / nom.usuari" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter') $('inpLoginPin').focus()" />
-
-        <label class="field-lbl" for="inpLoginPin">Contrasenya</label>
-        <div class="pwd-wrap">
-          <input type="password" id="inpLoginPin" maxlength="64" placeholder="Introdueix la contrasenya" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
-          <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('inpLoginPin', this)">Veure</button>
+      <div class="login-hero">
+        <div class="login-logo-ring">
+          <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
         </div>
-
-        <label class="remember-chk">
-          <input type="checkbox" id="chkRememberSession" />
-          <span>Mantenir sessió iniciada en aquest dispositiu (7 dies)</span>
-        </label>
+        <div class="login-badge">ADF Sabadell · L247</div>
+        <h1>Inicia sessió</h1>
+        <p class="sub">Entra amb el teu usuari i contrasenya.</p>
       </div>
 
-      <div id="userLoginErr" class="err-msg hidden"></div>
+      <div class="login-body">
+        <div id="sessionExpiredBanner" class="sess-expired-banner hidden"></div>
 
-      <button id="btnUserLogin" class="btn btn-primary" style="margin-top:16px;" onclick="submitUserLogin()">Iniciar sessió</button>
-
-      <details style="margin-top:14px; text-align:center;">
-        <summary style="font-size:12.5px; font-weight:800; color:var(--muted); cursor:pointer;">Encara no tens usuari? Entrar amb codi general</summary>
-        <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--rule);">
-          <label class="field-lbl" for="inpAccessPin" style="text-align:center; margin-top:0;">Codi general d'accés</label>
-          <input type="password" id="inpAccessPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="•••" autocomplete="off" onkeydown="if(event.key==='Enter') submitAccessPin()" />
-          <div id="accessPinErr" class="err-msg hidden"></div>
-          <button id="btnAccessPin" class="btn btn-outline btn-sm" style="margin-top:10px; width:100%;" onclick="submitAccessPin()">Entrar amb codi general</button>
+        <div class="login-field">
+          <label class="field-lbl" for="inpLoginUser">Usuari</label>
+          <div class="input-icon-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="inpLoginUser" placeholder="Usuari o nom complet" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter') $('inpLoginPin').focus()" />
+          </div>
         </div>
-      </details>
 
-      <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="toggleAdminEntry()">Accés Gestió (Admin / Formacions / Manteniment)</button>
-      <button type="button" id="btnInstallGate" class="btn btn-yellow hidden" style="margin-top:10px;" onclick="triggerInstallApp()">Instal·lar l'app al mòbil</button>
+        <div class="login-field">
+          <label class="field-lbl" for="inpLoginPin">Contrasenya</label>
+          <div class="input-icon-wrap has-toggle">
+            <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="inpLoginPin" maxlength="64" placeholder="Introdueix la contrasenya" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
+            <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('inpLoginPin', this)">Veure</button>
+          </div>
+        </div>
+
+        <div id="userLoginErr" class="err-msg hidden" style="margin-bottom:12px;"></div>
+
+        <button id="btnUserLogin" class="btn login-submit-btn" onclick="submitUserLogin()">
+          <span>Iniciar sessió</span>
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div id="installGateWrap" class="login-install-wrap hidden">
+          <button type="button" id="btnInstallGate" class="btn login-install-btn hidden" onclick="triggerInstallApp()">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Instal·lar l'app al mòbil</span>
+          </button>
+        </div>
+      </div>
     </div>
+
+    <div class="login-foot-meta">Agrupació de Defensa Forestal de Sabadell · App Operativa</div>
   </main>
 
   <!-- ====================================================================== -->
@@ -5572,10 +5793,12 @@
       );
       $('bottomNav').classList.toggle('hidden', !showNav);
       document.body.classList.toggle('has-bottom-nav', showNav);
+      document.body.classList.toggle('is-login-view', viewId === 'viewAccessGate');
 
       var isMgmtView = (viewId === 'viewAdmin' || viewId === 'viewPanelAdmin' || viewId === 'viewPanelManteniment' || viewId === 'viewGestioPortal');
       $('btnSoundToggle').classList.toggle('hidden', viewId !== 'viewAdmin');
       if ($('btnSwitchRole')) {
+        $('btnSwitchRole').classList.toggle('hidden', !state.accessUnlocked && !isMgmtView);
         $('btnSwitchRole').textContent = isMgmtView ? 'Vista Voluntari' : 'Gestió';
       }
       if ($('btnSosTop')) {
@@ -5640,41 +5863,7 @@
       });
     }
 
-    async function submitAccessPin() {
-      var pin = $('inpAccessPin').value.trim();
-      hideErr('accessPinErr');
-      if (!pin) {
-        showErr('accessPinErr', 'Introdueix el PIN d\'accés.');
-        return;
-      }
-      setBtnBusy('btnAccessPin', true, 'Verificant...', 'Entrar a l\'aplicació');
-      try {
-        var res = await apiPost('checkAccessPin', { pin: pin });
-        state.refrescEnabled = !!res.refrescEnabled;
-        $('inpAccessPin').value = '';
-        hideSessionExpiredBanner();
-        saveLocalUserSession('', null, {
-          legacyMode: true,
-          remember: false,
-          expiresAt: Date.now() + LEGACY_SESSION_TTL_MS
-        });
-        applyRefrescLockUI();
 
-        if (res.role === 'admin' || res.role === 'formacions' || res.role === 'manteniment') {
-          await completeRoleLogin(res.role, pin);
-          return;
-        }
-
-        showOnly('viewPlayerHome');
-        if (state.refrescEnabled && state.sessions.length) {
-          preloadSessionQuiz(state.sessions[0]);
-        }
-      } catch (err) {
-        showErr('accessPinErr', err.message || 'PIN d\'accés incorrecte.');
-      } finally {
-        setBtnBusy('btnAccessPin', false, null, 'Entrar a l\'aplicació');
-      }
-    }
 
     async function toggleRefrescFromAdmin() {
       var fPin = getPinForRole('formacions');
@@ -7301,6 +7490,7 @@
 
       if (card) card.classList.toggle('hidden', installed);
       if (gateBtn) gateBtn.classList.toggle('hidden', installed);
+      if ($('installGateWrap')) $('installGateWrap').classList.toggle('hidden', installed);
 
       if (!installed) {
         if (deferredInstallPrompt) {
@@ -7326,6 +7516,7 @@
             deferredInstallPrompt = null;
             if ($('installAppCard')) $('installAppCard').classList.add('hidden');
             if ($('btnInstallGate')) $('btnInstallGate').classList.add('hidden');
+            if ($('installGateWrap')) $('installGateWrap').classList.add('hidden');
             return;
           }
         } catch (e) {}
@@ -7359,6 +7550,7 @@
       deferredInstallPrompt = null;
       if ($('installAppCard')) $('installAppCard').classList.add('hidden');
       if ($('btnInstallGate')) $('btnInstallGate').classList.add('hidden');
+            if ($('installGateWrap')) $('installGateWrap').classList.add('hidden');
       closeInstallModal();
     });
 
@@ -11413,16 +11605,17 @@
     async function submitUserLogin() {
       var username = ($('inpLoginUser') ? $('inpLoginUser').value : '').trim();
       var pin = ($('inpLoginPin') ? $('inpLoginPin').value : '').trim();
-      var remember = !!($('chkRememberSession') && $('chkRememberSession').checked);
       hideErr('userLoginErr');
       hideSessionExpiredBanner();
       if (!username || !pin) {
         showErr('userLoginErr', 'Introdueix el teu usuari i la contrasenya.');
         return;
       }
-      setBtnBusy('btnUserLogin', true, 'Iniciant sessió...', 'Iniciar sessió');
+      var btn = $('btnUserLogin');
+      var origBtnHtml = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Iniciant sessió...'; }
       try {
-        var res = await apiPost('loginUser', { username: username, password: pin, pin: pin, remember: remember });
+        var res = await apiPost('loginUser', { username: username, password: pin, pin: pin, remember: false });
         state.refrescEnabled = !!res.refrescEnabled;
         if (res.oneSignalAppId) {
           state.oneSignalAppId = res.oneSignalAppId;
@@ -11431,17 +11624,16 @@
         }
         saveLocalUserSession(res.token, res.user, {
           expiresAt: res.expiresAt,
-          remember: remember
+          remember: false
         });
         if ($('inpLoginPin')) $('inpLoginPin').value = '';
-        if ($('chkRememberSession')) $('chkRememberSession').checked = false;
         applyRefrescLockUI();
         showOnly('viewPlayerHome');
         if (state.refrescEnabled && state.sessions.length) preloadSessionQuiz(state.sessions[0]);
       } catch (err) {
         showErr('userLoginErr', err.message || 'Usuari o contrasenya incorrectes.');
       } finally {
-        setBtnBusy('btnUserLogin', false, null, 'Iniciar sessió');
+        if (btn) { btn.disabled = false; btn.innerHTML = origBtnHtml || 'Iniciar sessió'; }
       }
     }
 
