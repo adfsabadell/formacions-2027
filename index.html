@@ -2292,7 +2292,7 @@
     }
 
     @media print {
-      @page { size: A4; margin: 12mm; }
+      @page { size: A4; margin: 11mm; }
       body, html, html.dark-mode {
         background: #FFFFFF !important;
         color: #1A1E1B !important;
@@ -2319,15 +2319,44 @@
         break-after: page;
         padding: 65px 24px 48px !important;
       }
-      .mem-sec {
-        break-inside: avoid-page;
+      .mem-sec h2, .mem-sec h3 {
+        break-after: avoid;
+        page-break-after: avoid;
       }
-      .mem-kpi, .mem-table th, .mem-chart-card, .mem-cover {
+      .mem-photo-fig, .mem-chart-card, .mem-kpi-grid, .mem-org-box, .mem-sectors-grid {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .mem-photo-fig img {
+        max-height: 215px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+      }
+      .mem-kpi, .mem-table th, .mem-chart-card, .mem-cover, .mem-photo-fig, .mem-alfa-badge {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .mem-table { font-size: 9.5px !important; }
-      .mem-table th, .mem-table td { padding: 3.5px 4.5px !important; }
+      .mem-table-wrap {
+        overflow: visible !important;
+      }
+      .mem-table { font-size: 9px !important; width: 100% !important; }
+      .mem-table th, .mem-table td { padding: 3px 4px !important; }
+      .mem-table-int {
+        font-size: 6.6px !important;
+        table-layout: fixed !important;
+        width: 100% !important;
+      }
+      .mem-table-int th {
+        white-space: normal !important;
+        line-height: 1.15 !important;
+        padding: 2.5px 2px !important;
+        word-break: break-word !important;
+      }
+      .mem-table-int td {
+        padding: 2.5px 2px !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+      }
       #memLeafletMap { height: 270px !important; }
     }
 
@@ -4308,7 +4337,7 @@
         <div id="memToolbarTitle" style="font-size:17px; font-weight:900;">Memòria d'Activitat</div>
       </div>
       <div class="btn-row" style="flex:0 0 auto; gap:8px;">
-        <button type="button" class="btn btn-yellow btn-sm" onclick="printMemoriaPdf()">Imprimir / Desar PDF</button>
+        <button type="button" id="btnPrintMemPdf" class="btn btn-yellow btn-sm" onclick="printMemoriaPdf()">Imprimir / Desar PDF</button>
         <button type="button" id="btnCopyMemExec" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="copyMemoriaExecSummary()">Copiar resum</button>
         <button type="button" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="closeMemoriaView()">Tornar</button>
       </div>
@@ -8978,7 +9007,7 @@
       // Taula actuacions Campanya (18 columnes oficials exactes)
       var intTableHtml = '';
       if (d.interventions && d.interventions.length) {
-        intTableHtml = '<div class="mem-table-wrap"><table class="mem-table"><thead><tr>'
+        intTableHtml = '<div class="mem-table-wrap"><table class="mem-table mem-table-int"><thead><tr>'
           + '<th>Data</th><th>Hora</th><th>Alfa</th><th>Població</th><th>Sector</th><th>Avís</th>'
           + '<th>Hora arribada</th><th>Tipus incendi</th><th>Superfície (m²)</th><th>Hora Finalització</th><th>Voluntaris</th><th>Vehicle</th>'
           + '<th>Primera intervenció</th><th>Suport a Bombers</th><th>Altres ADF</th><th>Remat</th><th>Vehicles propis afegits</th><th>Voluntaris afegits</th>'
@@ -9082,7 +9111,7 @@
           var src = normalizeDrivePhotoUrl(ph.url);
           var cap = ph.peu || ph.seccio || ('Fotografia ' + globalPhotoCounter);
           return '<figure class="mem-photo-fig">'
-            + '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(cap) + '" loading="lazy" onclick="openImgModal(this.src)" />'
+            + '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(cap) + '" loading="eager" decoding="sync" onclick="openImgModal(this.src)" />'
             + '<figcaption>Fotografia ' + String(globalPhotoCounter).padStart(2, '0') + '. ' + escapeHtml(cap) + '</figcaption>'
             + '</figure>';
         }).join('') + '</div>';
@@ -9505,11 +9534,38 @@
       }
     }
 
-    function printMemoriaPdf() {
-      if (memMapInstance) {
-        try { memMapInstance.invalidateSize(); } catch (e) {}
-      }
-      setTimeout(function() { window.print(); }, 180);
+    async function printMemoriaPdf() {
+      setBtnBusy('btnPrintMemPdf', true, 'Preparant fotos...', 'Imprimir / Desar PDF');
+      try {
+        if (memMapInstance) {
+          try { memMapInstance.invalidateSize(); } catch (e) {}
+        }
+        var docEl = $('memDocContainer');
+        if (docEl) {
+          var imgs = Array.prototype.slice.call(docEl.querySelectorAll('img'));
+          var loaders = imgs.map(function(im) {
+            try { im.loading = 'eager'; } catch (e) {}
+            if (im.complete && im.naturalWidth > 0) {
+              return (typeof im.decode === 'function')
+                ? im.decode().catch(function() {})
+                : Promise.resolve();
+            }
+            return new Promise(function(resolve) {
+              var done = false;
+              var fin = function() { if (!done) { done = true; resolve(); } };
+              im.addEventListener('load', fin, { once: true });
+              im.addEventListener('error', fin, { once: true });
+              setTimeout(fin, 3500);
+            });
+          });
+          await Promise.race([
+            Promise.all(loaders),
+            new Promise(function(resolve) { setTimeout(resolve, 4500); })
+          ]);
+        }
+      } catch (e) {}
+      setBtnBusy('btnPrintMemPdf', false, null, 'Imprimir / Desar PDF');
+      setTimeout(function() { window.print(); }, 220);
     }
 
     function copyMemoriaExecSummary() {
