@@ -1762,6 +1762,73 @@
       color: var(--green);
       border-left-color: var(--green);
     }
+    .setup-skip-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .setup-skip-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .setup-skip-btn:hover {
+      color: var(--ink);
+      background: var(--sand);
+    }
+    .privacy-box {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid var(--rule);
+      text-align: left;
+    }
+    .privacy-box summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .privacy-box summary::-webkit-details-marker { display: none; }
+    .privacy-box summary:hover { color: var(--ink); }
+    .privacy-box summary svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      flex-shrink: 0;
+    }
+    .privacy-body {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-size: 11.8px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .privacy-body p {
+      margin: 0 0 6px;
+    }
+    .privacy-body p:last-child { margin-bottom: 0; }
+    .privacy-body strong { color: var(--ink); }
     .gate-pin-input {
       text-align: center;
       font-size: 24px !important;
@@ -3459,7 +3526,11 @@
         <button type="button" id="btnProfSavePin" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;" onclick="submitChangeMyPin()">Guardar nova contrasenya</button>
       </div>
 
-      <div class="btn-row" style="margin-top:8px;">
+      <div style="font-size:11.5px; color:var(--muted); line-height:1.42; margin:8px 0 10px;">
+        <strong>Privacitat i avisos:</strong> Pots silenciar o desactivar les notificacions Push quan estiguis fora de servei des dels ajustos del mòbil. Dades gestionades per ADF Sabadell 247 (Google / OneSignal).
+      </div>
+
+      <div class="btn-row" style="margin-top:4px;">
         <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="logoutUserAccount()">Tancar sessió</button>
       </div>
     </div>
@@ -3536,7 +3607,7 @@
   <div id="offlineBanner" class="offline-banner hidden">Mode sense cobertura (Offline) · Manual, Cabina, GPS, Triangulador i Temari disponibles</div>
 
   <!-- ====================================================================== -->
-  <!-- VISTA 00: CONFIGURACIÓ OBLIGATÒRIA (INSTAL·LAR APP + ACTIVAR PUSH)     -->
+  <!-- VISTA 00: CONFIGURACIÓ RECOMANADA (INSTAL·LAR APP + ACTIVAR PUSH)      -->
   <!-- ====================================================================== -->
   <main id="viewMandatorySetup" class="wrap login-stage hidden">
     <div class="card gate-card" style="max-width:450px;">
@@ -3544,9 +3615,9 @@
         <div class="login-logo-ring">
           <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
         </div>
-        <div class="login-badge">Configuració obligatòria · L247</div>
+        <div class="login-badge">Configuració recomanada · L247</div>
         <h1>Prepara l'app ADF 247</h1>
-        <p class="sub">Per accedir a l'aplicació és obligatori instal·lar-la i activar les notificacions Push.</p>
+        <p class="sub">Instal·la l'app per tenir Manual i GPS offline i activa els avisos operatius.</p>
       </div>
 
       <div class="login-body">
@@ -3557,7 +3628,7 @@
               <span id="reqNum1" class="req-num">1</span>
               <span>Instal·lar l'app al dispositiu</span>
             </div>
-            <span id="reqPillInstall" class="req-pill">Pendent</span>
+            <span id="reqPillInstall" class="req-pill">Recomanat</span>
           </div>
           <p id="reqInstallDesc" class="req-desc">Instal·la l'app a la pantalla d'inici per rebre avisos operatius i usar el Manual i GPS sense cobertura.</p>
 
@@ -3581,7 +3652,7 @@
             </div>
             <span id="reqPillPush" class="req-pill locked">Pas 1 pendent</span>
           </div>
-          <p id="reqPushDesc" class="req-desc">Necessàries per rebre avisos de Pla Alfa, avaries de flota, convocatòries i formacions.</p>
+          <p id="reqPushDesc" class="req-desc">Per rebre avisos operatius de Pla Alfa, avaries de flota, convocatòries i formacions. Pots silenciar-les quan vulguis.</p>
 
           <button type="button" id="btnMandatoryPush" class="btn login-submit-btn hidden" style="margin-top:0;" onclick="requestOneSignalPermission('btnMandatoryPush')">
             <span>Activar notificacions Push</span>
@@ -3593,10 +3664,16 @@
 
           <div id="mandatoryPushStatus" class="req-diag hidden"></div>
         </div>
+
+        <div class="setup-skip-wrap">
+          <button type="button" id="btnSkipSetup" class="setup-skip-btn" onclick="skipMandatorySetup()">
+            Continuar al navegador sense instal·lar ni notificacions
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="login-foot-meta">ADF Sabadell 247 · Un cop completats els 2 passos passaràs a Iniciar sessió</div>
+    <div class="login-foot-meta">ADF Sabadell 247 · Podràs instal·lar l'app o activar els avisos més endavant</div>
   </main>
 
   <!-- ====================================================================== -->
@@ -3646,6 +3723,18 @@
             <span>Instal·lar l'app al mòbil</span>
           </button>
         </div>
+
+        <details class="privacy-box">
+          <summary>
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Ús intern ADF Sabadell 247 · Avís de privacitat (RGPD)</span>
+          </summary>
+          <div class="privacy-body">
+            <p><strong>Responsable i finalitat:</strong> Eina operativa d'ús exclusiu per al voluntariat de l'<strong>ADF Sabadell (L247)</strong> destinada a guàrdies, control de flota, formacions, triangulació i avisos operatius. Mai s'utilitza amb fins comercials ni publicitaris.</p>
+            <p><strong>Proveïdors tècnics:</strong> L'aplicació emmagatzema les dades operatives a <strong>Google Workspace / Drive</strong> i utilitza <strong>OneSignal</strong> per enviar notificacions Push filtrades per carnet i rol.</p>
+            <p><strong>Control i drets:</strong> La instal·lació i les notificacions Push són opcionals i es poden silenciar o desactivar en qualsevol moment des dels ajustos del dispositiu. Per consultar o donar de baixa les teves dades, adreça't a Administració / Junta de l'ADF.</p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -5843,6 +5932,7 @@
       oneSignalInstance: null,
       oneSignalInitPromise: null,
       oneSignalError: '',
+      setupSkipped: false,
       notifications: [],
       notifsTtlHours: 24,
       adminUsersCache: [],
@@ -12242,9 +12332,26 @@
 
     function needsMandatorySetup() {
       if (!isMandatoryEnforcedEnv()) return false;
+      if (state.setupSkipped) return false;
+      try {
+        if (sessionStorage.getItem('adf247_setup_skipped') === '1') {
+          state.setupSkipped = true;
+          return false;
+        }
+      } catch (e) {}
       if (!isAppInstalledStandalone()) return true;
       if (!isPushPermissionGranted()) return true;
       return false;
+    }
+
+    function skipMandatorySetup() {
+      tapFeedback();
+      state.setupSkipped = true;
+      try { sessionStorage.setItem('adf247_setup_skipped', '1'); } catch (e) {}
+      if (INITIAL_MODE === 'admin') openGestioPortal();
+      else if (!state.accessUnlocked) showOnly('viewAccessGate');
+      else showOnly('viewPlayerHome');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function isMobileDevice() {
@@ -12269,7 +12376,7 @@
       card1.className = 'req-step-card ' + (installed ? 'is-done' : 'is-active');
       if ($('reqNum1')) $('reqNum1').textContent = installed ? '✓' : '1';
       if ($('reqPillInstall')) {
-        $('reqPillInstall').textContent = installed ? 'Instal·lada' : 'Obligatori';
+        $('reqPillInstall').textContent = installed ? 'Instal·lada' : 'Recomanat';
         $('reqPillInstall').className = 'req-pill' + (installed ? ' done' : '');
       }
       if ($('reqInAppWarn')) $('reqInAppWarn').classList.toggle('hidden', installed || !inApp);
@@ -12320,6 +12427,13 @@
       var btnPush = $('btnMandatoryPush');
       var btnRecheck = $('btnMandatoryRecheck');
       var diag = $('mandatoryPushStatus');
+
+      var skipBtn = $('btnSkipSetup');
+      if (skipBtn) {
+        skipBtn.textContent = installed
+          ? 'Continuar sense activar notificacions Push'
+          : 'Continuar al navegador sense instal·lar ni notificacions';
+      }
 
       if (!installed) {
         card2.className = 'req-step-card is-locked';
@@ -12380,7 +12494,7 @@
         card2.className = 'req-step-card is-active';
         if ($('reqNum2')) $('reqNum2').textContent = '2';
         if ($('reqPillPush')) {
-          $('reqPillPush').textContent = 'Obligatori';
+          $('reqPillPush').textContent = 'Recomanat';
           $('reqPillPush').className = 'req-pill';
         }
         if ($('reqPushDesc')) {
@@ -12636,7 +12750,7 @@
         }
 
         if (perm === 'denied') {
-          setFeedback('Has denegat el permís. Cal activar les notificacions als permisos del navegador per poder entrar.', 'err');
+          setFeedback('Has denegat el permís. Pots activar-les als permisos del navegador o continuar sense notificacions a sota.', 'err');
           refreshOneSignalStatusUI();
           return;
         }
