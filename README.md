@@ -1,4 +1,4 @@
-# 🌲 ADF Sabadell 247 · App Operativa (v14.1)
+#  ADF Sabadell 247 · App Operativa (v14.1)
 
 **Aplicació Web Progressiva (PWA)** dissenyada a mida per al voluntariat, els Caps de Colla, els Caps Operatius i la Junta de l'**Agrupació de Defensa Forestal de Sabadell (L247)**.
 
@@ -6,7 +6,7 @@ Funciona com una app nativa instal·lable a Android i iPhone, amb **mode 100% of
 
 ---
 
-## 🚀 Característiques Generals
+##  Característiques Generals
 
 * **PWA Instal·lable i Offline (`sw.js` v14.1):** Accés directe a la pantalla d'inici del mòbil. El Manual de guàrdia, el GPS UTM 31T, el Triangulador manual, el Temari i l'Entrenador funcionen **sense cobertura mòbil**.
 * **Mode Nit (Pantalla Fosca):** Canvi ràpid entre *Dia* i *Nit* a la barra superior per no enlluernar dins la cabina dels vehicles en guàrdies o intervencions nocturnes.
@@ -18,13 +18,13 @@ Funciona com una app nativa instal·lable a Android i iPhone, amb **mode 100% of
 
 ---
 
-## 🧭 Mòduls de l'Aplicació
+##  Mòduls de l'Aplicació
 
 ### 1. Cabina i Camp (Eines Operatives)
 
 Dividit en 4 subpestanyes operatives + configuració privada local de telèfons WhatsApp (Cap Operatiu i Responsable de Manteniment, desats només al mòbil):
 
-#### 📍 Camp i GPS
+####  Camp i GPS
 * **GPS ETRS89 UTM Fus 31T (Offline):** Càlcul matemàtic local de coordenades UTM, precisió en metres, altitud, còpia ràpida i obertura a Google Maps.
 * **Mapa d'hidrants, accessos i cadenes:** Accés directe al mapa operatiu de l'ADF 247.
 * **Meteo en directe + Regla 30-30-30:** Lectura automàtica de l'estació oficial **XEMA Sabadell - Parc Agrari** (temperatura, humitat relativa, vent i ratxes en hora local) amb semàfor automàtic de risc `0/3` a `3/3`.
@@ -40,7 +40,7 @@ Dividit en 4 subpestanyes operatives + configuració privada local de telèfons 
 * **Registre ràpid d'Intervenció d'Incendi:** Alimenta la taula oficial de 18 columnes i el mapa de la Memòria anual (amb Pla Alfa autoomplert i botó *GPS aquí*).
 * **Registre d'Activitat / Hores de Guàrdia:** Per anotar guàrdies forestals, operatius especials, preventius, actes divulgatius i formacions externes.
 
-#### 🔺 Triangulació de Columnes
+####  Triangulació de Columnes
 * **Integració TowerCat.cat:** Accés directe a la xarxa oficial de torres de guaita de Catalunya (pantalla completa o incrustat).
 * **Triangulació Col·laborativa en Directe:**
   * Cada vehicle indica el seu indicatiu, captura **GPS** i **Brúixola** i prem *Enviar visual en directe*.
@@ -49,7 +49,7 @@ Dividit en 4 subpestanyes operatives + configuració privada local de telèfons 
   * Botó **Passar a Intervenció** que carrega directament les coordenades triangulades al formulari de la Memòria.
 * **Triangulador Manual / Offline:** Permet creuar 2 o més punts sense cobertura (amb punts d'alta visibilitat predefinits del Vallès, importació ràpida de missatges de WhatsApp, modal de **Brúixola tàctica** compatible amb Android i iOS, i radar SVG de suport offline).
 
-#### 📻 Entrenador Operatiu (Offline)
+####  Entrenador Operatiu (Offline)
 * Qüestionaris infinits sense connexió amb comptador de ratxa i rècord personal per practicar:
   * **Decisions tàctiques de camp** (posicionament vehicle, rols incompatibles, L.A.C.E.S., 30-30-30, cremades, fum/CO).
   * **Canals i indicatius** (150 MHz, 80 MHz, RESCAT).
@@ -95,7 +95,7 @@ Accessible amb el PIN de comandament:
 
 ---
 
-## 🗂️ Estructura del Projecte
+##  Estructura del Projecte
 
 ### Fitxers Frontend (GitHub Pages)
 * `index.html` — Aplicació completa (HTML, CSS i JS en un sol fitxer).
@@ -112,7 +112,7 @@ Accessible amb el PIN de comandament:
 
 ---
 
-## ⚙️ Guia Ràpida de Desplegament i Manteniment
+##  Guia Ràpida de Desplegament i Manteniment
 
 1. **Google Apps Script (`Code.gs`):**
    * Enganxa `Code.gs` a **Extensions → Apps Script** del Google Sheet.
@@ -125,4 +125,4 @@ Accessible amb el PIN de comandament:
 
 ---
 
-*Desenvolupat per al voluntariat de l'**ADF Sabadell 247** · Campanya Forestal 2026–2027.*
+*Desenvolupat per al voluntariat de l'**ADF Sabadell 247** · Campanya Forestal 2027.*
