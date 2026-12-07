@@ -490,6 +490,28 @@
       cursor: pointer;
     }
     .role-chk-pill input { width: 16px; height: 16px; accent-color: var(--green); }
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pwd-wrap input {
+      padding-right: 70px !important;
+    }
+    .pwd-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--rule);
+      background: var(--white);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .remember-chk {
       display: flex;
       align-items: center;
@@ -3041,19 +3063,24 @@
       <div id="profDetailsBox" class="op-block" style="padding:12px; font-size:13.5px; line-height:1.5;"></div>
 
       <div id="profChangePinWrap" class="op-block" style="padding:12px;">
-        <h3 style="margin:0 0 6px; font-size:14.5px;">Canviar el meu PIN personal</h3>
-        <div class="two-col">
+        <h3 style="margin:0 0 6px; font-size:14.5px;">Canviar la meva contrasenya</h3>
+        <label class="field-lbl" for="inpProfCurPin" style="margin-top:2px;">Contrasenya actual</label>
+        <div class="pwd-wrap">
+          <input type="password" id="inpProfCurPin" maxlength="64" placeholder="Contrasenya actual" autocomplete="current-password" style="padding:8px 10px; font-size:14px;" />
+          <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('inpProfCurPin', this)">Veure</button>
+        </div>
+        <div class="two-col" style="margin-top:6px;">
           <div>
-            <label class="field-lbl" for="inpProfCurPin" style="margin-top:2px;">PIN actual</label>
-            <input type="password" id="inpProfCurPin" inputmode="numeric" maxlength="12" placeholder="••••" style="padding:8px 10px; font-size:14px;" />
+            <label class="field-lbl" for="inpProfNewPin" style="margin-top:2px;">Nova contrasenya (mín. 6)</label>
+            <input type="password" id="inpProfNewPin" maxlength="64" placeholder="Mínim 6 caràcters" autocomplete="new-password" style="padding:8px 10px; font-size:14px;" />
           </div>
           <div>
-            <label class="field-lbl" for="inpProfNewPin" style="margin-top:2px;">Nou PIN (4+ dígits)</label>
-            <input type="password" id="inpProfNewPin" inputmode="numeric" maxlength="12" placeholder="••••" style="padding:8px 10px; font-size:14px;" />
+            <label class="field-lbl" for="inpProfNewPin2" style="margin-top:2px;">Repeteix la contrasenya</label>
+            <input type="password" id="inpProfNewPin2" maxlength="64" placeholder="Repeteix-la" autocomplete="new-password" style="padding:8px 10px; font-size:14px;" />
           </div>
         </div>
         <div id="profPinMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
-        <button type="button" id="btnProfSavePin" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;" onclick="submitChangeMyPin()">Guardar nou PIN</button>
+        <button type="button" id="btnProfSavePin" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;" onclick="submitChangeMyPin()">Guardar nova contrasenya</button>
       </div>
 
       <div class="btn-row" style="margin-top:8px;">
@@ -3140,7 +3167,7 @@
       <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
       <div class="eyebrow">Accés voluntariat · ADF Sabadell 247</div>
       <h1>Inicia sessió</h1>
-      <p class="sub">Entra amb el teu usuari i PIN personal. La sessió caduca en tancar l'app o per inactivitat (45 min), com una web real.</p>
+      <p class="sub">Entra amb el teu usuari i contrasenya. La sessió caduca en tancar l'app o per inactivitat (45 min), com una web real.</p>
 
       <div id="sessionExpiredBanner" class="sess-expired-banner hidden"></div>
 
@@ -3148,8 +3175,11 @@
         <label class="field-lbl" for="inpLoginUser">Usuari (o nom complet)</label>
         <input type="text" id="inpLoginUser" placeholder="Ex: admin / nom.usuari" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter') $('inpLoginPin').focus()" />
 
-        <label class="field-lbl" for="inpLoginPin">PIN personal (4 dígits)</label>
-        <input type="password" id="inpLoginPin" class="gate-pin-input" style="max-width:100%;" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
+        <label class="field-lbl" for="inpLoginPin">Contrasenya</label>
+        <div class="pwd-wrap">
+          <input type="password" id="inpLoginPin" maxlength="64" placeholder="Introdueix la contrasenya" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
+          <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('inpLoginPin', this)">Veure</button>
+        </div>
 
         <label class="remember-chk">
           <input type="checkbox" id="chkRememberSession" />
@@ -4552,8 +4582,8 @@
         <div id="memPdfLockBox" class="op-block" style="text-align:center; padding:20px 16px;">
           <div class="eyebrow">Accés restringit · Administració</div>
           <h3 style="margin-bottom:6px;">Generació i edició de la Memòria Oficial</h3>
-          <p class="sub" style="font-size:13px; margin-bottom:12px;">Introdueix el <strong>PIN d'Administració</strong> per generar el PDF oficial de qualsevol any o editar les dades del cens i Catalunya.</p>
-          <input type="password" id="inpMemAdminPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') unlockMemoriaAdminPanel()" />
+          <p class="sub" style="font-size:13px; margin-bottom:12px;">Si has iniciat sessió com a Administració s'obre sol. Si no, introdueix la <strong>clau d'Administració</strong>:</p>
+          <input type="password" id="inpMemAdminPin" style="max-width:280px; margin:0 auto; display:block; text-align:center;" maxlength="64" placeholder="Clau d'Administració" autocomplete="off" onkeydown="if(event.key==='Enter') unlockMemoriaAdminPanel()" />
           <div id="memAdminPinErr" class="err-msg hidden"></div>
           <button type="button" id="btnUnlockMemAdmin" class="btn btn-primary" style="max-width:260px; margin:12px auto 0;" onclick="unlockMemoriaAdminPanel()">Desbloquejar Memòria PDF</button>
         </div>
@@ -4805,9 +4835,9 @@
 
       <div id="gestioPinCard" class="op-block hidden" style="margin-top:14px; max-width:440px; margin-left:auto; margin-right:auto; text-align:center;">
         <div id="gestioPinEyebrow" class="eyebrow">Accés restringit</div>
-        <h2 id="gestioPinTitle" style="font-size:19px; margin-bottom:6px;">Introdueix el PIN</h2>
+        <h2 id="gestioPinTitle" style="font-size:19px; margin-bottom:6px;">Introdueix la contrasenya d'àrea</h2>
         <p id="gestioPinSub" class="sub" style="font-size:13px; margin-bottom:10px;"></p>
-        <input type="password" id="inpPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') submitRolePin()" />
+        <input type="password" id="inpPin" style="max-width:280px; margin:0 auto; display:block; text-align:center;" maxlength="64" placeholder="Contrasenya o clau" autocomplete="off" onkeydown="if(event.key==='Enter') submitRolePin()" />
         <div id="adminPinErr" class="err-msg hidden"></div>
         <div class="btn-row" style="margin-top:14px;">
           <button type="button" id="btnAdminPin" class="btn btn-primary" onclick="submitRolePin()">Entrar a l'apartat</button>
@@ -4924,7 +4954,7 @@
         </summary>
         <div class="study-body" style="padding:12px 14px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <span style="font-size:12.5px; color:var(--muted);">Els PINs es guarden xifrats (SHA-256). Prem <strong>Editar</strong> o crea un voluntari nou.</span>
+            <span style="font-size:12.5px; color:var(--muted);">Les contrasenyes es guarden xifrades (SHA-256). Prem <strong>Editar</strong> o crea un voluntari nou.</span>
             <div style="display:flex; gap:6px;">
               <button type="button" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:12px;" onclick="resetAdminUserForm()">+ Nou usuari</button>
               <button type="button" id="btnReloadUsers" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:12px;" onclick="loadAdminUsers(true)">Actualitzar</button>
@@ -4959,8 +4989,11 @@
             </div>
             <div class="two-col">
               <div>
-                <label class="field-lbl" for="usrPin">PIN personal (4+ dígits)</label>
-                <input type="text" id="usrPin" inputmode="numeric" placeholder="Obligatori en alta / buit per mantenir" maxlength="12" style="padding:8px 10px; font-size:13.5px;" />
+                <label class="field-lbl" for="usrPin">Contrasenya (mín. 6 caràcters)</label>
+                <div class="pwd-wrap">
+                  <input type="text" id="usrPin" placeholder="Obligatòria en alta / buida per mantenir" maxlength="64" autocomplete="off" style="padding:8px 10px; font-size:13.5px;" />
+                  <button type="button" class="pwd-toggle" onclick="generateTempPassword()">Auto</button>
+                </div>
               </div>
               <div>
                 <label class="field-lbl" for="usrActive">Estat</label>
@@ -11384,12 +11417,12 @@
       hideErr('userLoginErr');
       hideSessionExpiredBanner();
       if (!username || !pin) {
-        showErr('userLoginErr', 'Introdueix el teu usuari i el PIN personal.');
+        showErr('userLoginErr', 'Introdueix el teu usuari i la contrasenya.');
         return;
       }
       setBtnBusy('btnUserLogin', true, 'Iniciant sessió...', 'Iniciar sessió');
       try {
-        var res = await apiPost('loginUser', { username: username, pin: pin, remember: remember });
+        var res = await apiPost('loginUser', { username: username, password: pin, pin: pin, remember: remember });
         state.refrescEnabled = !!res.refrescEnabled;
         if (res.oneSignalAppId) {
           state.oneSignalAppId = res.oneSignalAppId;
@@ -11406,7 +11439,7 @@
         showOnly('viewPlayerHome');
         if (state.refrescEnabled && state.sessions.length) preloadSessionQuiz(state.sessions[0]);
       } catch (err) {
-        showErr('userLoginErr', err.message || 'Usuari o PIN incorrecte.');
+        showErr('userLoginErr', err.message || 'Usuari o contrasenya incorrectes.');
       } finally {
         setBtnBusy('btnUserLogin', false, null, 'Iniciar sessió');
       }
@@ -11431,6 +11464,7 @@
         + '<div style="margin-top:7px; padding-top:7px; border-top:1px solid var(--rule); font-size:12px; color:var(--muted);">' + escapeHtml(expText) + '</div>';
       if ($('inpProfCurPin')) $('inpProfCurPin').value = '';
       if ($('inpProfNewPin')) $('inpProfNewPin').value = '';
+      if ($('inpProfNewPin2')) $('inpProfNewPin2').value = '';
       if ($('profPinMsg')) $('profPinMsg').classList.add('hidden');
       $('profileModal').classList.remove('hidden');
     }
@@ -11439,31 +11473,63 @@
       $('profileModal').classList.add('hidden');
     }
 
+    function togglePasswordVisibility(inputId, btn) {
+      var inp = $(inputId);
+      if (!inp) return;
+      var show = (inp.type === 'password');
+      inp.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? 'Amagar' : 'Veure';
+    }
+
+    function generateTempPassword() {
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      var out = 'ADF-';
+      for (var i = 0; i < 6; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      if ($('usrPin')) $('usrPin').value = out;
+      tapFeedback();
+    }
+
     async function submitChangeMyPin() {
       var cur = ($('inpProfCurPin') ? $('inpProfCurPin').value : '').trim();
       var nw = ($('inpProfNewPin') ? $('inpProfNewPin').value : '').trim();
+      var nw2 = ($('inpProfNewPin2') ? $('inpProfNewPin2').value : '').trim();
       var msg = $('profPinMsg');
       msg.classList.add('hidden');
-      if (!cur || nw.length < 4) {
+      if (!cur || nw.length < 6) {
         msg.style.color = 'var(--ember)';
-        msg.textContent = 'Omple el PIN actual i un nou PIN de mínim 4 dígits.';
+        msg.textContent = 'Omple la contrasenya actual i una nova contrasenya de mínim 6 caràcters.';
         msg.classList.remove('hidden');
         return;
       }
-      setBtnBusy('btnProfSavePin', true, 'Desant...', 'Guardar nou PIN');
+      if (nw !== nw2) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Les dues contrasenyes noves no coincideixen.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnProfSavePin', true, 'Desant...', 'Guardar nova contrasenya');
       try {
-        await apiPost('changeMyPin', { token: state.sessionToken, currentPin: cur, newPin: nw });
+        await apiPost('changeMyPin', {
+          token: state.sessionToken,
+          currentPassword: cur,
+          newPassword: nw,
+          currentPin: cur,
+          newPin: nw
+        });
         msg.style.color = 'var(--green)';
-        msg.textContent = 'PIN actualitzat correctament!';
+        msg.textContent = 'Contrasenya actualitzada correctament!';
         msg.classList.remove('hidden');
         $('inpProfCurPin').value = '';
         $('inpProfNewPin').value = '';
+        if ($('inpProfNewPin2')) $('inpProfNewPin2').value = '';
       } catch (err) {
         msg.style.color = 'var(--ember)';
-        msg.textContent = err.message || 'No s\'ha pogut canviar el PIN.';
+        msg.textContent = err.message || 'No s\'ha pogut canviar la contrasenya.';
         msg.classList.remove('hidden');
       } finally {
-        setBtnBusy('btnProfSavePin', false, null, 'Guardar nou PIN');
+        setBtnBusy('btnProfSavePin', false, null, 'Guardar nova contrasenya');
       }
     }
 
@@ -11773,6 +11839,7 @@
         name: $('usrName').value.trim(),
         carnet: $('usrCarnet').value,
         indicatiu: $('usrIndicatiu').value.trim(),
+        newPassword: $('usrPin').value.trim(),
         newPin: $('usrPin').value.trim(),
         active: $('usrActive').value === 'Sí',
         roles: roles
