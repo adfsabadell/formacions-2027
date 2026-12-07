@@ -2279,6 +2279,18 @@
       margin-bottom: 8px;
     }
 
+    .mem-photo-fig img { cursor: zoom-in; }
+    .mem-photo-fig { break-inside: avoid; page-break-inside: avoid; }
+    .photo-up-preview {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--green);
+      margin: 8px 0;
+      display: block;
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       body, html, html.dark-mode {
@@ -2394,6 +2406,66 @@
       </div>
 
       <button type="button" class="btn btn-primary" onclick="closeInstallModal()">Entesos</button>
+    </div>
+  </div>
+
+  <!-- MODAL PUJAR FOTOGRAFIA PER A LA MEMÒRIA (DRIVE AUTOMÀTIC) -->
+  <div id="photoUploadModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="Pujar foto per a la Memòria">
+    <div class="compass-card" style="max-width:430px; text-align:left; max-height:92vh; overflow-y:auto;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Memòria d'Activitat · Drive automàtic</div>
+          <h2 style="margin:0; font-size:19px;">Afegir fotografia a la Memòria</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closePhotoUploadModal()">Tancar</button>
+      </div>
+      <p class="sub" style="font-size:12.5px; margin-bottom:8px;">Es comprimeix automàticament al mòbil, es desa a Google Drive (<code>ADF247_Memoria_Fotos</code>) i apareix directament dins l'apartat triat de la Memòria.</p>
+
+      <div class="two-col">
+        <div>
+          <label class="field-lbl" for="upPhotoYear" style="margin-top:2px;">Any</label>
+          <select id="upPhotoYear" style="padding:9px 10px; font-size:14px;">
+            <option value="2027">2027</option>
+            <option value="2026" selected>2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl" for="upPhotoSec" style="margin-top:2px;">Secció de la Memòria</label>
+          <select id="upPhotoSec" style="padding:9px 10px; font-size:13.5px;">
+            <option value="Intervencions">8.1 Intervencions</option>
+            <option value="Operatius especials">8.1 Operatius especials</option>
+            <option value="Preventius prèvis">8.1 Preventius prèvis</option>
+            <option value="Preventius a Sabadell">8.2 Preventius a Sabadell</option>
+            <option value="Preventius fora">8.3 Preventius fora</option>
+            <option value="Cultural i divulgativa">8.4 Cultural i divulgativa</option>
+            <option value="Formacions">8.5 Formacions</option>
+            <option value="Vehicles">4. Vehicles</option>
+            <option value="Organització">3. Organització / Voluntaris</option>
+            <option value="Comunicacions">5. Comunicacions</option>
+            <option value="Pla Alfa">7. Pla Alfa</option>
+            <option value="Noves activitats">Noves activitats</option>
+            <option value="Galeria" selected>Galeria d'Imatges</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-lbl" for="upPhotoPeu">Peu de foto (descripció curta) *</label>
+      <input type="text" id="upPhotoPeu" placeholder="Ex: Intervenció S-401 a Torre-romeu / Revisió bassa Togores" maxlength="180" style="padding:9px 11px; font-size:14px;" />
+
+      <label class="field-lbl" for="upPhotoFile">Fotografia del mòbil / ordinador</label>
+      <input type="file" id="upPhotoFile" accept="image/*" onchange="handlePhotoFileSelect(this)" style="padding:8px; font-size:13px;" />
+      <img id="upPhotoPreview" class="photo-up-preview hidden" src="" alt="Previsualització" />
+      <div id="upPhotoSizeHint" class="hidden" style="font-size:11.5px; color:var(--green); font-weight:700; margin-bottom:4px;"></div>
+
+      <label class="field-lbl" for="upPhotoUrl" style="margin-top:8px;">O enganxa enllaç directe / Drive (opcional)</label>
+      <input type="text" id="upPhotoUrl" placeholder="Només si no puges fitxer des del mòbil" maxlength="500" style="padding:8px 10px; font-size:12.5px;" />
+
+      <div id="upPhotoMsg" class="hidden" style="font-size:13px; font-weight:800; margin-top:9px;"></div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="btnSubmitMemPhoto" class="btn btn-primary btn-sm" onclick="submitMemoriaPhotoUpload()">Pujar foto a Drive i Memòria</button>
+      </div>
     </div>
   </div>
 
@@ -3762,6 +3834,17 @@
             </div>
           </div>
         </details>
+
+        <!-- Pujada directa de fotografies de campanya a Drive per a la Memòria -->
+        <div class="op-block" style="padding:12px 14px; border-color:var(--green); background:var(--green-soft);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div style="flex:1; min-width:170px;">
+              <h3 style="margin:0 0 2px;">Fotografies de campanya (Memòria)</h3>
+              <div style="font-size:12.5px; color:var(--muted); font-weight:600;">Puja fotos d'intervencions, preventius o formacions directament a Drive i a la Memòria.</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPhotoUploadModal()">+ Pujar foto</button>
+          </div>
+        </div>
       </div>
 
       <!-- CABINA 4: ENTRENADOR OPERATIU OFFLINE (RÀDIO + DECISIONS TÀCTIQUES) -->
@@ -4061,6 +4144,7 @@
               <option value="2026" selected>2026</option>
               <option value="2025">2025</option>
             </select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openPhotoUploadModal($('selMemoriaYear') ? $('selMemoriaYear').value : '')">+ Pujar foto</button>
             <button type="button" id="btnOpenMemoria" class="btn btn-primary btn-sm" onclick="generateMemoriaOneClick()">Generar Memòria (1 clic)</button>
           </div>
         </div>
@@ -8844,7 +8928,11 @@
       var year = $('selMemoriaYear') ? $('selMemoriaYear').value : String((new Date()).getFullYear());
       setBtnBusy('btnOpenMemoria', true, 'Generant...', 'Generar Memòria (1 clic)');
       try {
-        var data = await apiGet('adminGetMemoriaData', { pin: state.adminPin, year: year });
+        var dataPromise = apiGet('adminGetMemoriaData', { pin: state.adminPin, year: year });
+        if (String(year) === '2025') {
+          await ensureMemoria2025PhotosLoaded();
+        }
+        var data = await dataPromise;
         lastMemoriaData = data;
         if (data.config) {
           if ($('memVolTotal')) $('memVolTotal').value = data.config.volTotal || 25;
@@ -8946,16 +9034,82 @@
 
       var geoPoints = (d.interventions || []).filter(function(x) { return x.lat !== null && x.lon !== null; });
 
-      // Galeria d'imatges
+      // Agrupació de fotografies per secció (Sheet Memoria_Fotos + pack oficial 2025 sota demanda)
+      var combinedPhotos = (d.photos || []).slice();
+      if (Number(y) === 2025 && window.MEMORIA_2025_PHOTOS && window.MEMORIA_2025_PHOTOS.length) {
+        var existingPeus = {};
+        combinedPhotos.forEach(function(p) { existingPeus[(p.seccio + '|' + p.peu).toLowerCase()] = true; });
+        window.MEMORIA_2025_PHOTOS.forEach(function(p25) {
+          var k25 = (p25.seccio + '|' + p25.peu).toLowerCase();
+          if (!existingPeus[k25]) combinedPhotos.push(p25);
+        });
+      }
+
+      function mapPhotoBucket(secStr) {
+        var s = normalizeText(secStr || '').trim();
+        if (!s || s.indexOf('galer') !== -1) return 'galeria';
+        if (s.indexOf('intro') !== -1) return 'intro';
+        if (s.indexOf('orig') !== -1) return 'origens';
+        if (s.indexOf('organ') !== -1 || s.indexOf('volunt') !== -1) return 'org';
+        if (s.indexOf('vehic') !== -1 || s.indexOf('flota') !== -1) return 'vehicles';
+        if (s.indexOf('comunic') !== -1 || s.indexOf('radio') !== -1) return 'comunicacions';
+        if (s.indexOf('xarx') !== -1) return 'xarxes';
+        if (s.indexOf('alfa') !== -1) return 'alfa';
+        if (s.indexOf('operat') !== -1 || s.indexOf('sant joan') !== -1 || s.indexOf('ppa') !== -1) return 'operatius';
+        if (s.indexOf('prev') !== -1 && s.indexOf('previ') !== -1) return 'prev_previes';
+        if (s.indexOf('prev') !== -1 && s.indexOf('fora') !== -1) return 'prev_fora';
+        if (s.indexOf('prev') !== -1) return 'prev_sbd';
+        if (s.indexOf('cultur') !== -1 || s.indexOf('divulg') !== -1) return 'culturals';
+        if (s.indexOf('formac') !== -1) return 'formacions';
+        if (s.indexOf('noves') !== -1) return 'noves';
+        if (s.indexOf('interv') !== -1 || s.indexOf('incendi') !== -1 || s.indexOf('campany') !== -1) return 'intervencions';
+        return 'galeria';
+      }
+
+      var photoBuckets = {};
+      combinedPhotos.forEach(function(ph) {
+        var b = mapPhotoBucket(ph.seccio);
+        if (!photoBuckets[b]) photoBuckets[b] = [];
+        photoBuckets[b].push(ph);
+      });
+
+      var globalPhotoCounter = 0;
+      function renderSectionPhotos(bucketKey) {
+        var list = photoBuckets[bucketKey];
+        if (!list || !list.length) return '';
+        return '<div class="mem-gallery-grid">' + list.map(function(ph) {
+          globalPhotoCounter++;
+          var src = normalizeDrivePhotoUrl(ph.url);
+          var cap = ph.peu || ph.seccio || ('Fotografia ' + globalPhotoCounter);
+          return '<figure class="mem-photo-fig">'
+            + '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(cap) + '" loading="lazy" onclick="openImgModal(this.src)" />'
+            + '<figcaption>Fotografia ' + String(globalPhotoCounter).padStart(2, '0') + '. ' + escapeHtml(cap) + '</figcaption>'
+            + '</figure>';
+        }).join('') + '</div>';
+      }
+
+      var introPhotosHtml = renderSectionPhotos('intro');
+      var origensPhotosHtml = renderSectionPhotos('origens');
+      var orgPhotosHtml = renderSectionPhotos('org');
+      var vehPhotosHtml = renderSectionPhotos('vehicles');
+      var comPhotosHtml = renderSectionPhotos('comunicacions');
+      var xarxesPhotosHtml = renderSectionPhotos('xarxes');
+      var alfaPhotosHtml = renderSectionPhotos('alfa');
+      var intPhotosHtml = renderSectionPhotos('intervencions');
+      var opPhotosHtml = renderSectionPhotos('operatius');
+      var prevPrevPhotosHtml = renderSectionPhotos('prev_previes');
+      var prevSbdPhotosHtml = renderSectionPhotos('prev_sbd');
+      var prevForaPhotosHtml = renderSectionPhotos('prev_fora');
+      var cultPhotosHtml = renderSectionPhotos('culturals');
+      var formPhotosHtml = renderSectionPhotos('formacions');
+      var novesPhotosHtml = renderSectionPhotos('noves');
+      var galeriaInnerHtml = renderSectionPhotos('galeria');
+
       var galleryHtml = '';
-      if (d.photos && d.photos.length) {
-        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2><div class="mem-gallery-grid">'
-          + d.photos.map(function(ph, idx) {
-            var src = normalizeDrivePhotoUrl(ph.url);
-            return '<figure class="mem-photo-fig"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ph.peu || ('Fotografia ' + (idx + 1))) + '" loading="lazy" /><figcaption>Fotografia ' + String(idx + 1).padStart(2, '0') + '. ' + escapeHtml(ph.peu || ph.seccio) + '</figcaption></figure>';
-          }).join('') + '</div></section>';
-      } else {
-        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2><p style="color:#5B645E; font-style:italic;">Per incloure fotografies de la campanya aquí, afegeix els enllaços (Google Drive o URL directa) i el peu de foto a la pestanya <strong>«Memoria_Fotos»</strong> del Google Sheet amb l\'any ' + y + '.</p></section>';
+      if (galeriaInnerHtml) {
+        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2>' + galeriaInnerHtml + '</section>';
+      } else if (!combinedPhotos.length) {
+        galleryHtml = '<section class="mem-sec"><h2>GALERIA D\'IMATGES ' + y + '</h2><p style="color:#5B645E; font-style:italic;">Per incloure fotografies de la campanya aquí o dins cada apartat, prem <strong>«+ Pujar foto»</strong> des de Cabina o des del Panell de Ponent (es pugen automàticament a Google Drive i s\'enllacen a «Memoria_Fotos»).</p></section>';
       }
 
       var docHtml = ''
@@ -8995,6 +9149,7 @@
         + '</div>'
         + '<p><strong>SECRETARIAT DE FEDERACIONS D\'AGRUPACIONS DE DEFENSA FORESTAL:</strong> Es va crear l\'any 1999 per tal d\'agrupar sota una estructura funcional totes les ADF de Catalunya i així tenir una única veu davant les administracions en les polítiques de prevenció i ajudes. El secretariat està registrat com a associació sense ànim de lucre al registre d\'associacions de la Direcció General de Dret i d\'Entitats Jurídiques del Departament de Justícia, Drets i Memòria. Les funcions bàsiques del Secretariat s\'estructuren en tres blocs: actuacions coordinades de suport a les ADF i Federacions; representació de les mateixes davant les administracions a nivell nacional; i assessorament a l\'administració en matèria de Prevenció d\'Incendis Forestals.</p>'
         + '<p><strong>FEDERACIONS D\'AGRUPACIONS DE DEFENSA FORESTAL:</strong> Les Federacions d\'ADF són entitats sense afany de lucre constituïdes per a promocionar, gestionar i coordinar les ADF que en formen part, donant suport a les seves actuacions i representant-les quan això sigui pertinent. Actualment n\'estan constituïdes les següents: Federació ADF\'s del Berguedà, Federació ADF\'s del Vallès Oriental, Federació ADF\'s del Vallès Occidental, Federació ADF\'s del Penedès/Garraf, Federació ADF\'s del Bages/Moianès, Federació ADF\'s d\'Osona, Federació ADF\'s del Maresme, Federació ADF\'s de l\'Anoia, Federació ADF\'s de l\'Alt Empordà, Federació d\'ADF\'s de les Gavarres i Federació ADF\'s del Baix Llobregat.</p>'
+        + introPhotosHtml
         + '</section>'
 
         // 2. ORÍGENS I OBJECTIUS DE L'ADF SABADELL
@@ -9014,6 +9169,7 @@
         + '<p>El Ple de l\'Ajuntament, en sessió plenària del 27 de setembre de 1995, va aprovar l\'adhesió de l\'Ajuntament de Sabadell a l\'Agrupació de Defensa Forestal.</p>'
         + '<p>El Pla de Protecció Civil per a risc d\'incendis a Catalunya (INFOCAT) determina que el nivell de risc d\'incendis que afecta el terme municipal de Sabadell és alt. La qualificació del terme municipal de Sabadell com a municipi d\'alt risc d\'incendi i zona de vulnerabilitat mitja recollides en el Pla INFOCAT obliguen a la redacció d\'un Pla d\'Actuació Municipal específic per a risc d\'incendis forestals, incorporat dins del Document Únic de Protecció Civil Municipal (DUPROCIM) de Sabadell homologat el 27 de juny de 2023 per la Comissió de Protecció Civil de Catalunya i amb una vigència de 4 anys.</p>'
         + '<p>El Ple de l\'Ajuntament de Sabadell, en sessió del 25 d\'octubre de 2000, va aprovar el Pla municipal de Prevenció d\'Incendis forestals (PPI) de Sabadell redactat per primera vegada el 31/12/1997 des de l\'OTPMIF de la Diputació de Barcelona (revisions el 2004, 2008, 2012 i 2018). L\'última actualització del PPI de Sabadell 2023–2028 (6a revisió) té vigència fins al 31/12/2028. En data 2 d\'octubre de 2018 l\'Ajuntament de Sabadell i l\'ADF Sabadell han subscrit un conveni de col·laboració per a l\'estacionament i manteniment dels vehicles destinats a la prevenció d\'incendis forestals, així com l\'ús dels vestuaris i suport del camió-cisterna.</p>'
+        + origensPhotosHtml
         + '</section>'
 
         // 3. ORGANITZACIÓ
@@ -9040,6 +9196,7 @@
         + '<li><strong>Núm. de voluntaris amb permís de conducció B1:</strong> ' + escapeHtml(vB1) + '</li>'
         + '<li><strong>Núm. de voluntaris amb permís de conducció C:</strong> ' + escapeHtml(vC) + '</li>'
         + '</ul>'
+        + orgPhotosHtml
         + '</section>'
 
         // 4. VEHICLES
@@ -9047,6 +9204,7 @@
         + '<h2>4. VEHICLES:</h2>'
         + '<p>' + escapeHtml(vehiclesIntro) + '</p>'
         + vehiclesListHtml
+        + vehPhotosHtml
         + fleetCheckHtml
         + '</section>'
 
@@ -9061,6 +9219,7 @@
         + '<tr><td>FIXES</td><td>80 MHz</td><td>1</td></tr>'
         + '<tr><td>FIXES</td><td>150 MHz</td><td>1</td></tr>'
         + '</tbody></table></div>'
+        + comPhotosHtml
         + '</section>'
 
         // 6. XARXES SOCIALS I APLICACIONS
@@ -9069,6 +9228,7 @@
         + '<p>La presència de l\'ADF Sabadell a les xarxes socials obertes la podem trobar per tres vies: <strong>Facebook:</strong> ADF247Sabadell · <strong>Instagram:</strong> @adfsabadell · <strong>X:</strong> Adf247Sabadell · <strong>Correu:</strong> adfsabadell@hotmail.com.</p>'
         + '<p>Respecte a les xarxes que usem per la feina interna disposem de diversos grups de WhatsApp: <strong>Grup de Voluntaris</strong> (obert a tots els voluntaris per relacions socials), <strong>Grup d\'Intervenció</strong> (canal unidireccional per comunicats, emergències i intervencions) i el grup de <strong>Caps Operatius</strong> amb la Federació d\'ADF del Vallès Occidental.</p>'
         + '<p>Per a la generació d\'informes i donar-se d\'alta o baixa de servei o guàrdia, tots els voluntaris tenen accés a l\'aplicació <strong>ControlADF</strong> creada per la Federació del Vallès Occidental, amb localitzadors als vehicles per conèixer en temps real els recursos propis, d\'ADF veïnes i del GEPIF. Així mateix, cada vehicle lleuger disposa d\'una tablet equipada amb formularis digitals i l\'<strong>App Operativa ADF Sabadell 247</strong> (manual offline, GPS UTM, triangulació, meteo XEMA, Pla Alfa i formacions).</p>'
+        + xarxesPhotosHtml
         + '</section>'
 
         // 7. PLA ALFA
@@ -9082,6 +9242,7 @@
         + '<tr><td><span class="mem-alfa-badge" style="background:#C94022; color:#FFFFFF;">NIVELL 3</span><br/>Perill molt alt d\'incendi</td><td>Suspeses totes les activitats de risc amb algunes excepcions d\'activitats essencials com certes tasques agrícoles, que queden regulades. Continua activa la fase de prealerta del Pla INFOCAT.</td></tr>'
         + '<tr><td><span class="mem-alfa-badge" style="background:#900202; color:#FFFFFF;">NIVELL 4</span><br/>Perill extrem d\'incendi</td><td>Es pot restringir l\'accés als espais naturals protegits i altres zones forestals d\'alta freqüentació, excepte per al veïnat i els serveis essencials. S\'activa la fase d\'alerta del Pla INFOCAT.</td></tr>'
         + '</tbody></table></div>'
+        + alfaPhotosHtml
         + '</section>'
 
         // 8. ACTIVITATS REALITZADES [ANY]
@@ -9121,6 +9282,7 @@
         + '</ul>'
 
         + (geoPoints.length ? ('<h3>Mapa 03. Representació visual dels punts on l\'ADF ha intervingut durant la Campanya ' + y + '</h3><div id="memLeafletMap"></div>') : '')
+        + intPhotosHtml
 
         + '<div class="mem-charts-grid">'
         + '<div class="mem-chart-card"><h4>Comparativa intervencions / superfície intervinguda 2020–' + y + '</h4>' + buildHistorySvgChart(d.history, 'interventions') + '</div>'
@@ -9128,19 +9290,25 @@
         + '</div>'
 
         + renderActivityBlockHtml('Operatius especials:', d.activities.operatius, 'Cap operatiu especial registrat encara per a ' + y + '.')
+        + opPhotosHtml
         + renderActivityBlockHtml('Activitats preventives prèvies a la campanya:', d.activities.preventivesPrevies, 'Revisió d\'hidrants, basses d\'aigua (Togores, La Salut i Can Prim) i remullades preventives de borrissol.')
+        + prevPrevPhotosHtml
         + '</section>'
 
         // 8.2, 8.3, 8.4, 8.5
         + '<section class="mem-sec">'
         + renderActivityBlockHtml('8.2 Activitats preventives a Sabadell:', d.activities.preventivesSbd, 'Cap activitat preventiva a Sabadell registrada encara per a ' + y + '.')
+        + prevSbdPhotosHtml
         + renderActivityBlockHtml('8.3 Activitats preventives fora de Sabadell:', d.activities.preventivesFora, 'Cap activitat preventiva fora de Sabadell registrada encara per a ' + y + '.')
+        + prevForaPhotosHtml
         + renderActivityBlockHtml('8.4 Activitats culturals i divulgatives:', d.activities.culturals, 'Cap activitat cultural o divulgativa registrada encara per a ' + y + '.')
+        + cultPhotosHtml
         + '<h3>8.5 Formacions:</h3>'
         + '<p>Durant l\'any realitzem diverses jornades de formació als nous voluntaris i de reciclatge de coneixements a la resta.</p>'
         + renderActivityBlockHtml('Formacions internes (jornades i pràctiques):', d.activities.formacionsInternesManual, 'Sessions del Pla Formatiu intern de l\'ADF Sabadell 247.')
         + trainTableHtml
         + renderActivityBlockHtml('Formacions externes (Federació / DARPA / ISPC):', d.activities.formacionsExternes, 'Cap formació externa registrada encara per a ' + y + '.')
+        + formPhotosHtml
         + '</section>'
 
         // NOVES ACTIVITATS PREVISTES
@@ -9156,6 +9324,7 @@
         + '</ul>'
         + '<p>Cal recordar que en l\'actual context de canvi climàtic el règim de pluviometria serà cada cop menor i torrencial i les temporades de calor seran més llargues i s\'alternaran cada cop més amb episodis d\'onades de calor més intensos i sostinguts en el temps; per tant és molt necessari modernitzar els mitjans i vehicles dels quals actualment disposem i adquirir nou equipament per tal de donar una resposta eficient i adequada a les necessitats del territori i de la ciutat. En aquest sentit també demanem millorar la participació de l\'ADF en la gestió in situ d\'episodis de risc local així com la inclusió de l\'ADF en el DUPROCIM (Document Únic de Protecció Civil Municipal).</p>'
         + (cfg.textNovesExtra ? ('<p>' + escapeHtml(cfg.textNovesExtra) + '</p>') : '')
+        + novesPhotosHtml
         + '</section>'
 
         // GALERIA D'IMATGES + CONTRAPORTADA
@@ -9199,6 +9368,140 @@
           memMapInstance.invalidateSize();
           if (bounds.isValid()) memMapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
         }, 120);
+      }
+    }
+
+    var pendingPhotoBase64 = '';
+    var mem2025ScriptPromise = null;
+
+    function ensureMemoria2025PhotosLoaded() {
+      if (window.MEMORIA_2025_PHOTOS && window.MEMORIA_2025_PHOTOS.length) {
+        return Promise.resolve(true);
+      }
+      if (mem2025ScriptPromise) return mem2025ScriptPromise;
+      mem2025ScriptPromise = new Promise(function(resolve) {
+        var sc = document.createElement('script');
+        sc.src = 'memoria_2025_photos.js';
+        sc.onload = function() { resolve(true); };
+        sc.onerror = function() { resolve(false); };
+        document.body.appendChild(sc);
+      });
+      return mem2025ScriptPromise;
+    }
+
+    function openPhotoUploadModal(presetYear) {
+      tapFeedback();
+      pendingPhotoBase64 = '';
+      if ($('upPhotoFile')) $('upPhotoFile').value = '';
+      if ($('upPhotoPeu')) $('upPhotoPeu').value = '';
+      if ($('upPhotoUrl')) $('upPhotoUrl').value = '';
+      if ($('upPhotoPreview')) { $('upPhotoPreview').src = ''; $('upPhotoPreview').classList.add('hidden'); }
+      if ($('upPhotoSizeHint')) $('upPhotoSizeHint').classList.add('hidden');
+      if ($('upPhotoMsg')) $('upPhotoMsg').classList.add('hidden');
+      var targetYr = String(presetYear || (new Date()).getFullYear());
+      var selY = $('upPhotoYear');
+      if (selY) {
+        var found = false;
+        for (var i = 0; i < selY.options.length; i++) {
+          if (selY.options[i].value === targetYr) { selY.selectedIndex = i; found = true; break; }
+        }
+        if (!found) {
+          var op = document.createElement('option');
+          op.value = targetYr; op.textContent = targetYr;
+          selY.insertBefore(op, selY.firstChild);
+          selY.selectedIndex = 0;
+        }
+      }
+      $('photoUploadModal').classList.remove('hidden');
+    }
+
+    function closePhotoUploadModal() {
+      $('photoUploadModal').classList.add('hidden');
+    }
+
+    function handlePhotoFileSelect(input) {
+      var file = (input && input.files && input.files[0]) ? input.files[0] : null;
+      var prev = $('upPhotoPreview');
+      var hint = $('upPhotoSizeHint');
+      pendingPhotoBase64 = '';
+      if (!file) {
+        if (prev) prev.classList.add('hidden');
+        if (hint) hint.classList.add('hidden');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var maxDim = 1280;
+          var w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingPhotoBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          var approxKb = Math.round((pendingPhotoBase64.length * 3 / 4) / 1024);
+          if (prev) { prev.src = pendingPhotoBase64; prev.classList.remove('hidden'); }
+          if (hint) {
+            hint.textContent = 'Llest per pujar (' + w + '×' + h + ' px · ~' + approxKb + ' KB)';
+            hint.classList.remove('hidden');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitMemoriaPhotoUpload() {
+      var msg = $('upPhotoMsg');
+      msg.classList.add('hidden');
+      var yr = $('upPhotoYear') ? $('upPhotoYear').value : String((new Date()).getFullYear());
+      var sec = $('upPhotoSec') ? $('upPhotoSec').value : 'Galeria';
+      var peu = ($('upPhotoPeu') ? $('upPhotoPeu').value : '').trim();
+      var urlFallback = ($('upPhotoUrl') ? $('upPhotoUrl').value : '').trim();
+
+      if (!pendingPhotoBase64 && !urlFallback) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Tria una fotografia del dispositiu o enganxa una URL.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      if (!peu) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Escriu un peu de foto curt abans de pujar-la.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      setBtnBusy('btnSubmitMemPhoto', true, 'Pujant a Drive...', 'Pujar foto a Drive i Memòria');
+      try {
+        await apiPost('uploadMemoriaPhoto', {
+          year: yr,
+          seccio: sec,
+          peu: peu,
+          base64: pendingPhotoBase64,
+          url: pendingPhotoBase64 ? '' : urlFallback
+        });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Fotografia pujada a Drive i afegida a la Memòria ' + yr + ' (' + sec + ')!';
+        msg.classList.remove('hidden');
+        pendingPhotoBase64 = '';
+        if ($('upPhotoFile')) $('upPhotoFile').value = '';
+        if ($('upPhotoPeu')) $('upPhotoPeu').value = '';
+        if ($('upPhotoUrl')) $('upPhotoUrl').value = '';
+        if ($('upPhotoPreview')) $('upPhotoPreview').classList.add('hidden');
+        if ($('upPhotoSizeHint')) $('upPhotoSizeHint').classList.add('hidden');
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error pujant foto: ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSubmitMemPhoto', false, null, 'Pujar foto a Drive i Memòria');
       }
     }
 
