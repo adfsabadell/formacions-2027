@@ -1795,6 +1795,240 @@
     .st-ok .fst-pill { background: var(--green-soft); color: var(--green); }
     .st-warn .fst-pill { background: var(--yellow); color: #181C19; }
     .st-err .fst-pill { background: var(--ember); color: #fff; }
+
+    /* MEMÒRIA D'ACTIVITAT EN 1 CLIC + FORMAT IMPRESSIÓ PDF A4 */
+    .mem-toolbar {
+      position: sticky;
+      top: 58px;
+      z-index: 20;
+      background: var(--green-dark);
+      color: #FAF7EC;
+      border: 2px solid var(--yellow);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .mem-doc {
+      background: #FFFFFF;
+      color: #1A1E1B;
+      border: 1.5px solid #D4CEB8;
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 6px 24px rgba(24,28,25,0.08);
+    }
+    .mem-cover {
+      text-align: center;
+      padding: 36px 20px 30px;
+      border: 3px solid #1C4D32;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FAF7EC 0%, #FFFFFF 100%);
+      margin-bottom: 24px;
+    }
+    .mem-cover img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      margin-bottom: 14px;
+    }
+    .mem-cover-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #123221;
+      letter-spacing: 0.6px;
+      margin: 6px 0;
+    }
+    .mem-cover-sub {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #5B645E;
+      max-width: 560px;
+      margin: 10px auto 0;
+      line-height: 1.48;
+    }
+    .mem-sec {
+      margin-bottom: 24px;
+      padding-top: 10px;
+      border-top: 2px solid #E4EFE7;
+    }
+    .mem-sec h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: #123221;
+      border-left: 5px solid #F2C418;
+      padding-left: 10px;
+      margin: 0 0 12px;
+    }
+    .mem-sec h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1C4D32;
+      margin: 14px 0 6px;
+    }
+    .mem-sec p, .mem-sec li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1A1E1B;
+    }
+    .mem-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    @media (max-width: 720px) { .mem-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mem-kpi {
+      background: #123221;
+      color: #FAF7EC;
+      border-radius: 11px;
+      padding: 13px 10px;
+      text-align: center;
+      border-bottom: 4px solid #F2C418;
+    }
+    .mem-kpi strong { display: block; font-size: 23px; color: #F2C418; line-height: 1.15; }
+    .mem-kpi span { font-size: 11.5px; font-weight: 700; color: #D9E2DC; }
+    .mem-kpi small { display: block; font-size: 10.5px; color: #B8C9BF; margin-top: 3px; }
+    .mem-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+    }
+    .mem-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      color: #1A1E1B;
+    }
+    .mem-table th {
+      background: #1C4D32;
+      color: #FAF7EC;
+      text-align: left;
+      padding: 6px 7px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mem-table td {
+      padding: 5px 7px;
+      border-bottom: 1px solid #D4CEB8;
+      vertical-align: top;
+    }
+    .mem-table tr:nth-child(even) td { background: #FAF7EC; }
+    .mem-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    @media (max-width: 780px) { .mem-charts-grid { grid-template-columns: 1fr; } }
+    .mem-chart-card {
+      border: 1.5px solid #D4CEB8;
+      border-radius: 11px;
+      padding: 12px;
+      background: #FAF7EC;
+    }
+    .mem-chart-card h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #123221;
+      text-align: center;
+    }
+    .mem-chart-card svg { width: 100%; height: auto; display: block; }
+    #memLeafletMap {
+      width: 100%;
+      height: 340px;
+      border: 2px solid #1C4D32;
+      border-radius: 10px;
+      margin: 10px 0 14px;
+    }
+    .mem-org-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .mem-org-node {
+      border: 2px solid #1C4D32;
+      background: #FAF7EC;
+      color: #123221;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .mem-org-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .chk-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .chk-mini {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule);
+      background: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chk-mini input { width: 17px; height: 17px; accent-color: var(--green); }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body, html, html.dark-mode {
+        background: #FFFFFF !important;
+        color: #1A1E1B !important;
+        padding-bottom: 0 !important;
+      }
+      .topbar, .bottom-nav, .offline-banner, .mem-toolbar, #splashScreen,
+      #viewAccessGate, #viewPlayerHome, #viewPlayerLive, #viewStandalone,
+      #viewLeague, #viewCheatsheet, #viewCabina, #viewFormacions, #viewAdminPin, #viewAdmin {
+        display: none !important;
+      }
+      #viewMemoria {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .mem-doc {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .mem-cover {
+        page-break-after: always;
+        break-after: page;
+        padding: 65px 24px 48px !important;
+      }
+      .mem-sec {
+        break-inside: avoid-page;
+      }
+      .mem-kpi, .mem-table th, .mem-chart-card, .mem-cover {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .mem-table { font-size: 9.5px !important; }
+      .mem-table th, .mem-table td { padding: 3.5px 4.5px !important; }
+      #memLeafletMap { height: 270px !important; }
+    }
+
   </style>
 </head>
 <body class="has-bottom-nav">
@@ -3007,6 +3241,180 @@
           </div>
           </div>
         </details>
+
+        <!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
+        <details class="study-acc" style="margin-bottom:12px;">
+          <summary style="padding:12px 14px; font-size:14.5px;">
+            <span style="color:var(--ember);">Registrar intervenció d'incendi (Memòria)</span>
+            <span style="color:var(--muted); font-size:12px;">Taula + Mapa</span>
+          </summary>
+          <div class="study-body" style="padding:12px 14px;">
+            <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Es desa a la pestanya <strong>«Intervencions»</strong> amb les columnes oficials de la Memòria anual i el punt GPS per al mapa.</p>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="intData" style="margin-top:2px;">Data</label>
+                <input type="text" id="intData" placeholder="dd/mm/aaaa" maxlength="12" />
+              </div>
+              <div>
+                <label class="field-lbl" for="intAlfa" style="margin-top:2px;">Pla Alfa</label>
+                <select id="intAlfa">
+                  <option value="Alfa 0">Alfa 0</option>
+                  <option value="Alfa 1">Alfa 1</option>
+                  <option value="Alfa 2">Alfa 2</option>
+                  <option value="Alfa 3">Alfa 3</option>
+                  <option value="Alfa 4">Alfa 4</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="intPob">Població</label>
+                <input type="text" id="intPob" value="Sabadell" maxlength="60" />
+              </div>
+              <div>
+                <label class="field-lbl" for="intSector">Sector / Paratge</label>
+                <input type="text" id="intSector" placeholder="Ex: Torre-romeu, Can Llong, Castellarnau" maxlength="80" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="intAvis">Origen avís</label>
+                <select id="intAvis">
+                  <option value="112">112</option>
+                  <option value="V-10">V-10 (Control Vallès)</option>
+                  <option value="Propi">Propi (guàrdia)</option>
+                  <option value="Torres">Torres</option>
+                  <option value="Control Central">Control Central</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="intTipus">Tipus d'incendi</label>
+                <select id="intTipus">
+                  <option value="Matolls">Matolls</option>
+                  <option value="Conreu">Conreu</option>
+                  <option value="Matolls i forestal">Matolls i forestal</option>
+                  <option value="Forestal">Forestal</option>
+                  <option value="Restes veg.">Restes vegetals</option>
+                  <option value="Canyes">Canyes</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="intSup">Superfície (m²)</label>
+                <input type="text" id="intSup" inputmode="numeric" placeholder="Ex: 500" maxlength="12" />
+              </div>
+              <div>
+                <label class="field-lbl" for="intVeh">Vehicle principal</label>
+                <select id="intVeh">
+                  <option value="401">S-401</option>
+                  <option value="402">S-402</option>
+                  <option value="403">S-403</option>
+                  <option value="200">S-200</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="intHora">Hora avís / Arribada / Fi</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;">
+                  <input type="text" id="intHora" placeholder="Avís" maxlength="5" style="padding:9px 6px; font-size:13px;" />
+                  <input type="text" id="intHoraArr" placeholder="Arrib." maxlength="5" style="padding:9px 6px; font-size:13px;" />
+                  <input type="text" id="intHoraFi" placeholder="Fi" maxlength="5" style="padding:9px 6px; font-size:13px;" />
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl" for="intVols">Voluntaris · Afegits</label>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                  <input type="text" id="intVols" inputmode="numeric" placeholder="Dotació (ex: 3)" maxlength="4" style="padding:9px 8px; font-size:13px;" />
+                  <input type="text" id="intVolsAfeg" inputmode="numeric" placeholder="Afegits" maxlength="4" style="padding:9px 8px; font-size:13px;" />
+                </div>
+              </div>
+            </div>
+            <label class="field-lbl" for="intVehAfeg">Vehicles propis afegits (opcional)</label>
+            <input type="text" id="intVehAfeg" placeholder="Ex: 200+402" maxlength="40" />
+
+            <div class="chk-mini-grid">
+              <label class="chk-mini"><input type="checkbox" id="intPrimera" checked /> Primera intervenció</label>
+              <label class="chk-mini"><input type="checkbox" id="intBombers" /> Suport a Bombers</label>
+              <label class="chk-mini"><input type="checkbox" id="intAltresAdf" /> Altres ADF</label>
+              <label class="chk-mini"><input type="checkbox" id="intRemat" /> Remat</label>
+            </div>
+
+            <label class="field-lbl" for="intCoords">Coordenades GPS del punt (per al Mapa de la Memòria)</label>
+            <div class="btn-row" style="gap:6px;">
+              <input type="text" id="intCoords" placeholder="Ex: 41.54820, 2.11850 (opcional)" style="flex:2; min-width:150px; font-size:13px;" />
+              <button type="button" id="btnIntGps" class="btn btn-outline btn-sm" onclick="fillInterventionGps()">GPS aquí</button>
+            </div>
+
+            <label class="field-lbl" for="intNotes">Observacions (opcional)</label>
+            <input type="text" id="intNotes" placeholder="Ex: Conat ràpid controlat abans de l'arribada de Bombers" maxlength="250" />
+
+            <div id="intStatusMsg" class="hidden" style="font-size:13px; font-weight:800; margin-top:10px;"></div>
+
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" id="btnSaveIntervention" class="btn btn-primary btn-sm" onclick="saveInterventionToSheet()">Registrar intervenció</button>
+              <button type="button" id="btnCopyIntWa" class="btn btn-outline btn-sm" onclick="copyInterventionSummary()">Copiar resum</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Registre ràpid de guàrdia (hores) o activitat preventiva/divulgativa -->
+        <details class="study-acc" style="margin-bottom:12px;">
+          <summary style="padding:12px 14px; font-size:14.5px;">
+            <span style="color:var(--blue);">Registrar activitat o hores de guàrdia (Memòria)</span>
+            <span style="color:var(--muted); font-size:12px;">Guàrdies · Preventius</span>
+          </summary>
+          <div class="study-body" style="padding:12px 14px;">
+            <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Alimenta els blocs 8.1–8.5 i el gràfic d'hores de guàrdia de la Memòria anual (pestanya <strong>«Activitats»</strong>).</p>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="actData" style="margin-top:2px;">Data</label>
+                <input type="text" id="actData" placeholder="dd/mm/aaaa" maxlength="12" />
+              </div>
+              <div>
+                <label class="field-lbl" for="actCat" style="margin-top:2px;">Categoria</label>
+                <select id="actCat">
+                  <option value="Guàrdia forestal">Guàrdia forestal (suma hores)</option>
+                  <option value="Operatiu especial">Operatiu especial (Sant Joan, PPA...)</option>
+                  <option value="Preventiva a Sabadell">Preventiva a Sabadell (hidrants, arbres...)</option>
+                  <option value="Preventiva fora de Sabadell">Preventiva fora de Sabadell</option>
+                  <option value="Cultural i divulgativa">Cultural i divulgativa (xerrades, escoles...)</option>
+                  <option value="Formació externa">Formació externa (Federació / ISPC)</option>
+                </select>
+              </div>
+            </div>
+            <label class="field-lbl" for="actTitol">Títol curt de l'activitat</label>
+            <input type="text" id="actTitol" placeholder="Ex: Guàrdia tarda Sector 1 / Revisió hidrants / Preventiu Llanera Trail" maxlength="110" />
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="actPob">Població</label>
+                <input type="text" id="actPob" value="Sabadell" maxlength="60" />
+              </div>
+              <div>
+                <label class="field-lbl" for="actHores">Hores voluntari totals</label>
+                <input type="text" id="actHores" inputmode="decimal" placeholder="Ex: 12 (3 vol. × 4 h)" maxlength="8" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="actVols">Núm. voluntaris</label>
+                <input type="text" id="actVols" inputmode="numeric" placeholder="Ex: 3" maxlength="4" />
+              </div>
+              <div>
+                <label class="field-lbl" for="actVehs">Vehicles</label>
+                <input type="text" id="actVehs" placeholder="Ex: S-401, S-200" maxlength="50" />
+              </div>
+            </div>
+            <label class="field-lbl" for="actDesc">Descripció per a la Memòria (opcional)</label>
+            <textarea id="actDesc" rows="2" placeholder="Breu resum que sortirà directament redactat a la Memòria anual..." maxlength="380"></textarea>
+
+            <div id="actStatusMsg" class="hidden" style="font-size:13px; font-weight:800; margin-top:10px;"></div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" id="btnSaveActivity" class="btn btn-primary btn-sm" onclick="saveActivityToSheet()">Registrar a la Memòria</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- CABINA 4: ENTRENADOR OPERATIU OFFLINE (RÀDIO + DECISIONS TÀCTIQUES) -->
@@ -3282,6 +3690,34 @@
         <button id="btnLoadWeakSpots" class="btn btn-outline btn-sm" onclick="loadHistoricalWeakSpots()">Veure punts fluixos</button>
       </div>
       <div id="admHistWeakBox" class="hidden" style="margin-top:12px;"></div>
+
+      <div class="adm-refresc-bar" style="margin-top:14px; flex-direction:column; align-items:stretch; border-color:var(--green); background:var(--green-soft);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--green);">Memòria d'Activitat anual en 1 clic (PDF oficial)</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el document complet amb portada, KPIs, taula d'intervencions, mapa, gràfics 2020–actual, activitats i formacions.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="selMemoriaYear" style="width:auto; padding:7px 12px; font-size:14px; font-weight:800;">
+              <option value="2027">2027</option>
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+            </select>
+            <button type="button" id="btnOpenMemoria" class="btn btn-primary btn-sm" onclick="generateMemoriaOneClick()">Generar Memòria (1 clic)</button>
+          </div>
+        </div>
+        <details style="margin-top:8px;">
+          <summary style="font-size:12px; font-weight:800; color:var(--green); cursor:pointer;">Ajustar cens de voluntariat per a la Memòria (opcional)</summary>
+          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:8px;">
+            <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10.5px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
+            <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10.5px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+            <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10.5px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
+            <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10.5px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
+            <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10.5px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+          </div>
+        </details>
+        <div id="memGenErr" class="err-msg hidden" style="margin-top:8px;"></div>
+      </div>
     </div>
 
     <div id="admLobby" class="hidden">
@@ -3403,6 +3839,25 @@
 
       <div id="admFullLb"></div>
     </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VISTA 7: MEMÒRIA D'ACTIVITAT EN 1 CLIC (FORMAT INSTITUCIONAL + PDF)    -->
+  <!-- ====================================================================== -->
+  <main id="viewMemoria" class="wrap wide hidden">
+    <div class="mem-toolbar">
+      <div>
+        <div style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--yellow);">ADF Sabadell 247 · Generador Oficial</div>
+        <div id="memToolbarTitle" style="font-size:17px; font-weight:900;">Memòria d'Activitat</div>
+      </div>
+      <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+        <button type="button" class="btn btn-yellow btn-sm" onclick="printMemoriaPdf()">Imprimir / Desar PDF</button>
+        <button type="button" id="btnCopyMemExec" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="copyMemoriaExecSummary()">Copiar resum</button>
+        <button type="button" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="closeMemoriaView()">Tornar</button>
+      </div>
+    </div>
+
+    <article id="memDocContainer" class="mem-doc"></article>
   </main>
 
   <!-- BARRA DE NAVEGACIÓ INFERIOR (VOLUNTARI) -->
@@ -3631,7 +4086,7 @@
     var activeManualTab = 'radio';
 
     function showOnly(viewId) {
-      var all = ['viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone', 'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewFormacions', 'viewAdminPin', 'viewAdmin'];
+      var all = ['viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone', 'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewFormacions', 'viewAdminPin', 'viewAdmin', 'viewMemoria'];
       all.forEach(function(v) { $(v).classList.add('hidden'); });
       $(viewId).classList.remove('hidden');
 
@@ -3642,7 +4097,7 @@
       var isAdminView = (viewId === 'viewAdmin');
       $('btnSoundToggle').classList.toggle('hidden', !isAdminView);
       if ($('btnSosTop')) {
-        $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isAdminView || viewId === 'viewAdminPin');
+        $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isAdminView || viewId === 'viewAdminPin' || viewId === 'viewMemoria');
       }
     }
 
@@ -5265,6 +5720,7 @@
       updateSmokeScript();
       initTriObservers();
       nextTrainerDrill();
+      initMemoriaFormsDefaults();
     }
 
     function showCabinaTab(tab) {
@@ -6783,6 +7239,9 @@
           btns[i].classList.toggle('active', hasLvl && i === lvl);
         }
       }
+      if (hasLvl && $('intAlfa')) {
+        $('intAlfa').value = 'Alfa ' + lvl;
+      }
     }
 
     async function fetchPlaAlfaDirectBrowser() {
@@ -6940,6 +7399,492 @@
       } catch (e) {} finally {
         setBtnBusy('btnReloadFleet', false, null, 'Actualitzar');
       }
+    }
+
+    /* ========================================================================
+     * MEMÒRIA D'ACTIVITAT EN 1 CLIC (REGISTRE CAMPANYA + GENERADOR PDF OFICIAL)
+     * ======================================================================== */
+    var lastMemoriaData = null;
+    var memMapInstance = null;
+
+    function todayDmyStr() {
+      var d = new Date();
+      return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+    }
+
+    function nowHmStr() {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function initMemoriaFormsDefaults() {
+      var td = todayDmyStr();
+      if ($('intData') && !$('intData').value) $('intData').value = td;
+      if ($('intHora') && !$('intHora').value) $('intHora').value = nowHmStr();
+      if ($('actData') && !$('actData').value) $('actData').value = td;
+      if ($('selMemoriaYear')) {
+        var yr = String((new Date()).getFullYear());
+        var sel = $('selMemoriaYear');
+        var found = false;
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === yr) { sel.selectedIndex = i; found = true; break; }
+        }
+        if (!found) {
+          var op = document.createElement('option');
+          op.value = yr; op.textContent = yr;
+          sel.insertBefore(op, sel.firstChild);
+          sel.selectedIndex = 0;
+        }
+      }
+    }
+
+    function fillInterventionGps() {
+      if (currentGps) {
+        $('intCoords').value = currentGps.lat.toFixed(5) + ', ' + currentGps.lon.toFixed(5);
+        tapFeedback();
+        return;
+      }
+      if (!navigator.geolocation) return;
+      setBtnBusy('btnIntGps', true, '...', 'GPS aquí');
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          $('intCoords').value = pos.coords.latitude.toFixed(5) + ', ' + pos.coords.longitude.toFixed(5);
+          setBtnBusy('btnIntGps', false, null, 'GPS aquí');
+          tapFeedback();
+        },
+        function() { setBtnBusy('btnIntGps', false, null, 'GPS aquí'); },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function readInterventionPayload() {
+      var cRaw = ($('intCoords').value || '').trim();
+      var lat = '', lon = '';
+      if (cRaw) {
+        var parsed = parseCoordString(cRaw);
+        if (parsed) { lat = parsed.lat.toFixed(6); lon = parsed.lon.toFixed(6); }
+      }
+      return {
+        data: ($('intData').value || todayDmyStr()).trim(),
+        hora: ($('intHora').value || '').trim(),
+        alfa: $('intAlfa').value,
+        poblacio: ($('intPob').value || 'Sabadell').trim(),
+        sector: ($('intSector').value || '').trim(),
+        avis: $('intAvis').value,
+        horaArribada: ($('intHoraArr').value || '').trim(),
+        tipusIncendi: $('intTipus').value,
+        superficieM2: ($('intSup').value || '0').trim(),
+        horaFinalitzacio: ($('intHoraFi').value || '').trim(),
+        voluntaris: ($('intVols').value || '').trim(),
+        vehicle: $('intVeh').value,
+        primeraIntervencio: $('intPrimera').checked,
+        suportBombers: $('intBombers').checked,
+        altresADF: $('intAltresAdf').checked,
+        remat: $('intRemat').checked,
+        vehiclesAfegits: ($('intVehAfeg').value || '').trim(),
+        voluntarisAfegits: ($('intVolsAfeg').value || '').trim(),
+        lat: lat,
+        lon: lon,
+        notes: ($('intNotes').value || '').trim()
+      };
+    }
+
+    async function saveInterventionToSheet() {
+      var p = readInterventionPayload();
+      var msg = $('intStatusMsg');
+      if (!p.sector && !p.poblacio) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Indica almenys la població i el sector/paratge.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnSaveIntervention', true, 'Desant...', 'Registrar intervenció');
+      msg.classList.add('hidden');
+      try {
+        await apiPost('saveIntervention', p);
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Intervenció a ' + (p.sector || p.poblacio) + ' (' + (p.superficieM2 || 0) + ' m²) desada a la Memòria!';
+        msg.classList.remove('hidden');
+        $('intSector').value = '';
+        $('intSup').value = '';
+        $('intNotes').value = '';
+        $('intCoords').value = '';
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error desant intervenció: ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSaveIntervention', false, null, 'Registrar intervenció');
+      }
+    }
+
+    function copyInterventionSummary() {
+      var p = readInterventionPayload();
+      var roles = [];
+      if (p.primeraIntervencio) roles.push('1a intervenció');
+      if (p.suportBombers) roles.push('Suport Bombers');
+      if (p.altresADF) roles.push('Altres ADF');
+      if (p.remat) roles.push('Remat');
+      var txt = [
+        'INTERVENCIÓ ADF SABADELL 247 · ' + p.data + (p.hora ? (' ' + p.hora) : ''),
+        '• Lloc: ' + p.poblacio + (p.sector ? (' — ' + p.sector) : '') + ' (' + p.alfa + ')',
+        '• Tipus: ' + p.tipusIncendi + ' · Superfície: ' + (p.superficieM2 || 0) + ' m² · Avís: ' + p.avis,
+        '• Recursos: S-' + p.vehicle + ' (' + (p.voluntaris || '?') + ' vol.)' + (p.vehiclesAfegits ? (' + ' + p.vehiclesAfegits) : ''),
+        roles.length ? ('• Tasques: ' + roles.join(', ')) : ''
+      ].filter(Boolean).join('\n');
+      copyTextQuick(txt, 'btnCopyIntWa', 'Copiar resum', 'Copiat!');
+    }
+
+    async function saveActivityToSheet() {
+      var payload = {
+        data: ($('actData').value || todayDmyStr()).trim(),
+        categoria: $('actCat').value,
+        titol: ($('actTitol').value || '').trim(),
+        poblacio: ($('actPob').value || 'Sabadell').trim(),
+        horesVoluntari: ($('actHores').value || '0').trim(),
+        voluntaris: ($('actVols').value || '').trim(),
+        vehicles: ($('actVehs').value || '').trim(),
+        descripcio: ($('actDesc').value || '').trim()
+      };
+      var msg = $('actStatusMsg');
+      if (!payload.titol) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Escriu un títol curt per a l\'activitat o guàrdia.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnSaveActivity', true, 'Desant...', 'Registrar a la Memòria');
+      msg.classList.add('hidden');
+      try {
+        await apiPost('saveActivity', payload);
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Activitat «' + payload.titol + '» desada correctament a la Memòria!';
+        msg.classList.remove('hidden');
+        $('actTitol').value = '';
+        $('actHores').value = '';
+        $('actDesc').value = '';
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error desant activitat: ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSaveActivity', false, null, 'Registrar a la Memòria');
+      }
+    }
+
+    function fmtNumCat(n) {
+      return Number(n || 0).toLocaleString('ca-ES');
+    }
+
+    function buildHistorySvgChart(history, mode) {
+      if (!history || !history.length) return '<p style="text-align:center; font-size:12px;">Sense dades històriques.</p>';
+      var W = 440, H = 220, pL = 44, pR = 46, pT = 20, pB = 34;
+      var plotW = W - pL - pR, plotH = H - pT - pB;
+      var n = history.length;
+      var step = plotW / Math.max(1, n);
+      var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">'];
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FFFFFF" rx="8"/>');
+
+      if (mode === 'interventions') {
+        var maxInt = 10, maxM2 = 10000;
+        history.forEach(function(h) {
+          if (h.intervencions > maxInt) maxInt = h.intervencions;
+          if (h.superficieM2 > maxM2) maxM2 = h.superficieM2;
+        });
+        maxInt = Math.ceil(maxInt / 10) * 10;
+        maxM2 = Math.ceil(maxM2 / 25000) * 25000;
+
+        for (var g = 0; g <= 4; g++) {
+          var gy = pT + plotH - (g / 4) * plotH;
+          out.push('<line x1="' + pL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + gy.toFixed(1) + '" stroke="#E4EFE7" stroke-width="1"/>');
+          out.push('<text x="' + (pL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#5B645E" font-weight="700">' + Math.round((g / 4) * maxInt) + '</text>');
+          out.push('<text x="' + (W - pR + 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="start" font-size="9" fill="#1E5B7A" font-weight="700">' + Math.round(((g / 4) * maxM2) / 1000) + 'k</text>');
+        }
+
+        var linePts = [];
+        history.forEach(function(h, idx) {
+          var cx = pL + idx * step + step / 2;
+          var barW = Math.min(28, step * 0.48);
+          var bh = (h.intervencions / maxInt) * plotH;
+          var by = pT + plotH - bh;
+          out.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" fill="#C94022" rx="3"/>');
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#C94022" font-weight="900">' + h.intervencions + '</text>');
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" fill="#1A1E1B" font-weight="800">' + h.year + '</text>');
+
+          var ly = pT + plotH - (h.superficieM2 / maxM2) * plotH;
+          linePts.push(cx.toFixed(1) + ',' + ly.toFixed(1));
+        });
+
+        out.push('<polyline fill="none" stroke="#1E5B7A" stroke-width="2.6" points="' + linePts.join(' ') + '"/>');
+        history.forEach(function(h, idx) {
+          var cx = pL + idx * step + step / 2;
+          var ly = pT + plotH - (h.superficieM2 / maxM2) * plotH;
+          out.push('<circle cx="' + cx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="3.6" fill="#F2C418" stroke="#1E5B7A" stroke-width="2"/>');
+        });
+        out.push('<rect x="' + pL + '" y="4" width="10" height="8" fill="#C94022" rx="2"/><text x="' + (pL + 14) + '" y="11" font-size="9.5" font-weight="800" fill="#1A1E1B">Intervencions</text>');
+        out.push('<line x1="' + (pL + 108) + '" y1="8" x2="' + (pL + 124) + '" y2="8" stroke="#1E5B7A" stroke-width="2.6"/><text x="' + (pL + 128) + '" y="11" font-size="9.5" font-weight="800" fill="#1E5B7A">Superfície (m²)</text>');
+      } else {
+        var maxH = 500;
+        history.forEach(function(h) { if (h.horesGuardia > maxH) maxH = h.horesGuardia; });
+        maxH = Math.ceil(maxH / 400) * 400;
+
+        for (var g2 = 0; g2 <= 4; g2++) {
+          var gy2 = pT + plotH - (g2 / 4) * plotH;
+          out.push('<line x1="' + pL + '" y1="' + gy2.toFixed(1) + '" x2="' + (W - 18) + '" y2="' + gy2.toFixed(1) + '" stroke="#E4EFE7" stroke-width="1"/>');
+          out.push('<text x="' + (pL - 6) + '" y="' + (gy2 + 3).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#5B645E" font-weight="700">' + Math.round((g2 / 4) * maxH) + '</text>');
+        }
+        var plotW2 = W - pL - 18;
+        var step2 = plotW2 / Math.max(1, n);
+        history.forEach(function(h, idx) {
+          var cx = pL + idx * step2 + step2 / 2;
+          var barW = Math.min(34, step2 * 0.54);
+          var bh = (h.horesGuardia / maxH) * plotH;
+          var by = pT + plotH - bh;
+          out.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" fill="#1C4D32" rx="4"/>');
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#123221" font-weight="900">' + fmtNumCat(h.horesGuardia) + ' h</text>');
+          out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" fill="#1A1E1B" font-weight="800">' + h.year + '</text>');
+        });
+      }
+      out.push('</svg>');
+      return out.join('');
+    }
+
+    function renderActivityBlockHtml(title, list, emptyMsg) {
+      var html = '<h3>' + escapeHtml(title) + '</h3>';
+      if (!list || !list.length) {
+        return html + '<p style="color:#5B645E; font-style:italic;">' + escapeHtml(emptyMsg) + '</p>';
+      }
+      html += '<ul>';
+      list.forEach(function(a) {
+        var meta = [a.data, a.poblacio, a.hores ? (a.hores + ' h') : '', a.vehicles].filter(Boolean).join(' · ');
+        html += '<li><strong>' + escapeHtml(a.titol) + '</strong>'
+          + (meta ? (' <span style="color:#5B645E;">(' + escapeHtml(meta) + ')</span>') : '')
+          + (a.descripcio ? (': ' + escapeHtml(a.descripcio)) : '') + '</li>';
+      });
+      return html + '</ul>';
+    }
+
+    async function generateMemoriaOneClick() {
+      if (!state.adminPin) return;
+      hideErr('memGenErr');
+      var year = $('selMemoriaYear') ? $('selMemoriaYear').value : String((new Date()).getFullYear());
+      setBtnBusy('btnOpenMemoria', true, 'Generant...', 'Generar Memòria (1 clic)');
+      try {
+        var data = await apiGet('adminGetMemoriaData', { pin: state.adminPin, year: year });
+        lastMemoriaData = data;
+        renderMemoriaDocument(data);
+        showOnly('viewMemoria');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showErr('memGenErr', err.message || 'No s\'ha pogut generar la Memòria. Assegura\'t d\'haver actualitzat Code.gs (v12).');
+      } finally {
+        setBtnBusy('btnOpenMemoria', false, null, 'Generar Memòria (1 clic)');
+      }
+    }
+
+    function renderMemoriaDocument(d) {
+      var y = d.year;
+      var k = d.kpis || {};
+      var vTotal = ($('memVolTotal') ? $('memVolTotal').value : '25') || '25';
+      var vVerd = ($('memVolVerd') ? $('memVolVerd').value : '6') || '6';
+      var vGroc = ($('memVolGroc') ? $('memVolGroc').value : '19') || '19';
+      var vB1 = ($('memPermB') ? $('memPermB').value : '24') || '24';
+      var vC = ($('memPermC') ? $('memPermC').value : '6') || '6';
+
+      $('memToolbarTitle').textContent = 'Memòria d\'Activitat ' + y + ' · ADF Sabadell 247';
+
+      // Taula intervencions (18 columnes oficials)
+      var intTableHtml = '';
+      if (d.interventions && d.interventions.length) {
+        intTableHtml = '<div class="mem-table-wrap"><table class="mem-table"><thead><tr>'
+          + '<th>Data</th><th>Hora</th><th>Alfa</th><th>Població</th><th>Sector</th><th>Avís</th>'
+          + '<th>Arrib.</th><th>Tipus</th><th>Sup. (m²)</th><th>Fi</th><th>Vol.</th><th>Veh.</th>'
+          + '<th>1a</th><th>Bomb.</th><th>Altres</th><th>Remat</th><th>Veh.+</th><th>Vol.+</th>'
+          + '</tr></thead><tbody>'
+          + d.interventions.map(function(x) {
+            return '<tr>'
+              + '<td>' + escapeHtml(x.data) + '</td><td>' + escapeHtml(x.hora) + '</td><td>' + escapeHtml(x.alfa) + '</td>'
+              + '<td>' + escapeHtml(x.poblacio) + '</td><td>' + escapeHtml(x.sector) + '</td><td>' + escapeHtml(x.avis) + '</td>'
+              + '<td>' + escapeHtml(x.horaArribada) + '</td><td>' + escapeHtml(x.tipusIncendi) + '</td>'
+              + '<td style="text-align:right; font-weight:700;">' + fmtNumCat(x.superficieM2) + '</td>'
+              + '<td>' + escapeHtml(x.horaFinalitzacio) + '</td><td>' + escapeHtml(x.voluntaris) + '</td><td>' + escapeHtml(x.vehicle) + '</td>'
+              + '<td>' + escapeHtml(x.primeraIntervencio) + '</td><td>' + escapeHtml(x.suportBombers) + '</td>'
+              + '<td>' + escapeHtml(x.altresADF) + '</td><td>' + escapeHtml(x.remat) + '</td>'
+              + '<td>' + escapeHtml(x.vehiclesAfegits) + '</td><td>' + escapeHtml(x.voluntarisAfegits) + '</td>'
+              + '</tr>';
+          }).join('') + '</tbody></table></div>';
+      } else {
+        intTableHtml = '<p style="color:#5B645E; font-style:italic;">Encara no hi ha intervencions detallades registrades a la pestanya «Intervencions» per a l\'any ' + y + '. Qualsevol actuació entrada des de Cabina → Vehicles i km apareixerà aquí automàticament.</p>';
+      }
+
+      // Taula formacions internes (des de Resultats)
+      var trainHtml = '';
+      if (d.training && d.training.sessions && d.training.sessions.length) {
+        trainHtml = '<div class="mem-table-wrap"><table class="mem-table"><thead><tr>'
+          + '<th>Sessió</th><th>Voluntaris participants</th><th>Tests realitzats</th><th>Aptes (&ge;7/10)</th><th>Nota mitjana</th>'
+          + '</tr></thead><tbody>'
+          + d.training.sessions.map(function(s) {
+            return '<tr><td><strong>' + escapeHtml(s.session) + '</strong></td><td>' + s.participants + '</td><td>' + s.attempts + '</td><td>' + s.passed + '</td><td>' + s.avgGrade.toFixed(1).replace('.', ',') + ' / 10</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      } else {
+        trainHtml = '<p style="color:#5B645E; font-style:italic;">Les sessions de formació interna realitzades amb l\'app (F1–F6) s\'hi incorporaran automàticament des de «Resultats».</p>';
+      }
+
+      // Taula flota
+      var fleetRows = (d.fleet && d.fleet.vehicles ? d.fleet.vehicles : []).map(function(fv) {
+        var desc = fv.vehicle === 'S-200' ? 'Camió Renault 4×4 · 2.500 L (Baixa pressió · 3–4 places)'
+          : (fv.vehicle === 'S-401' ? 'Pick-Up Isuzu 4×4 · 600 L (Alta pressió · 4–5 places)'
+          : (fv.vehicle === 'S-402' ? 'Pick-Up Mitsubishi L200 4×4 · 500 L (Alta pressió · 4–5 places)'
+          : 'Pick-Up Toyota Hilux Automàtic 4×4 · 600 L (Alta pressió · 4–5 places)'));
+        return '<tr><td><strong>' + escapeHtml(fv.vehicle) + '</strong></td><td>' + desc + '</td><td>' + fv.checks + '</td><td>' + fv.avaries + '</td><td>' + (fv.kmRecorreguts ? (fmtNumCat(fv.kmRecorreguts) + ' km') : '—') + '</td></tr>';
+      }).join('');
+
+      var geoPoints = (d.interventions || []).filter(function(x) { return x.lat !== null && x.lon !== null; });
+
+      var docHtml = ''
+        + '<section class="mem-cover">'
+        + '<img src="logo.png" alt="Escut ADF Sabadell 247" />'
+        + '<div style="font-size:12px; font-weight:900; letter-spacing:2px; color:#1C4D32; text-transform:uppercase;">Agrupació de Defensa Forestal · Registre núm. 247</div>'
+        + '<div class="mem-cover-title">MEMÒRIA D\'ACTIVITAT ' + y + '</div>'
+        + '<div style="font-size:16px; font-weight:800; color:#1C4D32;">ADF Sabadell 247 · Vallès Occidental</div>'
+        + '<p class="mem-cover-sub">Membre del Secretariat de Federacions d\'Agrupacions de Defensa Forestal de Catalunya (SFADF) i de la Federació d\'ADF del Vallès Occidental · Amb la col·laboració de l\'Ajuntament de Sabadell.</p>'
+        + '<div style="margin-top:18px; font-size:11.5px; font-weight:700; color:#5B645E;">Document generat automàticament des de la Base de Dades Operativa · ' + escapeHtml(d.generatedAt || '') + '</div>'
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>1. Introducció, orígens i marc normatiu</h2>'
+        + '<p>Les Agrupacions de Defensa Forestal (ADF) són entitats sense afany de lucre formades per propietaris forestals, ajuntaments i voluntariat que tenen com a finalitat la prevenció, vigilància i suport a l\'extinció d\'incendis forestals, regulades a Catalunya des del 1986 arran del programa <em>Foc Verd</em>.</p>'
+        + '<p>L\'<strong>ADF Sabadell</strong> figura inscrita al Registre d\'ADF de Catalunya amb el <strong>núm. 247</strong> (adhesió del Ple de l\'Ajuntament de Sabadell el 27 de setembre de 1995; conveni municipal vigent d\'estacionament, manteniment i suport del 2 d\'octubre de 2018). El terme municipal de Sabadell està qualificat pel Pla <strong>INFOCAT</strong> com a municipi d\'alt risc d\'incendi forestal i disposa del <strong>DUPROCIM</strong> (homologat el 27/06/2023) i del <strong>Pla Municipal de Prevenció d\'Incendis Forestals (PPI 2023–2028)</strong>.</p>'
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>2. Organització i cens de voluntariat (' + y + ')</h2>'
+        + '<div class="mem-org-box">'
+        + '<div class="mem-org-node" style="background:#123221; color:#F2C418;">JUNTA DIRECTIVA</div>'
+        + '<div class="mem-org-row"><div class="mem-org-node">1r Cap Operatiu</div><div class="mem-org-node">2n Cap Operatiu · Administració</div></div>'
+        + '<div class="mem-org-row"><div class="mem-org-node">Cap de Colla · Formació i Manteniment</div><div class="mem-org-node">Cap de Colla · Nous Voluntaris</div><div class="mem-org-node">Cap de Colla · Convocatòries</div><div class="mem-org-node">Caps de Colla · Suport</div></div>'
+        + '<div class="mem-org-node">VOLUNTARIAT OPERATIU (GRUP D\'INTERVENCIÓ I GRUP D\'ACTUACIÓ)</div>'
+        + '</div>'
+        + '<div class="mem-kpi-grid">'
+        + '<div class="mem-kpi"><strong>' + escapeHtml(vTotal) + '</strong><span>Voluntaris actius</span><small>Cens operatiu ' + y + '</small></div>'
+        + '<div class="mem-kpi"><strong>' + escapeHtml(vGroc) + '</strong><span>Grup d\'Intervenció</span><small>Carnet Groc</small></div>'
+        + '<div class="mem-kpi"><strong>' + escapeHtml(vVerd) + '</strong><span>Grup d\'Actuacions</span><small>Carnet Verd</small></div>'
+        + '<div class="mem-kpi"><strong>' + escapeHtml(vB1) + ' / ' + escapeHtml(vC) + '</strong><span>Permisos B1 / C</span><small>Conductors habilitats</small></div>'
+        + '</div>'
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>3. Flota de vehicles i comunicacions</h2>'
+        + '<p>Flota operativa de <strong>4 vehicles 4×4</strong> (19 places totals i 4.200 L de capacitat conjunta d\'aigua) dotats d\'emissores mòbils de 80 MHz i 150 MHz, 22 portàtils de 150 MHz, 2 emissores fixes a la Base de La Salut i emissora RESCAT.</p>'
+        + '<div class="mem-table-wrap"><table class="mem-table"><thead><tr><th>Indicatiu</th><th>Tipus i dotació</th><th>Revisions ' + y + '</th><th>Incidències</th><th>Km controlats</th></tr></thead><tbody>'
+        + fleetRows
+        + '</tbody></table></div>'
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>4. Resum de la Campanya Forestal ' + y + '</h2>'
+        + '<div class="mem-kpi-grid">'
+        + '<div class="mem-kpi"><strong>' + fmtNumCat(k.intervencionsTotal) + '</strong><span>Intervencions totals</span><small>Sabadell: ' + k.intervencionsSabadell + ' · Fora: ' + k.intervencionsFora + '</small></div>'
+        + '<div class="mem-kpi"><strong>' + fmtNumCat(k.superficieM2) + ' m²</strong><span>Superfície intervinguda</span><small>' + Number(k.superficieHa || 0).toFixed(4).replace('.', ',') + ' hectàrees</small></div>'
+        + '<div class="mem-kpi"><strong>' + fmtNumCat(k.horesGuardia) + ' h</strong><span>Hores de guàrdia</span><small>' + fmtNumCat(k.jornades8h) + ' jornades de 8 h</small></div>'
+        + '<div class="mem-kpi"><strong>' + k.primeraIntervencio + ' / ' + k.suportBombers + '</strong><span>1a Interv. / Suport Bomb.</span><small>Remat: ' + k.remat + ' · Altres ADF: ' + k.altresADF + '</small></div>'
+        + '</div>'
+        + '<p><strong>Sectors de vigilància del Rodal:</strong> Sector 1 (Can Piteu, Can Fadó Nou, Can Mimó, Ca n\'Alzina, Can Mauri, La Salut, Can Manent, Can Domènech, Torre del Canonge, Togores, Can Moragues, Torre Turull) · Sector 2 (Can Cunill, Can Gambús, Can Llong, Castellarnau, Mas Canals, Can Ustrell, Can Argelaguet, Cruïlla Matadepera) · Sector 3 (Parc Agrari, Aeroport i Sant Pau).</p>'
+        + '<h3>4.1 Llistat d\'actuacions registrades (' + y + ')</h3>'
+        + intTableHtml
+        + (geoPoints.length ? ('<h3>4.2 Mapa d\'intervencions (' + geoPoints.length + ' punts geolocalitzats)</h3><div id="memLeafletMap"></div>') : '')
+        + '<h3>4.3 Evolució històrica (2020–' + y + ')</h3>'
+        + '<div class="mem-charts-grid">'
+        + '<div class="mem-chart-card"><h4>Comparativa intervencions / superfície intervinguda (m²)</h4>' + buildHistorySvgChart(d.history, 'interventions') + '</div>'
+        + '<div class="mem-chart-card"><h4>Evolució hores de guàrdia forestal</h4>' + buildHistorySvgChart(d.history, 'hours') + '</div>'
+        + '</div>'
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>5. Operatius especials, activitats preventives i divulgatives</h2>'
+        + renderActivityBlockHtml('5.1 Operatius especials', d.activities.operatius, 'Cap operatiu especial registrat encara per a ' + y + '.')
+        + renderActivityBlockHtml('5.2 Activitats preventives a Sabadell', d.activities.preventivesSbd, 'Cap activitat preventiva a Sabadell registrada encara per a ' + y + '.')
+        + renderActivityBlockHtml('5.3 Activitats preventives fora de Sabadell', d.activities.preventivesFora, 'Cap activitat preventiva fora de Sabadell registrada encara per a ' + y + '.')
+        + renderActivityBlockHtml('5.4 Activitats culturals i divulgatives', d.activities.culturals, 'Cap activitat cultural o divulgativa registrada encara per a ' + y + '.')
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>6. Formacions internes i externes (' + y + ')</h2>'
+        + '<p>Balanç de formació interna registrada a l\'app operativa: <strong>' + (d.training.sessions.length || 0) + ' sessions</strong>, <strong>' + (d.training.uniqueVolunteers || 0) + ' voluntaris participants</strong>, <strong>' + (d.training.passedTests || 0) + '/' + (d.training.totalTests || 0) + ' tests aptes (&ge;7/10)</strong> i nota mitjana de <strong>' + Number(d.training.avgGrade || 0).toFixed(1).replace('.', ',') + ' / 10</strong>.</p>'
+        + trainHtml
+        + renderActivityBlockHtml('6.1 Formacions externes (Federació / ISPC)', d.activities.formacionsExternes, 'Cap formació externa registrada encara per a ' + y + '.')
+        + '</section>'
+
+        + '<section class="mem-sec">'
+        + '<h2>7. Reptes i prioritats per a la propera campanya</h2>'
+        + '<ul>'
+        + '<li><strong>Local estable i centralitzat al nucli urbà:</strong> imprescindible per agrupar material, operativa i activitats ciutadanes (portes obertes, conferències i tallers escolars).</li>'
+        + '<li><strong>Modernització contínua de vehicles i equipament:</strong> adaptació a temporades de calor més llargues i episodis meteorològics extrems.</li>'
+        + '<li><strong>Integració operativa local:</strong> millorar la participació de l\'ADF en la gestió in situ d\'episodis de risc local i consolidar la seva presència dins el DUPROCIM.</li>'
+        + '</ul>'
+        + '</section>';
+
+      $('memDocContainer').innerHTML = docHtml;
+
+      // Renderitzar mapa Leaflet si hi ha intervencions amb GPS
+      if (geoPoints.length && typeof L !== 'undefined') {
+        setTimeout(function() {
+          if (memMapInstance) {
+            try { memMapInstance.remove(); } catch (e) {}
+            memMapInstance = null;
+          }
+          var el = $('memLeafletMap');
+          if (!el) return;
+          memMapInstance = L.map(el, { zoomControl: true, attributionControl: true });
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap'
+          }).addTo(memMapInstance);
+
+          var bounds = L.latLngBounds([]);
+          geoPoints.forEach(function(pt) {
+            L.circleMarker([pt.lat, pt.lon], {
+              radius: 7,
+              fillColor: '#C94022',
+              color: '#F2C418',
+              weight: 2.5,
+              fillOpacity: 0.95
+            }).bindPopup('<strong>' + escapeHtml(pt.sector || pt.poblacio) + '</strong><br/>'
+              + escapeHtml(pt.data) + ' · ' + escapeHtml(pt.tipusIncendi) + ' · ' + fmtNumCat(pt.superficieM2) + ' m²')
+              .addTo(memMapInstance);
+            bounds.extend([pt.lat, pt.lon]);
+          });
+          memMapInstance.invalidateSize();
+          if (bounds.isValid()) memMapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+        }, 120);
+      }
+    }
+
+    function printMemoriaPdf() {
+      if (memMapInstance) {
+        try { memMapInstance.invalidateSize(); } catch (e) {}
+      }
+      setTimeout(function() { window.print(); }, 180);
+    }
+
+    function copyMemoriaExecSummary() {
+      if (!lastMemoriaData) return;
+      var d = lastMemoriaData, k = d.kpis;
+      var lines = [
+        '*ADF SABADELL 247 · RESUM MEMÒRIA ' + d.year + '*',
+        '• Intervencions totals: ' + k.intervencionsTotal + ' (Sabadell: ' + k.intervencionsSabadell + ' · Fora: ' + k.intervencionsFora + ')',
+        '• Superfície intervinguda: ' + fmtNumCat(k.superficieM2) + ' m² (' + Number(k.superficieHa || 0).toFixed(4).replace('.', ',') + ' ha)',
+        '• Hores de guàrdia forestal: ' + fmtNumCat(k.horesGuardia) + ' h (' + fmtNumCat(k.jornades8h) + ' jornades de 8 h)',
+        '• Formacions internes: ' + d.training.sessions.length + ' sessions · ' + d.training.uniqueVolunteers + ' voluntaris · mitjana ' + Number(d.training.avgGrade || 0).toFixed(1).replace('.', ',') + '/10',
+        '• Revisions de flota: ' + d.fleet.totalChecks + ' (' + d.fleet.totalAvaries + ' incidències registrades)'
+      ];
+      copyTextQuick(lines.join('\n'), 'btnCopyMemExec', 'Copiar resum', 'Resum copiat!');
+    }
+
+    function closeMemoriaView() {
+      showOnly('viewAdmin');
+      showAdminSub('admSetup');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     window.addEventListener('online', updateOnlineBanner);
