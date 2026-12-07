@@ -1,5 +1,5 @@
-/* ADF Sabadell 247 — Service Worker Offline v14.6 */
-const CACHE_NAME = 'adf247-operativa-v14-6';
+/* ADF Sabadell 247 — Service Worker Offline v14.7 */
+const CACHE_NAME = 'adf247-operativa-v14-7';
 const APP_SHELL = [
   './',
   './index.html',
