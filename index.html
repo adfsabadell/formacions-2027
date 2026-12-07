@@ -2217,6 +2217,68 @@
       padding: 0;
     }
 
+    /* FOTOS CHECK-LIST FLOTA 360º (ZOOM EN 1 TOC) */
+    .chk-veh-hero {
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule);
+      margin: 0 0 10px;
+      display: block;
+      cursor: zoom-in;
+    }
+    .chk-sec-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .chk-sec-photo-card {
+      margin: 0;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .chk-sec-photo-card img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .chk-sec-photo-card figcaption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 6px;
+    }
+    .check-item.has-photo {
+      align-items: center;
+    }
+    .chk-item-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid var(--rule);
+      flex: 0 0 56px;
+      cursor: zoom-in;
+      background: var(--sand);
+    }
+    .chk-item-txt {
+      flex: 1;
+      line-height: 1.32;
+    }
+    .chk-photo-hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       body, html, html.dark-mode {
@@ -4195,6 +4257,7 @@
     </button>
   </nav>
 
+  <script src="s401_photos.js"></script>
   <script>
     /* ========================================================================
      * CONFIGURACIÓ API (GOOGLE APPS SCRIPT DEL VOSTRE GOOGLE SHEET)
@@ -6859,14 +6922,19 @@
     var VEHICLE_CHECKLISTS = {
       'S-401': {
         title: 'Check-List Vehicle S-401 (Isuzu · 0993 FVY)',
+        heroPhoto: 's401_cover',
         sections: [
           {
             id: 'motor',
             title: '1. Zona Davantera / Motor',
+            photos: [
+              { key: 's401_front', cap: 'Frontal S-401 (0993 FVY)' },
+              { key: 's401_engine', cap: 'Compartiment motor' }
+            ],
             items: [
-              'Revisió Nivell Dipòsit Refrigerant (entre Mín. i Màx. en Fred)',
-              'Revisió Nivell Radiador (veure líquid EN FRED!)',
-              'Revisió Oli Motor (treure barilla, netejar, inserir i comprovar entre marques)',
+              { lbl: 'Revisió Nivell Dipòsit Refrigerant (entre Mín. i Màx. en Fred)', img: 's401_refrigerant' },
+              { lbl: 'Revisió Nivell Radiador (veure líquid EN FRED!)', img: 's401_radiador' },
+              { lbl: 'Revisió Oli Motor (treure barilla, netejar, inserir i comprovar entre marques)', img: 's401_oli' },
               'Desconnectador de Bateria',
               'ITV al Dia'
             ],
@@ -6876,14 +6944,14 @@
             id: 'interior',
             title: '2. Interior del Vehicle',
             items: [
-              'Farmaciola + Antisèptic (Betadine)',
-              'Prismàtics',
-              'Joc de Claus (Base + Rodal + Altres)',
-              'Joc de Mapes',
+              { lbl: 'Farmaciola + Antisèptic (Betadine)', img: 's401_farmaciola' },
+              { lbl: 'Prismàtics', img: 's401_prismatics' },
+              { lbl: 'Joc de Claus (Base + Rodal + Altres)', img: 's401_claus' },
+              { lbl: 'Joc de Mapes', img: 's401_mapes' },
               'Targeta de Brigades',
-              'Triangle d\'Emergència',
-              'Eines Treure Roda Recanvi + Gat',
-              'Clau Canvi Rodes',
+              { lbl: 'Triangle d\'Emergència', img: 's401_triangle' },
+              { lbl: 'Eines Treure Roda Recanvi + Gat', img: 's401_eines_roda' },
+              { lbl: 'Clau Canvi Rodes', img: 's401_clau_rodes' },
               'Tablet + Carregador Encenedor/USB + Cable',
               'Rotatius',
               'Sirena / Megafonia',
@@ -6894,6 +6962,10 @@
           {
             id: 'laterals',
             title: '3. Laterals Vehicle (Dret i Esquerra)',
+            photos: [
+              { key: 's401_lat_dret', cap: 'Lateral Dret' },
+              { key: 's401_lat_esq', cap: 'Lateral Esquerra' }
+            ],
             knownNote: 'Danys previs ja documentats al S-401: Porta dreta davant/darrera abonyegada · Ratllada porta darrera sota 112 esquerra.',
             items: [
               'Lateral Dret: Rodes en Bon Estat',
@@ -6904,6 +6976,9 @@
           {
             id: 'darrera',
             title: '4. Zona Darrera (Porticó + Lones)',
+            photos: [
+              { key: 's401_darrera', cap: 'Porticó i lones S-401' }
+            ],
             items: [
               'Obre i Tanca el Portó Correctament',
               'Lona Tancada amb tots els Anclatges / Corda'
@@ -6916,9 +6991,9 @@
             items: [
               'Nivell Dipòsit d\'Aigua (600 L)',
               'Nivell Dipòsit Bomba',
-              'Marranxa Benzina',
+              { lbl: 'Marranxa Benzina', img: 's401_marranxa' },
               '2x Línies de 25',
-              'Llança de 25',
+              { lbl: 'Llança de 25', img: 's401_llanca25' },
               '1x Línia de 45',
               'Arranca la Bomba'
             ],
@@ -6927,6 +7002,9 @@
           {
             id: 'caixa',
             title: '5B. Caixa d\'Eines i Racords BCN',
+            photos: [
+              { key: 's401_caixa_eines', cap: 'Caixa d\'eines i racords BCN (referència)' }
+            ],
             items: [
               '1x Clau Anglesa',
               '1x Adaptador Racord BCN 100/70',
@@ -6937,9 +7015,9 @@
               '1x Tap BCN 45',
               '1x Tap BCN 25',
               'Kit Reparació Alta Pressió',
-              'T per Tapa d\'Hidrant',
+              { lbl: 'T per Tapa d\'Hidrant', img: 's401_t_hidrant' },
               'Ferro Obrir Tapa',
-              'Clau Obrir Hidrant'
+              { lbl: 'Clau Obrir Hidrant', img: 's401_clau_hidrant' }
             ],
             alertLabel: 'Falta Material a la caixa d\'eines (especificar a Altres)'
           },
@@ -6963,7 +7041,7 @@
               'Motoserra',
               'EPI Motoserra (Casc + Pernera + Guants + Protecció Vista/Auditiva)',
               'Eines Motoserra + Cadena Recanvi',
-              'Marrantxa Bi-Dipòsit (Oli i Mescla)',
+              { lbl: 'Marrantxa Bi-Dipòsit (Oli i Mescla)', img: 's401_bidiposit' },
               'Oli per fer mescla'
             ],
             alertLabel: 'Falta material de motoserra / EPI (especificar a Altres)'
@@ -7145,6 +7223,16 @@
       }
     };
 
+    function getChecklistPhotoSrc(key) {
+      if (!key || !window.S401_PHOTOS) return '';
+      return window.S401_PHOTOS[key] || '';
+    }
+
+    function zoomChecklistPhoto(ev, imgEl) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (imgEl && imgEl.src) openImgModal(imgEl.src);
+    }
+
     function renderVehicleChecklist(vehicleCode) {
       var cfg = VEHICLE_CHECKLISTS[vehicleCode] || VEHICLE_CHECKLISTS['S-401'];
       var box = $('chkListBox');
@@ -7152,13 +7240,38 @@
       if ($('chkVehicleTitle')) $('chkVehicleTitle').textContent = cfg.title;
       if ($('chkSummaryBadge')) $('chkSummaryBadge').textContent = vehicleCode + ' · ' + cfg.sections.length + ' blocs';
 
-      box.innerHTML = cfg.sections.map(function(sec, sIdx) {
+      var heroSrc = getChecklistPhotoSrc(cfg.heroPhoto);
+      var heroHtml = heroSrc
+        ? ('<img class="chk-veh-hero" src="' + heroSrc + '" alt="' + escapeHtml(cfg.title) + '" onclick="zoomChecklistPhoto(event,this)" />'
+          + '<div class="chk-photo-hint">Toca qualsevol fotografia del check-list per ampliar-la a pantalla completa.</div>')
+        : '';
+
+      var sectionsHtml = cfg.sections.map(function(sec, sIdx) {
+        var secPhotosHtml = '';
+        if (sec.photos && sec.photos.length) {
+          var cards = sec.photos.map(function(ph) {
+            var pSrc = getChecklistPhotoSrc(ph.key);
+            if (!pSrc) return '';
+            return '<figure class="chk-sec-photo-card"><img src="' + pSrc + '" alt="' + escapeHtml(ph.cap) + '" onclick="zoomChecklistPhoto(event,this)" /><figcaption>' + escapeHtml(ph.cap) + '</figcaption></figure>';
+          }).filter(Boolean).join('');
+          if (cards) secPhotosHtml = '<div class="chk-sec-photos">' + cards + '</div>';
+        }
+
         var noteHtml = sec.knownNote ? ('<div class="chk-known-note">' + escapeHtml(sec.knownNote) + '</div>') : '';
         var itemsHtml = sec.items.map(function(item) {
-          return '<label class="check-item"><input type="checkbox" data-role="ok" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(item) + '" onchange="updateChecklistCount()" /> ' + escapeHtml(item) + '</label>';
+          var lbl = (typeof item === 'string') ? item : item.lbl;
+          var imgSrc = (typeof item === 'object' && item.img) ? getChecklistPhotoSrc(item.img) : '';
+          var thumbHtml = imgSrc
+            ? ('<img class="chk-item-thumb" src="' + imgSrc + '" alt="' + escapeHtml(lbl) + '" onclick="zoomChecklistPhoto(event,this)" />')
+            : '';
+          return '<label class="check-item' + (thumbHtml ? ' has-photo' : '') + '">'
+            + '<input type="checkbox" data-role="ok" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(lbl) + '" onchange="updateChecklistCount()" />'
+            + thumbHtml
+            + '<span class="chk-item-txt">' + escapeHtml(lbl) + '</span>'
+            + '</label>';
         }).join('');
         var alertHtml = sec.alertLabel
-          ? ('<label class="check-item is-alert"><input type="checkbox" data-role="alert" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(sec.alertLabel) + '" onchange="updateChecklistCount()" /> ' + escapeHtml(sec.alertLabel) + '</label>')
+          ? ('<label class="check-item is-alert"><input type="checkbox" data-role="alert" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(sec.alertLabel) + '" onchange="updateChecklistCount()" /> <span class="chk-item-txt">' + escapeHtml(sec.alertLabel) + '</span></label>')
           : '';
         return '<details class="chk-sec-acc"' + (sIdx === 0 ? ' open' : '') + '>'
           + '<summary><span>' + escapeHtml(sec.title) + '</span><span id="chkSecBadge_' + sec.id + '" class="code-tag">0/' + sec.items.length + '</span></summary>'
@@ -7167,9 +7280,11 @@
           + '<span style="font-size:11.5px; color:var(--muted); font-weight:700;">Marca els elements revisats</span>'
           + '<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="markChecklistSectionOk(\'' + sec.id + '\')">Marcar bloc OK</button>'
           + '</div>'
-          + noteHtml + itemsHtml + alertHtml
+          + secPhotosHtml + noteHtml + itemsHtml + alertHtml
           + '</div></details>';
       }).join('');
+
+      box.innerHTML = heroHtml + sectionsHtml;
       updateChecklistCount();
     }
 
