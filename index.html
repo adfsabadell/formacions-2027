@@ -16,6 +16,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <style>
     :root {
       --paper: #FAF7EC;
@@ -397,6 +398,112 @@
       background: var(--white);
       color: var(--ink);
       width: 100%;
+    }
+    /* NOTIFICACIONS (CAMPANETA + CENTRE) I PERFIL D'USUARI */
+    .bell-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px !important;
+    }
+    .bell-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .bell-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--ember);
+      color: #fff;
+      border: 1.5px solid var(--green-dark);
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .user-chip-btn {
+      border-color: var(--yellow) !important;
+      color: var(--yellow) !important;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notif-item {
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .notif-item.type-urgent { border-left-color: var(--ember); background: var(--ember-soft); }
+    .notif-item.type-alfa { border-left-color: #E67E22; background: var(--yellow-soft); }
+    .notif-item.type-manteniment { border-left-color: var(--ember); }
+    .notif-item.type-formacions { border-left-color: var(--blue); }
+    .notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .notif-title { font-size: 14px; font-weight: 900; color: var(--ink); }
+    .notif-meta { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .notif-body { font-size: 13px; color: var(--ink); line-height: 1.4; }
+    .usr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 7px;
+      font-size: 13px;
+    }
+    .usr-row.is-inactive { opacity: 0.6; border-style: dashed; }
+    .role-chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+    .role-chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--rule);
+      border-radius: 9px;
+      background: var(--white);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .role-chk-pill input { width: 16px; height: 16px; accent-color: var(--green); }
+    .session-pill-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .adm-kpi-mini-grid {
       display: grid;
@@ -2864,6 +2971,69 @@
     </div>
   </div>
 
+  <!-- MODAL CENTRE DE NOTIFICACIONS (IN-APP + ONESIGNAL PUSH) -->
+  <div id="notifModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="Centre de notificacions">
+    <div class="compass-card" style="max-width:450px; text-align:left; max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Avisos i Push · ADF Sabadell 247</div>
+          <h2 style="margin:0; font-size:19px;">Notificacions</h2>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="btnRefreshNotifs" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:12px;" onclick="loadNotifications(true)">Actualitzar</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closeNotifModal()">Tancar</button>
+        </div>
+      </div>
+
+      <div id="pushBannerBox" class="op-block alert-green" style="padding:11px 12px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:170px;">
+            <div style="font-size:13px; font-weight:900; color:var(--green);">Notificacions Push al mòbil (OneSignal)</div>
+            <div id="pushStatusText" style="font-size:11.5px; color:var(--muted); margin-top:2px;">Comprovant estat del navegador...</div>
+          </div>
+          <button type="button" id="btnEnablePush" class="btn btn-primary btn-sm" style="padding:6px 11px; font-size:12px;" onclick="requestOneSignalPermission()">Activar Push</button>
+        </div>
+      </div>
+
+      <div id="notifListContainer"><p class="sub">Carregant avisos...</p></div>
+    </div>
+  </div>
+
+  <!-- MODAL PERFIL D'USUARI (DADES + CANVI DE PIN + TANCAR SESSIÓ) -->
+  <div id="profileModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="El meu perfil">
+    <div class="compass-card" style="max-width:420px; text-align:left; max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Compte personal · ADF Sabadell 247</div>
+          <h2 id="profNameTitle" style="margin:0; font-size:19px;">El meu perfil</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closeProfileModal()">Tancar</button>
+      </div>
+
+      <div id="profDetailsBox" class="op-block" style="padding:12px; font-size:13.5px; line-height:1.5;"></div>
+
+      <div id="profChangePinWrap" class="op-block" style="padding:12px;">
+        <h3 style="margin:0 0 6px; font-size:14.5px;">Canviar el meu PIN personal</h3>
+        <div class="two-col">
+          <div>
+            <label class="field-lbl" for="inpProfCurPin" style="margin-top:2px;">PIN actual</label>
+            <input type="password" id="inpProfCurPin" inputmode="numeric" maxlength="12" placeholder="••••" style="padding:8px 10px; font-size:14px;" />
+          </div>
+          <div>
+            <label class="field-lbl" for="inpProfNewPin" style="margin-top:2px;">Nou PIN (4+ dígits)</label>
+            <input type="password" id="inpProfNewPin" inputmode="numeric" maxlength="12" placeholder="••••" style="padding:8px 10px; font-size:14px;" />
+          </div>
+        </div>
+        <div id="profPinMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
+        <button type="button" id="btnProfSavePin" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%;" onclick="submitChangeMyPin()">Guardar nou PIN</button>
+      </div>
+
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="logoutUserAccount()">Tancar sessió</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL EMERGÈNCIA 112 (1 TOC · LLETRA GEGANT · NOMÉS 112) -->
   <div id="emergencyModal" class="sos-modal hidden" role="dialog" aria-modal="true" aria-label="Emergència 112">
     <div class="sos-card">
@@ -2922,6 +3092,11 @@
     </div>
     <div class="top-actions">
       <button id="btnSosTop" class="top-action sos-btn hidden" onclick="openEmergencyModal()" aria-label="Emergència 112">112</button>
+      <button id="btnNotifBell" class="top-action bell-btn hidden" onclick="openNotifModal()" aria-label="Notificacions">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span id="notifBadge" class="bell-badge hidden">!</span>
+      </button>
+      <button id="btnUserProfile" class="top-action user-chip-btn hidden" onclick="openProfileModal()">Perfil</button>
       <button id="btnThemeToggle" class="top-action" onclick="toggleDarkMode()" aria-label="Canviar mode nit">Nit</button>
       <button id="btnSoundToggle" class="top-action sound-on hidden" onclick="toggleSound()">So: ON</button>
       <button id="btnSwitchRole" class="top-action" onclick="toggleAdminEntry()">Gestió</button>
@@ -2935,15 +3110,32 @@
   <main id="viewAccessGate" class="wrap hidden">
     <div class="card gate-card">
       <img src="logo.png" alt="Escut ADF Sabadell 247" class="gate-logo" />
-      <div class="eyebrow">Accés restringit · ADF Sabadell 247</div>
-      <h1>Entra el PIN d'accés</h1>
-      <p class="sub">Aquesta aplicació és d'ús exclusiu per al voluntariat de l'ADF Sabadell. Introdueix el codi d'accés per continuar.</p>
+      <div class="eyebrow">Accés voluntariat · ADF Sabadell 247</div>
+      <h1>Inicia sessió</h1>
+      <p class="sub">Entra amb el teu usuari i PIN personal de 4 dígits. La sessió queda guardada al mòbil (també offline).</p>
 
-      <label class="field-lbl" for="inpAccessPin" style="text-align:center;">PIN d'accés</label>
-      <input type="password" id="inpAccessPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') submitAccessPin()" />
-      <div id="accessPinErr" class="err-msg hidden"></div>
+      <div style="text-align:left; max-width:340px; margin:0 auto;">
+        <label class="field-lbl" for="inpLoginUser">Usuari (o nom complet)</label>
+        <input type="text" id="inpLoginUser" placeholder="Ex: admin / nom.usuari" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter') $('inpLoginPin').focus()" />
 
-      <button id="btnAccessPin" class="btn btn-primary" style="margin-top:16px;" onclick="submitAccessPin()">Entrar a l'aplicació</button>
+        <label class="field-lbl" for="inpLoginPin">PIN personal (4 dígits)</label>
+        <input type="password" id="inpLoginPin" class="gate-pin-input" style="max-width:100%;" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitUserLogin()" />
+      </div>
+
+      <div id="userLoginErr" class="err-msg hidden"></div>
+
+      <button id="btnUserLogin" class="btn btn-primary" style="margin-top:16px;" onclick="submitUserLogin()">Iniciar sessió</button>
+
+      <details style="margin-top:14px; text-align:center;">
+        <summary style="font-size:12.5px; font-weight:800; color:var(--muted); cursor:pointer;">Encara no tens usuari? Entrar amb codi general</summary>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--rule);">
+          <label class="field-lbl" for="inpAccessPin" style="text-align:center; margin-top:0;">Codi general d'accés</label>
+          <input type="password" id="inpAccessPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="•••" autocomplete="off" onkeydown="if(event.key==='Enter') submitAccessPin()" />
+          <div id="accessPinErr" class="err-msg hidden"></div>
+          <button id="btnAccessPin" class="btn btn-outline btn-sm" style="margin-top:10px; width:100%;" onclick="submitAccessPin()">Entrar amb codi general</button>
+        </div>
+      </details>
+
       <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="toggleAdminEntry()">Accés Gestió (Admin / Formacions / Manteniment)</button>
       <button type="button" id="btnInstallGate" class="btn btn-yellow hidden" style="margin-top:10px;" onclick="triggerInstallApp()">Instal·lar l'app al mòbil</button>
     </div>
@@ -2967,6 +3159,7 @@
     </div>
 
     <div class="card">
+      <div id="quizUserSessionPill" class="session-pill-info hidden"></div>
       <div class="eyebrow">Campanya Forestal 2027</div>
       <h1>Participa des del mòbil</h1>
       <p class="sub">Introdueix el teu nom i carnet per entrar al directe de sala o fer el test de refresc.</p>
@@ -4651,6 +4844,133 @@
         </div>
       </div>
 
+      <!-- ENVIAR NOTIFICACIÓ (PUSH ONESIGNAL + CAMPANETA IN-APP) -->
+      <div class="op-block" style="margin-top:14px; border-color:var(--blue);">
+        <h3 style="margin:0 0 4px; color:var(--blue);">Enviar notificació (Push mòbil + Campaneta)</h3>
+        <p class="sub" style="font-size:12.5px; margin-bottom:8px;">Es desa a la campaneta de l'app i dispara una notificació Push via OneSignal al col·lectiu triat.</p>
+        <div class="two-col">
+          <div>
+            <label class="field-lbl" for="admNotifTarget" style="margin-top:2px;">Destinatari</label>
+            <select id="admNotifTarget" style="padding:8px 10px; font-size:13.5px;">
+              <option value="tots">Tots els voluntaris</option>
+              <option value="groc">Només Carnets Grocs</option>
+              <option value="verd">Només Carnets Verds</option>
+              <option value="manteniment">Equip de Manteniment</option>
+              <option value="formacions">Equip de Formacions</option>
+              <option value="admin">Només Administració</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="admNotifType" style="margin-top:2px;">Tipus d'avís</label>
+            <select id="admNotifType" style="padding:8px 10px; font-size:13.5px;">
+              <option value="info">Avís general</option>
+              <option value="urgent">Urgent / Alerta</option>
+              <option value="alfa">Pla Alfa / Guàrdia</option>
+              <option value="manteniment">Manteniment / Flota</option>
+              <option value="formacions">Formacions</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-lbl" for="admNotifTitle">Títol de la notificació</label>
+        <input type="text" id="admNotifTitle" placeholder="Ex: Convocatòria guàrdia cap de setmana / Canvi d'horari" maxlength="100" style="padding:8px 10px; font-size:14px;" />
+        <label class="field-lbl" for="admNotifMsg">Missatge</label>
+        <textarea id="admNotifMsg" rows="2" placeholder="Text breu i directe que rebran al mòbil..." maxlength="360" style="padding:8px 10px; font-size:13.5px;"></textarea>
+        <div id="admNotifStatus" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" id="btnAdmSendNotif" class="btn btn-primary btn-sm" onclick="adminSendBroadcastNotif()">Enviar notificació ara</button>
+        </div>
+      </div>
+
+      <!-- GESTIÓ D'USUARIS (PESTANYA «Usuaris» DEL SHEET) -->
+      <details id="accAdmUsers" class="study-acc" style="margin-top:12px;">
+        <summary style="padding:12px 14px; font-size:14.5px;" onclick="setTimeout(function(){ if ($('accAdmUsers').open) loadAdminUsers(false); }, 60)">
+          <span style="color:var(--green);">Gestió d'usuaris (altes, baixes, carnets i rols)</span>
+          <span id="admUsersCountTag" style="color:var(--muted); font-size:12px;">Pestanya Usuaris</span>
+        </summary>
+        <div class="study-body" style="padding:12px 14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span style="font-size:12.5px; color:var(--muted);">Els PINs es guarden xifrats (SHA-256). Prem <strong>Editar</strong> o crea un voluntari nou.</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:12px;" onclick="resetAdminUserForm()">+ Nou usuari</button>
+              <button type="button" id="btnReloadUsers" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:12px;" onclick="loadAdminUsers(true)">Actualitzar</button>
+            </div>
+          </div>
+
+          <div class="op-block" style="padding:12px; margin-bottom:12px;">
+            <div id="admUserFormTitle" class="eyebrow" style="margin-bottom:6px;">Crear nou usuari</div>
+            <input type="hidden" id="usrEditId" value="" />
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="usrUsername" style="margin-top:2px;">Usuari (login sense espais) *</label>
+                <input type="text" id="usrUsername" placeholder="Ex: lluis / marc" autocapitalize="none" maxlength="32" style="padding:8px 10px; font-size:13.5px;" />
+              </div>
+              <div>
+                <label class="field-lbl" for="usrName" style="margin-top:2px;">Nom complet *</label>
+                <input type="text" id="usrName" placeholder="Ex: Lluís Calsina" maxlength="60" style="padding:8px 10px; font-size:13.5px;" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="usrCarnet">Carnet ADF</label>
+                <select id="usrCarnet" style="padding:8px 10px; font-size:13.5px;">
+                  <option value="Verd">Carnet Verd</option>
+                  <option value="Groc">Carnet Groc</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="usrIndicatiu">Indicatiu (opcional)</label>
+                <input type="text" id="usrIndicatiu" placeholder="Ex: Sabadell 70" maxlength="32" style="padding:8px 10px; font-size:13.5px;" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-lbl" for="usrPin">PIN personal (4+ dígits)</label>
+                <input type="text" id="usrPin" inputmode="numeric" placeholder="Obligatori en alta / buit per mantenir" maxlength="12" style="padding:8px 10px; font-size:13.5px;" />
+              </div>
+              <div>
+                <label class="field-lbl" for="usrActive">Estat</label>
+                <select id="usrActive" style="padding:8px 10px; font-size:13.5px;">
+                  <option value="Sí">Actiu (pot entrar)</option>
+                  <option value="No">Baixa / Desactivat</option>
+                </select>
+              </div>
+            </div>
+            <label class="field-lbl" style="margin-bottom:2px;">Permisos de gestió (a més de Voluntari)</label>
+            <div class="role-chk-row">
+              <label class="role-chk-pill"><input type="checkbox" id="usrRoleAdmin" /> Administració</label>
+              <label class="role-chk-pill"><input type="checkbox" id="usrRoleForm" /> Formacions</label>
+              <label class="role-chk-pill"><input type="checkbox" id="usrRoleMant" /> Manteniment</label>
+            </div>
+            <div id="admUserSaveMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:6px;"></div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" id="btnAdmSaveUser" class="btn btn-primary btn-sm" onclick="submitAdminSaveUser()">Desar usuari</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetAdminUserForm()">Cancel·lar</button>
+            </div>
+          </div>
+
+          <div id="admUsersListBox"><p class="sub">Carregant usuaris...</p></div>
+        </div>
+      </details>
+
+      <!-- CONFIGURACIÓ ONESIGNAL (NOMÉS ADMINISTRACIÓ · CLAU PRIVADA AL SERVIDOR) -->
+      <details id="accAdmOneSignal" class="study-acc" style="margin-top:10px;">
+        <summary style="padding:12px 14px; font-size:14px;" onclick="setTimeout(function(){ if ($('accAdmOneSignal').open) loadAdminOneSignalConfig(); }, 60)">
+          <span style="color:var(--blue);">Configuració OneSignal (Notificacions Push)</span>
+          <span id="admOsStatusBadge" style="color:var(--muted); font-size:12px;">Configurar</span>
+        </summary>
+        <div class="study-body" style="padding:12px 14px;">
+          <p class="sub" style="font-size:12.5px; margin-bottom:8px;">Enganxa l'<strong>App ID</strong> i la <strong>REST API Key</strong> del teu projecte gratuït d'OneSignal. La clau secreta es guarda exclusivament a Google Apps Script (mai a GitHub).</p>
+          <label class="field-lbl" for="admOsAppId" style="margin-top:2px;">OneSignal App ID</label>
+          <input type="text" id="admOsAppId" placeholder="Ex: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" style="padding:8px 10px; font-size:13px;" />
+          <label class="field-lbl" for="admOsRestKey">OneSignal REST API Key (deixa en blanc per mantenir l'actual)</label>
+          <input type="password" id="admOsRestKey" placeholder="os_v2_app_..." style="padding:8px 10px; font-size:13px;" />
+          <div id="admOsSaveMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button type="button" id="btnSaveOsCfg" class="btn btn-primary btn-sm" onclick="saveAdminOneSignalConfig()">Desar configuració OneSignal</button>
+          </div>
+        </div>
+      </details>
+
       <!-- Accés ràpid d'Administració a les altres àrees -->
       <div class="adm-refresc-bar" style="margin-top:12px;">
         <div>
@@ -4969,6 +5289,12 @@
       playerName: '',
       carnet: localStorage.getItem('adf247_carnet') || 'Verd',
       sessions: ['Formació 1'],
+      sessionToken: localStorage.getItem('adf247_session_token') || '',
+      user: null,
+      oneSignalAppId: localStorage.getItem('adf247_os_appid') || '',
+      oneSignalReady: false,
+      notifications: [],
+      adminUsersCache: [],
       adminPin: '',
       rolePins: { admin: '', formacions: '', manteniment: '' },
       activeRole: '',
@@ -5177,6 +5503,12 @@
       if ($('btnSosTop')) {
         $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
       }
+      if ($('btnNotifBell')) {
+        $('btnNotifBell').classList.toggle('hidden', !state.accessUnlocked || viewId === 'viewMemoria');
+      }
+      if ($('btnUserProfile')) {
+        $('btnUserProfile').classList.toggle('hidden', !state.accessUnlocked || !state.user || viewId === 'viewMemoria');
+      }
       if (viewId !== 'viewCabina' && typeof stopLiveTriSync === 'function') {
         stopLiveTriSync();
       }
@@ -5293,8 +5625,7 @@
       $('navFormacions').classList.toggle('active', tab === 'formacions');
 
       if (tab === 'quiz') {
-        $('inpName').value = '';
-        state.playerName = '';
+        if (state.user) { applyUserProfileToForms(); } else { $('inpName').value = ''; state.playerName = ''; }
         showOnly('viewPlayerHome');
         apiGet('getBootInfo').then(function(info) {
           state.refrescEnabled = !!(info && info.refrescEnabled);
@@ -5469,10 +5800,10 @@
 
     async function initApp() {
       localStorage.removeItem('adf247_name');
-      $('inpName').value = '';
-      state.playerName = '';
-      selectCarnet(state.carnet);
+      restoreCachedUserSession();
+      selectCarnet(state.user ? state.user.carnet : state.carnet);
       applyRefrescLockUI();
+      applyUserProfileToForms();
 
       if (INITIAL_MODE === 'admin') {
         openGestioPortal();
@@ -5482,8 +5813,21 @@
         showOnly('viewPlayerHome');
       }
 
+      if (state.oneSignalAppId) initOneSignalSdk(state.oneSignalAppId);
+
       try {
         var info = await apiGet('getBootInfo');
+        if (info && info.oneSignalAppId) {
+          state.oneSignalAppId = info.oneSignalAppId;
+          try { localStorage.setItem('adf247_os_appid', info.oneSignalAppId); } catch (e) {}
+          initOneSignalSdk(info.oneSignalAppId);
+        }
+        if (info && info.latestNotifId) {
+          updateNotifUnreadBadge(info.latestNotifId);
+        }
+        if (state.sessionToken) {
+          verifyStoredSessionOnline();
+        }
         state.sessions = info.sessions || ['Formació 1'];
         state.refrescEnabled = !!info.refrescEnabled;
         populateSelect('selStandaloneSession', state.sessions);
@@ -5554,8 +5898,7 @@
 
     async function backToHome() {
       stopTimers();
-      $('inpName').value = '';
-      state.playerName = '';
+      if (state.user) { applyUserProfileToForms(); } else { $('inpName').value = ''; state.playerName = ''; }
       $('navQuiz').classList.add('active');
       $('navLeague').classList.remove('active');
       $('navXuleta').classList.remove('active');
@@ -6051,6 +6394,11 @@
      * GESTIÓ PER ROLS (ADMINISTRACIÓ · FORMACIONS · MANTENIMENT · MEMÒRIA)
      * ======================================================================== */
     function getPinForRole(role) {
+      if (state.sessionToken && state.user && Array.isArray(state.user.roles)) {
+        if (state.user.roles.indexOf('admin') !== -1 || state.user.roles.indexOf(role) !== -1) {
+          return state.sessionToken;
+        }
+      }
       if (state.rolePins[role]) return state.rolePins[role];
       if (state.rolePins.admin) return state.rolePins.admin;
       return '';
@@ -6212,6 +6560,10 @@
       state.rolePins = { admin: '', formacions: '', manteniment: '' };
       state.adminPin = '';
       state.activeRole = '';
+      if (state.user) {
+        logoutUserAccount();
+        return;
+      }
       updateGestioBadges();
       refreshMemoriaAdminLockUI();
       backToHome();
@@ -6244,7 +6596,7 @@
     }
 
     function refreshMemoriaAdminLockUI() {
-      var unlocked = !!state.rolePins.admin;
+      var unlocked = !!getPinForRole('admin');
       if ($('memPdfLockBox')) $('memPdfLockBox').classList.toggle('hidden', unlocked);
       if ($('memPdfUnlockedBox')) $('memPdfUnlockedBox').classList.toggle('hidden', !unlocked);
     }
@@ -10716,6 +11068,540 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /* ========================================================================
+     * v16.0: USUARIS INDIVIDUALS + PERFIL + CENTRE NOTIFICACIONS + ONESIGNAL
+     * ======================================================================== */
+    function restoreCachedUserSession() {
+      try {
+        var tok = localStorage.getItem('adf247_session_token') || '';
+        var uRaw = localStorage.getItem('adf247_session_user') || '';
+        if (tok && uRaw) {
+          var u = JSON.parse(uRaw);
+          if (u && u.id && u.name) {
+            state.sessionToken = tok;
+            state.user = u;
+            state.accessUnlocked = true;
+            state.playerName = u.name;
+            state.carnet = u.carnet || 'Verd';
+            if (u.roles && u.roles.indexOf('admin') !== -1) state.adminPin = tok;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalUserSession(token, user) {
+      state.sessionToken = token || '';
+      state.user = user || null;
+      if (token && user) {
+        state.accessUnlocked = true;
+        state.playerName = user.name;
+        state.carnet = user.carnet || 'Verd';
+        localStorage.setItem('adf247_session_token', token);
+        localStorage.setItem('adf247_session_user', JSON.stringify(user));
+        localStorage.setItem('adf247_gate_ver', '2027-v1');
+        localStorage.setItem('adf247_carnet', state.carnet);
+      } else {
+        localStorage.removeItem('adf247_session_token');
+        localStorage.removeItem('adf247_session_user');
+      }
+      applyUserProfileToForms();
+      updateGestioBadges();
+      refreshMemoriaAdminLockUI();
+      if (user) syncOneSignalUserTags(user);
+    }
+
+    function applyUserProfileToForms() {
+      var u = state.user;
+      var chip = $('btnUserProfile');
+      var pill = $('quizUserSessionPill');
+      if (u) {
+        var firstName = String(u.name || u.username || 'Perfil').split(' ')[0];
+        if (chip) {
+          chip.textContent = firstName;
+          chip.title = u.name + ' (' + u.carnet + ')';
+        }
+        if (pill) {
+          pill.innerHTML = '<span>Sessió: <strong>' + escapeHtml(u.name) + '</strong> · Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · ' + escapeHtml(u.indicatiu)) : '') + '</span>'
+            + '<button type="button" class="note-dismiss-btn" onclick="openProfileModal()">Perfil</button>';
+          pill.classList.remove('hidden');
+        }
+        state.playerName = u.name;
+        if ($('inpName')) $('inpName').value = u.name;
+        selectCarnet(u.carnet || 'Verd');
+        if ($('inpMyProgressName') && !$('inpMyProgressName').value) $('inpMyProgressName').value = u.name;
+        if ($('chkResp') && !$('chkResp').value) $('chkResp').value = u.name;
+        if ($('mantResolvedBy') && !$('mantResolvedBy').value) $('mantResolvedBy').value = u.name;
+        var ind = u.indicatiu || u.name;
+        if ($('smokeInd') && !$('smokeInd').value) $('smokeInd').value = ind;
+        if ($('triMyName') && !$('triMyName').value) $('triMyName').value = ind;
+      } else {
+        if (pill) pill.classList.add('hidden');
+      }
+    }
+
+    async function verifyStoredSessionOnline() {
+      if (!state.sessionToken || navigator.onLine === false) return;
+      try {
+        var res = await apiGet('getUserSession', { token: state.sessionToken });
+        if (res && res.user) {
+          saveLocalUserSession(state.sessionToken, res.user);
+          if (typeof res.refrescEnabled === 'boolean') {
+            state.refrescEnabled = res.refrescEnabled;
+            applyRefrescLockUI();
+          }
+          if (res.latestNotifId) updateNotifUnreadBadge(res.latestNotifId);
+        }
+      } catch (err) {
+        if (String(err.message || '').toLowerCase().indexOf('caducada') !== -1) {
+          logoutUserAccount();
+        }
+      }
+    }
+
+    async function submitUserLogin() {
+      var username = ($('inpLoginUser') ? $('inpLoginUser').value : '').trim();
+      var pin = ($('inpLoginPin') ? $('inpLoginPin').value : '').trim();
+      hideErr('userLoginErr');
+      if (!username || !pin) {
+        showErr('userLoginErr', 'Introdueix el teu usuari i el PIN personal.');
+        return;
+      }
+      setBtnBusy('btnUserLogin', true, 'Iniciant sessió...', 'Iniciar sessió');
+      try {
+        var res = await apiPost('loginUser', { username: username, pin: pin });
+        state.refrescEnabled = !!res.refrescEnabled;
+        if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
+        if (res.oneSignalAppId) {
+          state.oneSignalAppId = res.oneSignalAppId;
+          try { localStorage.setItem('adf247_os_appid', res.oneSignalAppId); } catch (e) {}
+          initOneSignalSdk(res.oneSignalAppId);
+        }
+        saveLocalUserSession(res.token, res.user);
+        if ($('inpLoginPin')) $('inpLoginPin').value = '';
+        applyRefrescLockUI();
+        showOnly('viewPlayerHome');
+        if (state.refrescEnabled && state.sessions.length) preloadSessionQuiz(state.sessions[0]);
+      } catch (err) {
+        showErr('userLoginErr', err.message || 'Usuari o PIN incorrecte.');
+      } finally {
+        setBtnBusy('btnUserLogin', false, null, 'Iniciar sessió');
+      }
+    }
+
+    function openProfileModal() {
+      tapFeedback();
+      var u = state.user;
+      if (!u) return;
+      $('profNameTitle').textContent = u.name;
+      var rolesNice = (u.roles || ['voluntari']).map(function(r) {
+        return '<span class="code-tag" style="margin-right:4px;">' + escapeHtml(r) + '</span>';
+      }).join('');
+      $('profDetailsBox').innerHTML = ''
+        + '<div><strong>Usuari:</strong> ' + escapeHtml(u.username) + ' · <strong>ID:</strong> ' + escapeHtml(u.id) + '</div>'
+        + '<div><strong>Carnet ADF:</strong> Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · <strong>Indicatiu:</strong> ' + escapeHtml(u.indicatiu)) : '') + '</div>'
+        + '<div style="margin-top:6px;"><strong>Permisos:</strong> ' + rolesNice + '</div>';
+      if ($('inpProfCurPin')) $('inpProfCurPin').value = '';
+      if ($('inpProfNewPin')) $('inpProfNewPin').value = '';
+      if ($('profPinMsg')) $('profPinMsg').classList.add('hidden');
+      $('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      $('profileModal').classList.add('hidden');
+    }
+
+    async function submitChangeMyPin() {
+      var cur = ($('inpProfCurPin') ? $('inpProfCurPin').value : '').trim();
+      var nw = ($('inpProfNewPin') ? $('inpProfNewPin').value : '').trim();
+      var msg = $('profPinMsg');
+      msg.classList.add('hidden');
+      if (!cur || nw.length < 4) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Omple el PIN actual i un nou PIN de mínim 4 dígits.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnProfSavePin', true, 'Desant...', 'Guardar nou PIN');
+      try {
+        await apiPost('changeMyPin', { token: state.sessionToken, currentPin: cur, newPin: nw });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'PIN actualitzat correctament!';
+        msg.classList.remove('hidden');
+        $('inpProfCurPin').value = '';
+        $('inpProfNewPin').value = '';
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = err.message || 'No s\'ha pogut canviar el PIN.';
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnProfSavePin', false, null, 'Guardar nou PIN');
+      }
+    }
+
+    function logoutUserAccount() {
+      stopTimers();
+      closeProfileModal();
+      saveLocalUserSession('', null);
+      state.accessUnlocked = false;
+      state.rolePins = { admin: '', formacions: '', manteniment: '' };
+      state.adminPin = '';
+      state.activeRole = '';
+      localStorage.removeItem('adf247_gate_ver');
+      try {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(function(OneSignal) {
+          try { OneSignal.logout(); } catch (e) {}
+        });
+      } catch (e) {}
+      showOnly('viewAccessGate');
+    }
+
+    /* --- CENTRE DE NOTIFICACIONS + ONESIGNAL WEB PUSH v16 --- */
+    function updateNotifUnreadBadge(latestId) {
+      var badge = $('notifBadge');
+      if (!badge || !latestId) return;
+      var lastSeen = localStorage.getItem('adf247_last_notif_seen') || '';
+      badge.classList.toggle('hidden', lastSeen === latestId);
+    }
+
+    function openNotifModal() {
+      tapFeedback();
+      $('notifModal').classList.remove('hidden');
+      refreshOneSignalStatusUI();
+      loadNotifications(true);
+    }
+
+    function closeNotifModal() {
+      $('notifModal').classList.add('hidden');
+    }
+
+    async function loadNotifications(force) {
+      var box = $('notifListContainer');
+      if (!box) return;
+      if (force) setBtnBusy('btnRefreshNotifs', true, '...', 'Actualitzar');
+      try {
+        var res = await apiGet('getNotifications', { token: state.sessionToken || '', force: force ? '1' : '0' });
+        var list = (res && res.notifications) ? res.notifications : [];
+        state.notifications = list;
+        if (list.length) {
+          localStorage.setItem('adf247_last_notif_seen', list[0].id);
+          if ($('notifBadge')) $('notifBadge').classList.add('hidden');
+        }
+        if (!list.length) {
+          box.innerHTML = '<p class="sub" style="text-align:center; padding:14px 0;">Encara no hi ha cap notificació registrada.</p>';
+        } else {
+          var typeLabels = { urgent: 'URGENT', alfa: 'PLA ALFA', manteniment: 'MANTENIMENT', formacions: 'FORMACIONS', info: 'AVÍS' };
+          box.innerHTML = list.map(function(n) {
+            var tKey = String(n.type || 'info').toLowerCase();
+            var tLbl = typeLabels[tKey] || 'AVÍS';
+            var warnCls = (tKey === 'urgent' || tKey === 'manteniment' || tKey === 'alfa') ? ' warn' : '';
+            return '<div class="notif-item type-' + escapeHtml(tKey) + '">'
+              + '<div class="notif-head">'
+              + '<span class="code-tag' + warnCls + '">' + tLbl + '</span>'
+              + '<span class="notif-meta">' + escapeHtml(n.date) + (n.author ? (' · ' + escapeHtml(n.author)) : '') + '</span>'
+              + '</div>'
+              + '<div class="notif-title">' + escapeHtml(n.title) + '</div>'
+              + '<div class="notif-body">' + escapeHtml(n.message) + '</div>'
+              + '</div>';
+          }).join('');
+        }
+      } catch (err) {
+        box.innerHTML = '<div class="err-msg">No s\'han pogut carregar els avisos (revisa connexió).</div>';
+      } finally {
+        if (force) setBtnBusy('btnRefreshNotifs', false, null, 'Actualitzar');
+      }
+    }
+
+    function initOneSignalSdk(appId) {
+      if (!appId || state.oneSignalReady) return;
+      state.oneSignalReady = true;
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.init({
+            appId: appId,
+            serviceWorkerParam: { scope: './' },
+            serviceWorkerPath: 'sw.js',
+            notifyButton: { enable: false },
+            allowLocalhostAsSecureOrigin: true
+          });
+          if (state.user) syncOneSignalUserTags(state.user);
+          refreshOneSignalStatusUI();
+        } catch (e) {}
+      });
+    }
+
+    function syncOneSignalUserTags(user) {
+      if (!state.oneSignalAppId || !user) return;
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          if (user.id) await OneSignal.login(String(user.id));
+          var roles = user.roles || [];
+          await OneSignal.User.addTags({
+            adf_active: '1',
+            carnet: String(user.carnet || 'verd').toLowerCase(),
+            role_admin: roles.indexOf('admin') !== -1 ? '1' : '0',
+            role_formacions: roles.indexOf('formacions') !== -1 ? '1' : '0',
+            role_manteniment: roles.indexOf('manteniment') !== -1 ? '1' : '0'
+          });
+        } catch (e) {}
+      });
+    }
+
+    function refreshOneSignalStatusUI() {
+      var stEl = $('pushStatusText');
+      var btn = $('btnEnablePush');
+      if (!stEl || !btn) return;
+      if (!state.oneSignalAppId) {
+        stEl.textContent = 'Pendent d\'activar per Administració (OneSignal App ID). Els avisos in-app ja funcionen.';
+        btn.classList.add('hidden');
+        return;
+      }
+      if (isIOSDevice() && !isAppInstalledStandalone()) {
+        stEl.textContent = 'A iPhone cal instal·lar l\'app a la pantalla d\'inici (Safari → Compartir → Afegeix) per rebre Push.';
+        btn.classList.add('hidden');
+        return;
+      }
+      if (!('Notification' in window)) {
+        stEl.textContent = 'Aquest navegador no suporta notificacions Push.';
+        btn.classList.add('hidden');
+        return;
+      }
+      var perm = Notification.permission;
+      if (perm === 'granted') {
+        stEl.textContent = 'Actives en aquest dispositiu! Rebràs avisos del teu rol i carnet.';
+        btn.textContent = 'Sincronitzar';
+        btn.classList.remove('hidden');
+      } else if (perm === 'denied') {
+        stEl.textContent = 'Bloquejades al navegador. Activa-les als permisos del lloc web per rebre avisos.';
+        btn.classList.add('hidden');
+      } else {
+        stEl.textContent = 'Prem el botó per rebre avisos de Pla Alfa, Manteniment i Formacions al mòbil.';
+        btn.textContent = 'Activar Push';
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function requestOneSignalPermission() {
+      tapFeedback();
+      if (!state.oneSignalAppId) return;
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          await OneSignal.Notifications.requestPermission();
+          if (state.user) await syncOneSignalUserTags(state.user);
+          refreshOneSignalStatusUI();
+        } catch (e) {
+          refreshOneSignalStatusUI();
+        }
+      });
+    }
+
+    /* --- ADMINISTRACIÓ: ENVIAR NOTIFICACIONS + USUARIS + ONESIGNAL --- */
+    async function adminSendBroadcastNotif() {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      var title = ($('admNotifTitle') ? $('admNotifTitle').value : '').trim();
+      var message = ($('admNotifMsg') ? $('admNotifMsg').value : '').trim();
+      var target = $('admNotifTarget') ? $('admNotifTarget').value : 'tots';
+      var type = $('admNotifType') ? $('admNotifType').value : 'info';
+      var st = $('admNotifStatus');
+      st.classList.add('hidden');
+      if (!title || !message) {
+        st.style.color = 'var(--ember)';
+        st.textContent = 'Omple el títol i el missatge abans d\'enviar.';
+        st.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnAdmSendNotif', true, 'Enviant...', 'Enviar notificació ara');
+      try {
+        var res = await apiPost('adminSendNotification', {
+          pin: pin,
+          title: title,
+          message: message,
+          target: target,
+          type: type,
+          author: state.user ? state.user.name : 'Administració'
+        });
+        st.style.color = 'var(--green)';
+        st.textContent = 'Notificació registrada! Estat Push: ' + (res.pushStatus || 'OK');
+        st.classList.remove('hidden');
+        $('admNotifTitle').value = '';
+        $('admNotifMsg').value = '';
+      } catch (err) {
+        st.style.color = 'var(--ember)';
+        st.textContent = 'Error enviant notificació: ' + err.message;
+        st.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnAdmSendNotif', false, null, 'Enviar notificació ara');
+      }
+    }
+
+    async function loadAdminUsers(force) {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      if (state.adminUsersCache.length && !force) {
+        renderAdminUsersList(state.adminUsersCache);
+        return;
+      }
+      setBtnBusy('btnReloadUsers', true, '...', 'Actualitzar');
+      try {
+        var res = await apiGet('adminGetUsers', { pin: pin });
+        state.adminUsersCache = (res && res.users) ? res.users : [];
+        renderAdminUsersList(state.adminUsersCache);
+      } catch (err) {
+        if ($('admUsersListBox')) {
+          $('admUsersListBox').innerHTML = '<div class="err-msg">Error carregant usuaris: ' + escapeHtml(err.message) + '</div>';
+        }
+      } finally {
+        setBtnBusy('btnReloadUsers', false, null, 'Actualitzar');
+      }
+    }
+
+    function renderAdminUsersList(users) {
+      if ($('admUsersCountTag')) $('admUsersCountTag').textContent = users.length + ' usuaris';
+      var box = $('admUsersListBox');
+      if (!box) return;
+      if (!users.length) {
+        box.innerHTML = '<p class="sub">No hi ha usuaris registrats encara.</p>';
+        return;
+      }
+      box.innerHTML = users.map(function(u) {
+        var roleTags = (u.roles || []).filter(function(r) { return r !== 'voluntari'; })
+          .map(function(r) { return '<span class="code-tag" style="margin-left:4px;">' + escapeHtml(r) + '</span>'; }).join('');
+        var stTag = u.active ? '' : ' <span class="code-tag warn">BAIXA</span>';
+        return '<div class="usr-row' + (u.active ? '' : ' is-inactive') + '">'
+          + '<div>'
+          + '<strong>' + escapeHtml(u.name) + '</strong> <span style="color:var(--muted);">(@' + escapeHtml(u.username) + ')</span>' + stTag + roleTags
+          + '<div style="font-size:11.5px; color:var(--muted);">Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · ' + escapeHtml(u.indicatiu)) : '') + (u.lastAccess ? (' · Últim accés: ' + escapeHtml(u.lastAccess)) : '') + '</div>'
+          + '</div>'
+          + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="editAdminUser(\'' + escapeHtml(u.id) + '\')">Editar</button>'
+          + '</div>';
+      }).join('');
+    }
+
+    function editAdminUser(uid) {
+      var u = null;
+      for (var i = 0; i < state.adminUsersCache.length; i++) {
+        if (state.adminUsersCache[i].id === uid) { u = state.adminUsersCache[i]; break; }
+      }
+      if (!u) return;
+      $('admUserFormTitle').textContent = 'Editant usuari: ' + u.name + ' (' + u.id + ')';
+      $('usrEditId').value = u.id;
+      $('usrUsername').value = u.username;
+      $('usrName').value = u.name;
+      $('usrCarnet').value = u.carnet || 'Verd';
+      $('usrIndicatiu').value = u.indicatiu || '';
+      $('usrPin').value = '';
+      $('usrActive').value = u.active ? 'Sí' : 'No';
+      var roles = u.roles || [];
+      $('usrRoleAdmin').checked = roles.indexOf('admin') !== -1;
+      $('usrRoleForm').checked = roles.indexOf('formacions') !== -1;
+      $('usrRoleMant').checked = roles.indexOf('manteniment') !== -1;
+      $('admUserSaveMsg').classList.add('hidden');
+      $('admUserFormTitle').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetAdminUserForm() {
+      $('admUserFormTitle').textContent = 'Crear nou usuari';
+      $('usrEditId').value = '';
+      $('usrUsername').value = '';
+      $('usrName').value = '';
+      $('usrCarnet').value = 'Verd';
+      $('usrIndicatiu').value = '';
+      $('usrPin').value = '';
+      $('usrActive').value = 'Sí';
+      $('usrRoleAdmin').checked = false;
+      $('usrRoleForm').checked = false;
+      $('usrRoleMant').checked = false;
+      $('admUserSaveMsg').classList.add('hidden');
+    }
+
+    async function submitAdminSaveUser() {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      var msg = $('admUserSaveMsg');
+      msg.classList.add('hidden');
+      var roles = ['voluntari'];
+      if ($('usrRoleAdmin').checked) roles.push('admin');
+      if ($('usrRoleForm').checked) roles.push('formacions');
+      if ($('usrRoleMant').checked) roles.push('manteniment');
+
+      var payload = {
+        pin: pin,
+        id: $('usrEditId').value.trim(),
+        username: $('usrUsername').value.trim(),
+        name: $('usrName').value.trim(),
+        carnet: $('usrCarnet').value,
+        indicatiu: $('usrIndicatiu').value.trim(),
+        newPin: $('usrPin').value.trim(),
+        active: $('usrActive').value === 'Sí',
+        roles: roles
+      };
+      setBtnBusy('btnAdmSaveUser', true, 'Desant...', 'Desar usuari');
+      try {
+        var res = await apiPost('adminSaveUser', payload);
+        state.adminUsersCache = res.users || [];
+        renderAdminUsersList(state.adminUsersCache);
+        resetAdminUserForm();
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Usuari desat correctament a la pestanya «Usuaris»!';
+        msg.classList.remove('hidden');
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = err.message || 'Error desant usuari.';
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnAdmSaveUser', false, null, 'Desar usuari');
+      }
+    }
+
+    async function loadAdminOneSignalConfig() {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      try {
+        var res = await apiGet('adminGetOneSignalConfig', { pin: pin });
+        if ($('admOsAppId')) $('admOsAppId').value = res.appId || '';
+        if ($('admOsStatusBadge')) {
+          $('admOsStatusBadge').textContent = (res.appId && res.hasRestKey) ? 'Configurat' : 'Pendent';
+        }
+      } catch (e) {}
+    }
+
+    async function saveAdminOneSignalConfig() {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      var msg = $('admOsSaveMsg');
+      msg.classList.add('hidden');
+      setBtnBusy('btnSaveOsCfg', true, 'Desant...', 'Desar configuració OneSignal');
+      try {
+        var res = await apiPost('adminSaveOneSignalConfig', {
+          pin: pin,
+          appId: $('admOsAppId').value.trim(),
+          restKey: $('admOsRestKey').value.trim()
+        });
+        if (res.appId) {
+          state.oneSignalAppId = res.appId;
+          try { localStorage.setItem('adf247_os_appid', res.appId); } catch (e) {}
+          initOneSignalSdk(res.appId);
+        }
+        $('admOsRestKey').value = '';
+        if ($('admOsStatusBadge')) {
+          $('admOsStatusBadge').textContent = (res.appId && res.hasRestKey) ? 'Configurat' : 'Pendent';
+        }
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Configuració OneSignal desada de forma segura al servidor!';
+        msg.classList.remove('hidden');
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error: ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSaveOsCfg', false, null, 'Desar configuració OneSignal');
+      }
+    }
+
     window.addEventListener('online', function() {
       updateOnlineBanner();
       if (isLiveTriPanelVisible()) startLiveTriSync();
@@ -10740,7 +11626,7 @@
     });
     window.addEventListener('pageshow', function() {
       if (!$('viewPlayerHome').classList.contains('hidden')) {
-        $('inpName').value = '';
+        if (state.user) applyUserProfileToForms(); else $('inpName').value = '';
       }
     });
   </script>
