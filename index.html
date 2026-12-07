@@ -2094,6 +2094,129 @@
       object-fit: contain;
     }
 
+    /* FLOTA 360: CHECKLIST PER SECCIONS + AVARIES PERSISTENTS + CADUCITATS */
+    .chk-sec-acc {
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .chk-sec-acc[open] { border-color: var(--green); }
+    .chk-sec-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 13.5px;
+      background: var(--white);
+    }
+    .chk-sec-acc summary::-webkit-details-marker { display: none; }
+    .chk-sec-body {
+      padding: 10px 11px;
+      border-top: 1px solid var(--rule);
+    }
+    .chk-sec-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .chk-known-note {
+      background: var(--yellow-soft);
+      border-left: 3px solid var(--yellow);
+      padding: 6px 9px;
+      border-radius: 0 7px 7px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .check-item.is-alert {
+      border-color: var(--ember);
+      background: var(--ember-soft);
+      color: var(--ember);
+    }
+    .check-item.is-alert.checked {
+      background: var(--ember);
+      color: #FFFFFF;
+      border-color: var(--ember);
+    }
+    .fst-issue-pill {
+      margin-top: 5px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: rgba(201, 64, 34, 0.12);
+      border-left: 3px solid var(--ember);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ember);
+      line-height: 1.35;
+    }
+    .fst-exp-pill {
+      margin-top: 4px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: var(--yellow-soft);
+      border-left: 3px solid #C49B00;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .fst-exp-pill.expired {
+      background: var(--ember);
+      border-left-color: #630101;
+      color: #FFFFFF;
+    }
+
+    /* SALA DE TRIANGULACIÓ COL·LABORATIVA EN DIRECTE */
+    .tri-live-card {
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .tri-live-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .tri-live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1.5px solid var(--green);
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tri-chip-del {
+      border: none;
+      background: var(--ember-soft);
+      color: var(--ember);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
     @media print {
       @page { size: A4; margin: 12mm; }
       body, html, html.dark-mode {
@@ -3164,10 +3287,70 @@
           </div>
         </div>
 
-        <!-- Triangulador propi per posició de voluntaris (UTM 31T) -->
+        <!-- SALA DE TRIANGULACIÓ COL·LABORATIVA EN DIRECTE (MULTI-VEHICLE) -->
+        <div class="tri-live-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div>
+              <h3 style="margin:0;"><span class="live-dot"></span>Triangulació col·laborativa en directe</h3>
+              <div id="triLiveMeta" style="font-size:11.5px; color:var(--muted); font-weight:700;">Cada vehicle envia la seva visual i el mapa creua totes les línies sol.</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" id="btnTriLiveSync" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:11.5px;" onclick="toggleLiveTriSync()">Auto: OFF</button>
+              <button type="button" id="btnTriLiveRefresh" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:11.5px;" onclick="fetchLiveTriangulation(true)">Actualitzar</button>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-bottom:6px;">
+            <div>
+              <label class="field-lbl" for="triMyName" style="margin-top:2px;">El meu indicatiu / punt</label>
+              <input type="text" id="triMyName" placeholder="Ex: S-401 / Bon Vilar" maxlength="32" style="padding:8px 10px; font-size:13.5px;" />
+            </div>
+            <div>
+              <label class="field-lbl" for="triMyPreset" style="margin-top:2px;">Punt ràpid (opcional)</label>
+              <select id="triMyPreset" onchange="applyMyLiveTriPreset(this.value)" style="padding:8px 10px; font-size:13px;">
+                <option value="0">— Tria punt o usa GPS —</option>
+                <option value="1">Bon Vilar</option>
+                <option value="2">Turó de Sant Pau</option>
+                <option value="3">Serra Sant Iscle</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="field-lbl" for="triMyCoord" style="margin-top:2px;">La meva posició (UTM 31T)</label>
+              <div style="display:flex; gap:5px;">
+                <input type="text" id="triMyCoord" placeholder="31T 424800 4595786" style="padding:8px 9px; font-size:13px;" />
+                <button type="button" id="btnTriMyGps" class="btn btn-primary btn-sm" style="padding:6px 9px; font-size:11.5px;" onclick="fillMyLiveTriGps()">GPS</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl" for="triMyAz" style="margin-top:2px;">Azimut cap al fum (0–359°)</label>
+              <div style="display:flex; gap:5px;">
+                <input type="text" id="triMyAz" inputmode="decimal" placeholder="Ex: 115" style="padding:8px 9px; font-size:13px;" />
+                <button type="button" class="btn btn-outline btn-sm" style="padding:6px 8px; font-size:11.5px;" onclick="captureCompass('LIVE_ME')">Brúix.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:9px; gap:6px;">
+            <button type="button" id="btnSendLiveBearing" class="btn btn-primary btn-sm" onclick="submitMyLiveBearing()">Enviar visual en directe</button>
+            <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="clearLiveTriRoom()">Netejar sala</button>
+          </div>
+          <div id="triLiveMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:7px;"></div>
+
+          <div style="margin-top:9px; border-top:1px solid var(--rule); padding-top:8px;">
+            <div style="font-size:11.5px; font-weight:800; color:var(--green); text-transform:uppercase;">Visuals actives a la sala (<span id="triLiveCount">0</span>)</div>
+            <div id="triLiveChips" class="tri-live-chips">
+              <span style="font-size:12px; color:var(--muted);">Cap visual enviada encara. Quan 2 o més dotacions enviïn rumb, es creuaran automàticament al mapa.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Triangulador propi per posició de voluntaris (UTM 31T · Offline / Manual) -->
         <div class="op-block">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <h3 style="margin:0;">Triangulador de voluntaris (UTM 31T)</h3>
+            <h3 style="margin:0;">Triangulador manual / offline (UTM 31T)</h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="addTriObserver()">+ Afegir punt</button>
           </div>
 
@@ -3235,6 +3418,7 @@
               <button type="button" id="btnCopyTriUtm" class="btn btn-outline btn-sm" onclick="copyTriUtm()">Copiar UTM</button>
               <a id="triMapLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:var(--blue); color:#fff;">Google Maps</a>
               <button type="button" class="btn btn-yellow btn-sm" onclick="sendTriToCapOp()">Enviar al Cap Operatiu</button>
+              <button type="button" class="btn btn-primary btn-sm" style="background:var(--ember);" onclick="passTriToIntervention()">Passar a Intervenció</button>
             </div>
           </div>
         </div>
@@ -3267,21 +3451,22 @@
           </div>
         </div>
 
-        <!-- Checklist i registre d'avaries (desplegable per mantenir l'ordre) -->
-        <details class="study-acc" style="margin-bottom:12px;">
+        <!-- Checklist Flota 360 específic per vehicle (S-401 oficial + S-402/S-403/S-200) -->
+        <details id="accVehicleChecklist" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
-            <span style="color:var(--green);">Checklist de revisió i avaries (Brigades)</span>
-            <span style="color:var(--muted); font-size:12px;">8 punts</span>
+            <span style="color:var(--green);">Check-List complet de vehicle (Flota 360º)</span>
+            <span id="chkSummaryBadge" style="color:var(--muted); font-size:12px;">S-401 · 5 blocs</span>
           </summary>
           <div class="study-body" style="padding:12px 14px;">
+          <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Abans de cada guàrdia cal revisar i marcar tots els elements del vehicle. Si falta material o hi ha cops nous, marca l'alerta del bloc i anota-ho a observacions.</p>
           <div class="two-col">
             <div>
               <label class="field-lbl" for="chkVehicle" style="margin-top:4px;">Vehicle</label>
-              <select id="chkVehicle">
-                <option value="S-200">S-200 (Camió Renault)</option>
-                <option value="S-401" selected>S-401 (Isuzu 600 L)</option>
-                <option value="S-402">S-402 (Mitsubishi 500 L)</option>
-                <option value="S-403">S-403 (Toyota Hilux 600 L)</option>
+              <select id="chkVehicle" onchange="renderVehicleChecklist(this.value)">
+                <option value="S-401" selected>S-401 · Isuzu 600 L (0993 FVY)</option>
+                <option value="S-402">S-402 · Mitsubishi L200 500 L</option>
+                <option value="S-403">S-403 · Toyota Hilux 600 L (7976 NBT)</option>
+                <option value="S-200">S-200 · Camió Renault 2.500 L (6745 KGL)</option>
               </select>
             </div>
             <div>
@@ -3297,8 +3482,8 @@
 
           <div class="two-col">
             <div>
-              <label class="field-lbl" for="chkResp">Responsable</label>
-              <input type="text" id="chkResp" placeholder="Nom o indicatiu" maxlength="40" />
+              <label class="field-lbl" for="chkResp">Conductor / Responsable *</label>
+              <input type="text" id="chkResp" placeholder="Nom del conductor / responsable" maxlength="40" />
             </div>
             <div>
               <label class="field-lbl" for="chkKm">Quilòmetres (km)</label>
@@ -3306,34 +3491,28 @@
             </div>
           </div>
 
-          <label class="field-lbl" for="chkDotacio">Dotació (carnets / noms)</label>
-          <input type="text" id="chkDotacio" placeholder="Ex: 2 Grocs, 1 Verd (Nom1, Nom2, Nom3)" maxlength="80" />
+          <label class="field-lbl" for="chkDotacio">Voluntaris de la dotació *</label>
+          <input type="text" id="chkDotacio" placeholder="Ex: Conductor + voluntaris (carnets/noms)" maxlength="110" />
 
-          <div style="display:flex; align-items:center; justify-content:space-between; margin:14px 0 8px;">
-            <span class="eyebrow" style="margin:0;">Punts de control</span>
-            <span id="chkCounter" class="code-tag">0 / 8 OK</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin:14px 0 8px; flex-wrap:wrap;">
+            <span id="chkVehicleTitle" class="eyebrow" style="margin:0;">Check-List Vehicle S-401</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="chkCounter" class="code-tag">0 / 0 OK</span>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="toggleAllChecklistOk(true)">Tot OK</button>
+            </div>
           </div>
 
-          <div id="chkListBox">
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> EPIs complets + aigua de boca (1,5–2 L) per dotació</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Engegada vehicle, llums, rotatius i nivells correctes</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Motobomba operativa i dipòsit d'aigua ple</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Combustible vehicle + benzina 95 / barreja 2T i oli</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Mànegues, llances, racords BCN i clau hidrant EDAR</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Eines manuals (Gorgui, Pulaski, Batefocs) i motoserra</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Emissores, walkies i tablet (ControlADF) operatius</label>
-            <label class="check-item"><input type="checkbox" onchange="updateChecklistCount()" /> Farmaciola, extintor, documentació i targetes combustible</label>
-          </div>
+          <div id="chkListBox"></div>
 
-          <label class="field-lbl" for="chkGravetat">Incidència o avaria detectada?</label>
+          <label class="field-lbl" for="chkGravetat">Estat / Incidència detectada</label>
           <select id="chkGravetat">
             <option value="Cap">Cap incidència (vehicle 100% operatiu)</option>
-            <option value="Lleu">Incidència lleu (operatiu, revisar manteniment)</option>
-            <option value="Urgent">Avaria urgent (afecta seguretat o operativa)</option>
+            <option value="Lleu">Incidència lleu / falta material (queda OBERTA fins resolució)</option>
+            <option value="Urgent">Avaria urgent (afecta seguretat o operativa · OBERTA)</option>
           </select>
 
-          <label class="field-lbl" for="chkDesc">Detall de la incidència / observacions</label>
-          <textarea id="chkDesc" rows="2" placeholder="Opcional: descriu què falla o què falta reposar..." maxlength="450"></textarea>
+          <label class="field-lbl" for="chkDesc">Altres / Cops nous / Material que falta o de més</label>
+          <textarea id="chkDesc" rows="2" placeholder="Especifica aquí cops nous, deterioraments, material que falta o material de més..." maxlength="550"></textarea>
 
           <div id="chkStatusMsg" class="hidden" style="font-size:13.5px; font-weight:800; margin-top:10px;"></div>
 
@@ -3348,7 +3527,7 @@
         </details>
 
         <!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
-        <details class="study-acc" style="margin-bottom:12px;">
+        <details id="accIntMemoria" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
             <span style="color:var(--ember);">Registrar intervenció d'incendi (Memòria)</span>
             <span style="color:var(--muted); font-size:12px;">Taula + Mapa</span>
@@ -3797,6 +3976,17 @@
         <button id="btnLoadWeakSpots" class="btn btn-outline btn-sm" onclick="loadHistoricalWeakSpots()">Veure punts fluixos</button>
       </div>
       <div id="admHistWeakBox" class="hidden" style="margin-top:12px;"></div>
+
+      <div class="adm-refresc-bar" style="margin-top:12px; flex-direction:column; align-items:stretch;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--ink);">Flota 360º · Avaries obertes (Manteniment)</div>
+            <div id="admFleetIssuesMeta" style="font-size:12px; color:var(--muted); margin-top:2px;">Les avaries queden obertes fins que Manteniment les marca com a resoltes.</div>
+          </div>
+          <button type="button" id="btnAdmLoadIssues" class="btn btn-outline btn-sm" onclick="loadFleetStatus(true)">Actualitzar flota</button>
+        </div>
+        <div id="admOpenIssuesBox" style="margin-top:8px;"></div>
+      </div>
 
       <div class="adm-refresc-bar" style="margin-top:14px; flex-direction:column; align-items:stretch; border-color:var(--green); background:var(--green-soft);">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -4479,6 +4669,7 @@
       state.pollGen++;
       if (state.pollTimer) { clearTimeout(state.pollTimer); state.pollTimer = null; }
       if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+      if (typeof stopLiveTriSync === 'function') stopLiveTriSync();
     }
 
     function tapFeedback() {
@@ -4590,6 +4781,7 @@
       } else if (state.adminPin) {
         showOnly('viewAdmin');
         $('btnSwitchRole').textContent = 'Vista Mòbil';
+        loadFleetStatus(true);
         startAdminPolling();
       } else {
         showOnly('viewAdminPin');
@@ -5843,6 +6035,8 @@
       initTriObservers();
       nextTrainerDrill();
       initMemoriaFormsDefaults();
+      renderVehicleChecklist($('chkVehicle') ? $('chkVehicle').value : 'S-401');
+      fetchLiveTriangulation(false);
     }
 
     function showCabinaTab(tab) {
@@ -6286,9 +6480,13 @@
       if (compassSession.heading === null || compassSession.targetId === null) return;
       var deg = String(compassSession.heading);
       var id = compassSession.targetId;
-      updateTriField(id, 'az', deg);
-      var el = $('obsAz_' + id);
-      if (el) el.value = deg;
+      if (id === 'LIVE_ME') {
+        if ($('triMyAz')) $('triMyAz').value = deg;
+      } else {
+        updateTriField(id, 'az', deg);
+        var el = $('obsAz_' + id);
+        if (el) el.value = deg;
+      }
       tapFeedback();
       closeCompassModal();
     }
@@ -6299,9 +6497,13 @@
       compassSession.heading = null;
       compassSession.smoothHeading = null;
 
-      var obsName = 'Punt ' + id;
-      for (var i = 0; i < triObservers.length; i++) {
-        if (triObservers[i].id === id) { obsName = triObservers[i].name || obsName; break; }
+      var obsName = (id === 'LIVE_ME')
+        ? (($('triMyName') && $('triMyName').value.trim()) ? $('triMyName').value.trim() : 'La meva dotació (Directe)')
+        : ('Punt ' + id);
+      if (id !== 'LIVE_ME') {
+        for (var i = 0; i < triObservers.length; i++) {
+          if (triObservers[i].id === id) { obsName = triObservers[i].name || obsName; break; }
+        }
       }
 
       $('compassTargetName').textContent = obsName;
@@ -6638,17 +6840,379 @@
     }
 
     /* ========================================================================
-     * CABINA 3: CHECKLIST INTERACTIU DE VEHICLE -> SHEET + CAP OPERATIU
+     * CABINA 3: FLOTA 360º — CHECK-LIST ESPECÍFIC PER VEHICLE (S-401 OFICIAL)
      * ======================================================================== */
-    function updateChecklistCount() {
-      var boxes = $('chkListBox').querySelectorAll('input[type="checkbox"]');
-      var ok = 0;
-      for (var i = 0; i < boxes.length; i++) {
-        if (boxes[i].checked) ok++;
-        boxes[i].parentNode.classList.toggle('checked', boxes[i].checked);
+    var VEHICLE_CHECKLISTS = {
+      'S-401': {
+        title: 'Check-List Vehicle S-401 (Isuzu · 0993 FVY)',
+        sections: [
+          {
+            id: 'motor',
+            title: '1. Zona Davantera / Motor',
+            items: [
+              'Revisió Nivell Dipòsit Refrigerant (entre Mín. i Màx. en Fred)',
+              'Revisió Nivell Radiador (veure líquid EN FRED!)',
+              'Revisió Oli Motor (treure barilla, netejar, inserir i comprovar entre marques)',
+              'Desconnectador de Bateria',
+              'ITV al Dia'
+            ],
+            alertLabel: 'Cops o Deterioraments nous (Zona davantera/motor)'
+          },
+          {
+            id: 'interior',
+            title: '2. Interior del Vehicle',
+            items: [
+              'Farmaciola + Antisèptic (Betadine)',
+              'Prismàtics',
+              'Joc de Claus (Base + Rodal + Altres)',
+              'Joc de Mapes',
+              'Targeta de Brigades',
+              'Triangle d\'Emergència',
+              'Eines Treure Roda Recanvi + Gat',
+              'Clau Canvi Rodes',
+              'Tablet + Carregador Encenedor/USB + Cable',
+              'Rotatius',
+              'Sirena / Megafonia',
+              'Nivell de Combustible'
+            ],
+            alertLabel: 'Falta Material a l\'interior (especificar a Altres)'
+          },
+          {
+            id: 'laterals',
+            title: '3. Laterals Vehicle (Dret i Esquerra)',
+            knownNote: 'Danys previs ja documentats al S-401: Porta dreta davant/darrera abonyegada · Ratllada porta darrera sota 112 esquerra.',
+            items: [
+              'Lateral Dret: Rodes en Bon Estat',
+              'Lateral Esquerra: Rodes en Bon Estat'
+            ],
+            alertLabel: 'Cops o Deterioraments nous als laterals (especificar a Altres)'
+          },
+          {
+            id: 'darrera',
+            title: '4. Zona Darrera (Porticó + Lones)',
+            items: [
+              'Obre i Tanca el Portó Correctament',
+              'Lona Tancada amb tots els Anclatges / Corda'
+            ],
+            alertLabel: 'Cops o Deterioraments nous a zona darrera (especificar a Altres)'
+          },
+          {
+            id: 'bomba',
+            title: '5A. Bomba i Equip d\'Aigua',
+            items: [
+              'Nivell Dipòsit d\'Aigua (600 L)',
+              'Nivell Dipòsit Bomba',
+              'Marranxa Benzina',
+              '2x Línies de 25',
+              'Llança de 25',
+              '1x Línia de 45',
+              'Arranca la Bomba'
+            ],
+            alertLabel: 'Falta Material o falla bomba (especificar a Altres)'
+          },
+          {
+            id: 'caixa',
+            title: '5B. Caixa d\'Eines i Racords BCN',
+            items: [
+              '1x Clau Anglesa',
+              '1x Adaptador Racord BCN 100/70',
+              '1x Adaptador Racord BCN 70/45',
+              '2x Adaptador Racord BCN 45/25',
+              '1x Tap BCN 100',
+              '1x Tap BCN 75',
+              '1x Tap BCN 45',
+              '1x Tap BCN 25',
+              'Kit Reparació Alta Pressió',
+              'T per Tapa d\'Hidrant',
+              'Ferro Obrir Tapa',
+              'Clau Obrir Hidrant'
+            ],
+            alertLabel: 'Falta Material a la caixa d\'eines (especificar a Altres)'
+          },
+          {
+            id: 'manuals',
+            title: '5C. Eines Manuals',
+            items: [
+              '2x Gorgui',
+              '2x Pulaski',
+              '2x Batefoc',
+              '1x Motxilla Extintora',
+              '1x Podall',
+              '1x Cisalla'
+            ],
+            alertLabel: 'Falta alguna eina manual (especificar a Altres)'
+          },
+          {
+            id: 'mecaniques',
+            title: '5D. Eines Mecàniques (Motoserra)',
+            items: [
+              'Motoserra',
+              'EPI Motoserra (Casc + Pernera + Guants + Protecció Vista/Auditiva)',
+              'Eines Motoserra + Cadena Recanvi',
+              'Marrantxa Bi-Dipòsit (Oli i Mescla)',
+              'Oli per fer mescla'
+            ],
+            alertLabel: 'Falta material de motoserra / EPI (especificar a Altres)'
+          },
+          {
+            id: 'altres',
+            title: '5E. Altres (Seguretat i Senyalització)',
+            items: [
+              'Extintor, amb càrrega',
+              '3x Cons de Trànsit'
+            ],
+            alertLabel: 'Falta Material d\'Altres (especificar a Altres)'
+          }
+        ]
+      },
+      'S-402': {
+        title: 'Check-List Vehicle S-402 (Mitsubishi L200 · 500 L)',
+        sections: [
+          {
+            id: 'motor',
+            title: '1. Zona Davantera / Motor',
+            items: [
+              'Nivell Dipòsit Refrigerant i Radiador (en fred)',
+              'Nivell Oli Motor (barilla entre marques)',
+              'Desconnectador de Bateria',
+              'ITV al Dia'
+            ],
+            alertLabel: 'Cops o Deterioraments nous (Zona davantera/motor)'
+          },
+          {
+            id: 'interior',
+            title: '2. Interior i Cabina',
+            items: [
+              'Farmaciola + Antisèptic (Betadine)',
+              'Prismàtics + Joc de Mapes',
+              'Joc de Claus (Base + Rodal + Clau Hidrant EDAR)',
+              'Targeta de Brigades + Targeta combustible',
+              'Triangle d\'Emergència + Eines roda recanvi / gat',
+              'Tablet + Carregador + Emissores 80/150 MHz',
+              'Rotatius, Sirena / Megafonia i Nivell Combustible'
+            ],
+            alertLabel: 'Falta Material a l\'interior'
+          },
+          {
+            id: 'exterior',
+            title: '3. Laterals, Rodes i Portó Darrera',
+            items: [
+              'Rodes dretes i esquerres en bon estat',
+              'Portó i tancament hardtop correctes'
+            ],
+            alertLabel: 'Cops o Deterioraments nous a carrosseria'
+          },
+          {
+            id: 'bomba',
+            title: '4. Bomba, Aigua (500 L) i Racords',
+            items: [
+              'Dipòsit d\'Aigua ple (500 L) + Nivell benzina bomba',
+              'Marranxa Benzina 95',
+              'Mànegues (1x45, 3x25) + Llança 25',
+              'Adaptadors BCN, Tapes i Claus d\'hidrant',
+              'Arranca la Bomba correctament'
+            ],
+            alertLabel: 'Falta material d\'aigua o falla bomba'
+          },
+          {
+            id: 'eines',
+            title: '5. Eines Manuals, Motoserra i Seguretat',
+            items: [
+              '2x Gorgui, 2x Pulaski, 2x Batefocs, Podall i Cisalla',
+              'Motoserra + EPI antitall + Marrantxa Bi-Dipòsit',
+              'Extintor amb càrrega + 3x Cons de trànsit'
+            ],
+            alertLabel: 'Falta material d\'eines o seguretat'
+          }
+        ]
+      },
+      'S-403': {
+        title: 'Check-List Vehicle S-403 (Toyota Hilux · 7976 NBT)',
+        sections: [
+          {
+            id: 'motor',
+            title: '1. Zona Davantera / Motor',
+            items: [
+              'Nivell Dipòsit Refrigerant i Radiador (en fred)',
+              'Nivell Oli Motor (barilla entre marques)',
+              'Desconnectador de Bateria',
+              'ITV al Dia'
+            ],
+            alertLabel: 'Cops o Deterioraments nous (Zona davantera/motor)'
+          },
+          {
+            id: 'interior',
+            title: '2. Interior i Cabina (Automàtic 4×4)',
+            items: [
+              'Farmaciola + Antisèptic (Betadine)',
+              'Prismàtics + Joc de Mapes',
+              'Joc de Claus (Base + Rodal + Clau Hidrant EDAR)',
+              'Targeta de Brigades + Targeta combustible',
+              'Triangle d\'Emergència + Eines roda recanvi / gat',
+              'Tablet + Carregador + Emissores 80/150 MHz',
+              'Rotatius, Sirena / Megafonia i Nivell Combustible'
+            ],
+            alertLabel: 'Falta Material a l\'interior'
+          },
+          {
+            id: 'exterior',
+            title: '3. Laterals, Rodes i Zona Darrera',
+            items: [
+              'Rodes dretes i esquerres en bon estat',
+              'Portó i subjeccions caixa correctes'
+            ],
+            alertLabel: 'Cops o Deterioraments nous a carrosseria'
+          },
+          {
+            id: 'bomba',
+            title: '4. Bomba, Aigua (600 L) i Racords',
+            items: [
+              'Dipòsit d\'Aigua ple (600 L) + Nivell benzina bomba',
+              'Marranxa Benzina 95',
+              'Mànegues (1x45, 3x25) + Llança 25',
+              'Adaptadors BCN, Tapes i Claus d\'hidrant',
+              'Arranca la Bomba correctament'
+            ],
+            alertLabel: 'Falta material d\'aigua o falla bomba'
+          },
+          {
+            id: 'eines',
+            title: '5. Eines Manuals, Motoserra i Seguretat',
+            items: [
+              '2x Gorgui, 2x Pulaski, 2x Batefocs, Podall i Cisalla',
+              'Motoserra + EPI antitall + Marrantxa Bi-Dipòsit',
+              'Extintor amb càrrega + 3x Cons de trànsit'
+            ],
+            alertLabel: 'Falta material d\'eines o seguretat'
+          }
+        ]
+      },
+      'S-200': {
+        title: 'Check-List Camió S-200 (Renault 4×4 · 6745 KGL)',
+        sections: [
+          {
+            id: 'motor',
+            title: '1. Motor, Cabina i Seguretat',
+            knownNote: 'Recordatori S-200: Ús obligatori de casc en circulació i agafar la tablet de l\'armari dels walkies.',
+            items: [
+              'Nivells vehicle (oli, refrigerant, aire frens) i desconnectador bateria',
+              'ITV al Dia + Cabrestant hidràulic en bon estat',
+              'Tablet agafada de l\'armari + Emissores 80/150 MHz',
+              'Rotatius, Sirena, Farmaciola, Extintor i Cons',
+              'Claus Base/Rodal/Hidrant EDAR + Targeta combustible'
+            ],
+            alertLabel: 'Cops, deterioraments o avaria de cabina/motor'
+          },
+          {
+            id: 'bomba',
+            title: '2. Cuba (2.500 L), Motobomba i Mànegues',
+            items: [
+              'Cuba d\'aigua plena (2.200–2.500 L) + Motobomba arranca OK',
+              'Benzina 95 per a motobomba',
+              'Mànegues: 1x70, 1x40, 6x25 + Motxilles + 3x Llances 25',
+              'Bifurcacions (1x 70/45, 2x 45/25) + 2x T anell 25',
+              '2 jocs adaptadors BCN 100–25 + tapes + mangot/filtre aspiració',
+              'Claus arqueta / anglesa / obrir hidrant'
+            ],
+            alertLabel: 'Falta material d\'aigua o falla motobomba'
+          },
+          {
+            id: 'eines',
+            title: '3. Eines Manuals i Mecàniques',
+            items: [
+              'Eines manuals (Gorgui, Pulaski, Batefocs, Podall, Destral)',
+              'Motoserra + Desbrossadora + EPIs antitall',
+              'Marrantxa Bi-Dipòsit (mescla 2T + oli cadena)',
+              'Mapes i Prismàtics'
+            ],
+            alertLabel: 'Falta material d\'eines a cofres'
+          }
+        ]
       }
-      $('chkCounter').textContent = ok + ' / ' + boxes.length + ' OK';
-      return { ok: ok, total: boxes.length };
+    };
+
+    function renderVehicleChecklist(vehicleCode) {
+      var cfg = VEHICLE_CHECKLISTS[vehicleCode] || VEHICLE_CHECKLISTS['S-401'];
+      var box = $('chkListBox');
+      if (!box) return;
+      if ($('chkVehicleTitle')) $('chkVehicleTitle').textContent = cfg.title;
+      if ($('chkSummaryBadge')) $('chkSummaryBadge').textContent = vehicleCode + ' · ' + cfg.sections.length + ' blocs';
+
+      box.innerHTML = cfg.sections.map(function(sec, sIdx) {
+        var noteHtml = sec.knownNote ? ('<div class="chk-known-note">' + escapeHtml(sec.knownNote) + '</div>') : '';
+        var itemsHtml = sec.items.map(function(item) {
+          return '<label class="check-item"><input type="checkbox" data-role="ok" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(item) + '" onchange="updateChecklistCount()" /> ' + escapeHtml(item) + '</label>';
+        }).join('');
+        var alertHtml = sec.alertLabel
+          ? ('<label class="check-item is-alert"><input type="checkbox" data-role="alert" data-sec="' + sec.id + '" data-lbl="' + escapeHtml(sec.alertLabel) + '" onchange="updateChecklistCount()" /> ' + escapeHtml(sec.alertLabel) + '</label>')
+          : '';
+        return '<details class="chk-sec-acc"' + (sIdx === 0 ? ' open' : '') + '>'
+          + '<summary><span>' + escapeHtml(sec.title) + '</span><span id="chkSecBadge_' + sec.id + '" class="code-tag">0/' + sec.items.length + '</span></summary>'
+          + '<div class="chk-sec-body">'
+          + '<div class="chk-sec-tools">'
+          + '<span style="font-size:11.5px; color:var(--muted); font-weight:700;">Marca els elements revisats</span>'
+          + '<button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="markChecklistSectionOk(\'' + sec.id + '\')">Marcar bloc OK</button>'
+          + '</div>'
+          + noteHtml + itemsHtml + alertHtml
+          + '</div></details>';
+      }).join('');
+      updateChecklistCount();
+    }
+
+    function markChecklistSectionOk(secId) {
+      tapFeedback();
+      var boxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="ok"][data-sec="' + secId + '"]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = true;
+      updateChecklistCount();
+    }
+
+    function toggleAllChecklistOk(val) {
+      tapFeedback();
+      var boxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="ok"]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!val;
+      updateChecklistCount();
+    }
+
+    function updateChecklistCount() {
+      var okBoxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="ok"]');
+      var alertBoxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="alert"]');
+      var ok = 0, total = okBoxes.length, alerts = 0;
+      var secCounts = {};
+
+      for (var i = 0; i < okBoxes.length; i++) {
+        var b = okBoxes[i];
+        var sid = b.getAttribute('data-sec');
+        if (!secCounts[sid]) secCounts[sid] = { ok: 0, total: 0, alert: false };
+        secCounts[sid].total++;
+        if (b.checked) { ok++; secCounts[sid].ok++; }
+        b.parentNode.classList.toggle('checked', b.checked);
+      }
+      for (var j = 0; j < alertBoxes.length; j++) {
+        var ab = alertBoxes[j];
+        var asid = ab.getAttribute('data-sec');
+        if (!secCounts[asid]) secCounts[asid] = { ok: 0, total: 0, alert: false };
+        if (ab.checked) { alerts++; secCounts[asid].alert = true; }
+        ab.parentNode.classList.toggle('checked', ab.checked);
+      }
+
+      Object.keys(secCounts).forEach(function(sid) {
+        var badge = $('chkSecBadge_' + sid);
+        if (badge) {
+          var sc = secCounts[sid];
+          badge.textContent = sc.ok + '/' + sc.total + (sc.alert ? ' (!)' : '');
+          badge.className = 'code-tag' + (sc.alert ? ' warn' : '');
+        }
+      });
+
+      if ($('chkCounter')) {
+        $('chkCounter').textContent = ok + ' / ' + total + ' OK' + (alerts ? (' · ' + alerts + ' alerta') : '');
+        $('chkCounter').className = 'code-tag' + (alerts ? ' warn' : '');
+      }
+      // Si es marca alguna alerta de cops/falta material, suggerir automàticament gravetat Lleu
+      if (alerts > 0 && $('chkGravetat') && $('chkGravetat').value === 'Cap') {
+        $('chkGravetat').value = 'Lleu';
+      }
+      return { ok: ok, total: total, alerts: alerts };
     }
 
     function buildChecklistSummary() {
@@ -6659,16 +7223,41 @@
       var km = $('chkKm').value.trim();
       var dot = $('chkDotacio').value.trim();
       var grav = $('chkGravetat').value;
-      var desc = $('chkDesc').value.trim() || 'Sense incidències';
+      var desc = $('chkDesc').value.trim();
+
+      var missingItems = [];
+      var okBoxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="ok"]');
+      for (var i = 0; i < okBoxes.length; i++) {
+        if (!okBoxes[i].checked) missingItems.push(okBoxes[i].getAttribute('data-lbl'));
+      }
+      var activeAlerts = [];
+      var alertBoxes = $('chkListBox').querySelectorAll('input[type="checkbox"][data-role="alert"]');
+      for (var j = 0; j < alertBoxes.length; j++) {
+        if (alertBoxes[j].checked) activeAlerts.push(alertBoxes[j].getAttribute('data-lbl'));
+      }
+
+      var detailParts = [];
+      if (activeAlerts.length) detailParts.push('Alertes: ' + activeAlerts.join('; '));
+      if (missingItems.length && missingItems.length <= 15) {
+        detailParts.push('Sense marcar (' + missingItems.length + '): ' + missingItems.join(', '));
+      } else if (missingItems.length > 15) {
+        detailParts.push('Sense marcar: ' + missingItems.length + ' elements');
+      }
+      var detallStr = detailParts.join(' | ');
+      var incText = desc || (activeAlerts.length ? activeAlerts.join('; ') : 'Sense incidències');
+
       var lines = [
-        'REVISIÓ VEHICLE · ' + veh + ' (' + tipus + ')',
-        '• Responsable: ' + resp + (dot ? (' · Dotació: ' + dot) : ''),
-        '• Quilòmetres: ' + (km || '—') + ' · Checklist: ' + c.ok + '/' + c.total + ' OK',
-        '• Incidència (' + grav + '): ' + desc
+        'CHECK-LIST FLOTA 360º · ' + veh + ' (' + tipus + ')',
+        '• Conductor/Resp.: ' + resp + (dot ? (' · Voluntaris: ' + dot) : ''),
+        '• Quilòmetres: ' + (km || '—') + ' · Revisat: ' + c.ok + '/' + c.total + ' OK',
+        '• Estat (' + grav + '): ' + incText
       ];
+      if (detallStr) lines.push('• Detall: ' + detallStr.slice(0, 320));
+
       return { text: lines.join('\n'), payload: {
         vehicle: veh, tipus: tipus, responsable: resp, dotacio: dot,
-        km: km, checksOk: c.ok + '/' + c.total, gravetat: grav, incidencia: desc
+        km: km, checksOk: c.ok + '/' + c.total, gravetat: grav,
+        incidencia: incText, detallChecklist: detallStr
       }};
     }
 
@@ -6678,9 +7267,10 @@
       setBtnBusy('btnSaveChecklist', true, 'Registrant...', 'Registrar');
       msgEl.classList.add('hidden');
       try {
-        await apiPost('saveIncident', data);
+        var res = await apiPost('saveIncident', data);
         msgEl.style.color = 'var(--green)';
-        msgEl.textContent = 'Revisió de ' + data.vehicle + ' registrada correctament a la pestanya «Incidencies».';
+        msgEl.textContent = 'Check-List de ' + data.vehicle + ' desat (' + data.checksOk + ')'
+          + (res && res.estat === 'Oberta' ? ' · Avaria marcada com a OBERTA fins resolució.' : ' · Vehicle OK.');
         msgEl.classList.remove('hidden');
         fleetStatusLoaded = false;
         loadFleetStatus(true);
@@ -7462,12 +8052,12 @@
     }
 
     /* ========================================================================
-     * SEMÀFOR D'ESTAT DE LA FLOTA EN TEMPS REAL (S-200 / S-401 / S-402 / S-403)
+     * SEMÀFOR FLOTA 360º (AVARIES PERSISTENTS + CADUCITATS + RESOLUCIÓ 1 TOC)
      * ======================================================================== */
     var fleetStatusLoaded = false;
 
-    function renderFleetStatusGrids(vehicles, fromCache) {
-      var order = ['S-200', 'S-401', 'S-402', 'S-403'];
+    function renderFleetStatusGrids(vehicles, fromCache, allOpenIssues) {
+      var order = ['S-401', 'S-402', 'S-403', 'S-200'];
       var htmlCards = order.map(function(v) {
         var rec = vehicles ? vehicles[v] : null;
         if (!rec) {
@@ -7476,19 +8066,36 @@
             + '<div style="color:var(--muted);">Cap revisió registrada encara.</div>'
             + '</div>';
         }
-        var g = String(rec.gravetat || 'Cap').toLowerCase();
+        var openList = rec.openIssues || [];
+        var expList = rec.expiries || [];
+        var hasUrgent = openList.some(function(x) { return String(x.gravetat || '').toLowerCase().indexOf('urgent') !== -1; });
+        var hasExpired = expList.some(function(e) { return e.status === 'expired'; });
+        var hasSoon = expList.some(function(e) { return e.status === 'soon'; });
+
         var cls = 'st-ok', lbl = 'Operatiu';
-        if (g.indexOf('urgent') !== -1) { cls = 'st-err'; lbl = 'Avaria urgent'; }
-        else if (g.indexOf('lleu') !== -1) { cls = 'st-warn'; lbl = 'Incidència lleu'; }
+        if (hasUrgent || hasExpired) {
+          cls = 'st-err';
+          lbl = hasUrgent ? (openList.length + ' avaria urgent') : 'Document caducat';
+        } else if (openList.length > 0 || hasSoon) {
+          cls = 'st-warn';
+          lbl = openList.length > 0 ? (openList.length + (openList.length === 1 ? ' oberta' : ' obertes')) : 'Caducitat propera';
+        }
 
         var kmTxt = rec.km ? (escapeHtml(rec.km) + ' km') : '— km';
-        var note = (rec.incidencia && rec.incidencia.toLowerCase() !== 'sense incidències')
-          ? ('<div style="margin-top:3px; font-weight:700;">' + escapeHtml(rec.incidencia) + '</div>')
-          : '';
+        var issuesHtml = openList.slice(0, 3).map(function(iss) {
+          return '<div class="fst-issue-pill">[' + escapeHtml(iss.gravetat) + '] ' + escapeHtml(iss.incidencia)
+            + ' <span style="opacity:0.8; font-weight:600;">(' + escapeHtml(iss.date) + ')</span></div>';
+        }).join('');
+        var expHtml = expList.map(function(ex) {
+          var dTxt = ex.daysLeft < 0 ? ('CADUCAT fa ' + Math.abs(ex.daysLeft) + ' d') : ('caduca en ' + ex.daysLeft + ' d (' + ex.date + ')');
+          return '<div class="fst-exp-pill' + (ex.status === 'expired' ? ' expired' : '') + '">'
+            + escapeHtml(ex.element) + ': ' + escapeHtml(dTxt) + '</div>';
+        }).join('');
+
         return '<div class="fst-card ' + cls + '">'
           + '<div class="fst-top"><span class="fst-name">' + v + '</span><span class="fst-pill">' + lbl + '</span></div>'
-          + '<div style="color:var(--muted);">' + kmTxt + ' · ' + escapeHtml(rec.checksOk || '') + ' · ' + escapeHtml(rec.date || '') + '</div>'
-          + note
+          + '<div style="color:var(--muted);">' + kmTxt + (rec.checksOk ? (' · ' + escapeHtml(rec.checksOk)) : '') + (rec.date ? (' · ' + escapeHtml(rec.date)) : '') + '</div>'
+          + issuesHtml + expHtml
           + '</div>';
       }).join('');
 
@@ -7497,7 +8104,47 @@
       if ($('fleetStatusUpdated')) {
         $('fleetStatusUpdated').textContent = fromCache
           ? 'Última lectura guardada (sense connexió)'
-          : 'Actualitzat en temps real des de «Incidencies»';
+          : 'Flota 360º: avaries persistents i caducitats en temps real';
+      }
+
+      // Panell de Ponent: llista d'avaries obertes amb botó "Marcar resolta"
+      var admBox = $('admOpenIssuesBox');
+      if (admBox) {
+        var openAll = allOpenIssues || [];
+        if (!openAll.length) {
+          admBox.innerHTML = '<div style="font-size:12.5px; font-weight:700; color:var(--green);">Cap avaria oberta a la flota. Tots els vehicles al dia.</div>';
+        } else {
+          admBox.innerHTML = openAll.map(function(iss) {
+            return '<div class="lb-row" style="padding:8px 10px; margin-bottom:6px; border-left:4px solid var(--ember);">'
+              + '<div style="flex:1; min-width:170px; font-size:12.5px;">'
+              + '<strong>' + escapeHtml(iss.vehicle) + '</strong> <span class="code-tag warn">' + escapeHtml(iss.gravetat) + '</span> '
+              + '<span style="color:var(--muted);">(' + escapeHtml(iss.date) + ')</span><br/>'
+              + escapeHtml(iss.incidencia)
+              + '</div>'
+              + '<button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:12px;" onclick="adminResolveOpenIssue(' + iss.rowNum + ', this)">Marcar resolta</button>'
+              + '</div>';
+          }).join('');
+        }
+      }
+    }
+
+    async function adminResolveOpenIssue(rowNum, btn) {
+      if (!state.adminPin) return;
+      tapFeedback();
+      if (btn) { btn.disabled = true; btn.textContent = 'Tancant...'; }
+      try {
+        var res = await apiPost('adminResolveIncident', {
+          pin: state.adminPin,
+          rowNum: rowNum,
+          resolvedBy: 'Manteniment / Ponent'
+        });
+        if (res && res.fleet && res.fleet.vehicles) {
+          try { localStorage.setItem('adf247_fleet_cache', JSON.stringify(res.fleet)); } catch (e) {}
+          renderFleetStatusGrids(res.fleet.vehicles, false, res.fleet.openIssues || []);
+        }
+      } catch (err) {
+        alert(err.message || 'No s\'ha pogut tancar la incidència.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Marcar resolta'; }
       }
     }
 
@@ -7505,22 +8152,248 @@
       if (fleetStatusLoaded && !force) return;
       try {
         var cached = JSON.parse(localStorage.getItem('adf247_fleet_cache') || 'null');
-        if (cached && cached.vehicles) renderFleetStatusGrids(cached.vehicles, true);
+        if (cached && cached.vehicles) renderFleetStatusGrids(cached.vehicles, true, cached.openIssues || []);
       } catch (e) {}
 
       if (navigator.onLine === false) return;
 
       setBtnBusy('btnReloadFleet', true, '...', 'Actualitzar');
+      setBtnBusy('btnAdmLoadIssues', true, '...', 'Actualitzar flota');
       try {
         var res = await apiGet('getFleetStatus', force ? { force: '1' } : {});
         if (res && res.vehicles) {
           fleetStatusLoaded = true;
           try { localStorage.setItem('adf247_fleet_cache', JSON.stringify(res)); } catch (e) {}
-          renderFleetStatusGrids(res.vehicles, false);
+          renderFleetStatusGrids(res.vehicles, false, res.openIssues || []);
         }
       } catch (e) {} finally {
         setBtnBusy('btnReloadFleet', false, null, 'Actualitzar');
+        setBtnBusy('btnAdmLoadIssues', false, null, 'Actualitzar flota');
       }
+    }
+
+    /* ========================================================================
+     * TRIANGULACIÓ COL·LABORATIVA EN DIRECTE (MULTI-VEHICLE + PASSAR A MEMÒRIA)
+     * ======================================================================== */
+    var liveTriTimer = null;
+    var liveTriSyncOn = false;
+    var liveTriObs = [];
+
+    function applyMyLiveTriPreset(idxStr) {
+      var p = VALLES_PRESETS[Number(idxStr)];
+      if (!p || !p.x || !p.y) return;
+      if ($('triMyCoord')) $('triMyCoord').value = '31T ' + p.x + ' ' + p.y;
+      if ($('triMyName') && !$('triMyName').value.trim()) $('triMyName').value = p.name;
+    }
+
+    function fillMyLiveTriGps() {
+      if (!navigator.geolocation) return;
+      setBtnBusy('btnTriMyGps', true, '...', 'GPS');
+      navigator.geolocation.getCurrentPosition(
+        function(pos) {
+          var u = latLonToUtm31(pos.coords.latitude, pos.coords.longitude);
+          if ($('triMyCoord')) $('triMyCoord').value = '31T ' + Math.round(u.x) + ' ' + Math.round(u.y);
+          setBtnBusy('btnTriMyGps', false, null, 'GPS');
+          tapFeedback();
+        },
+        function() { setBtnBusy('btnTriMyGps', false, null, 'GPS'); },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function stopLiveTriSync() {
+      liveTriSyncOn = false;
+      if (liveTriTimer) { clearInterval(liveTriTimer); liveTriTimer = null; }
+      if ($('btnTriLiveSync')) $('btnTriLiveSync').textContent = 'Auto: OFF';
+    }
+
+    function toggleLiveTriSync() {
+      tapFeedback();
+      if (liveTriSyncOn) {
+        stopLiveTriSync();
+        return;
+      }
+      liveTriSyncOn = true;
+      if ($('btnTriLiveSync')) $('btnTriLiveSync').textContent = 'Auto: ON (6s)';
+      fetchLiveTriangulation(true);
+      liveTriTimer = setInterval(function() {
+        if (navigator.onLine !== false) fetchLiveTriangulation(false);
+      }, 6000);
+    }
+
+    function computeTriangulationFromList(rawList) {
+      var valid = [];
+      for (var i = 0; i < rawList.length; i++) {
+        var o = rawList[i];
+        var az = ((Number(o.az) % 360) + 360) % 360;
+        if (isNaN(az) || isNaN(o.x) || isNaN(o.y)) continue;
+        var rad = az * Math.PI / 180.0;
+        valid.push({
+          name: o.name || ('Dotació ' + (i + 1)),
+          lat: Number(o.lat), lon: Number(o.lon), x: Number(o.x), y: Number(o.y),
+          az: az,
+          dx: Math.sin(rad), dy: Math.cos(rad),
+          nx: Math.cos(rad), ny: -Math.sin(rad)
+        });
+      }
+      if (valid.length < 2) return null;
+
+      var tx = 0, ty = 0;
+      if (valid.length === 2) {
+        var a = valid[0], b = valid[1];
+        var det = a.dy * b.dx - a.dx * b.dy;
+        if (Math.abs(det) < 0.05) return { error: 'Visuals massa paral·leles per creuar.' };
+        var rx = b.x - a.x, ry = b.y - a.y;
+        var t1 = (ry * b.dx - rx * b.dy) / det;
+        var t2 = (ry * a.dx - rx * a.dy) / det;
+        if (t1 <= 0 || t2 <= 0) return { error: 'Els rumbs en directe no es creuen per davant de les dotacions.' };
+        tx = a.x + t1 * a.dx;
+        ty = a.y + t1 * a.dy;
+      } else {
+        var Sxx = 0, Sxy = 0, Syy = 0, Rx = 0, Ry = 0;
+        for (var j = 0; j < valid.length; j++) {
+          var v = valid[j];
+          var c = v.nx * v.x + v.ny * v.y;
+          Sxx += v.nx * v.nx; Sxy += v.nx * v.ny; Syy += v.ny * v.ny;
+          Rx += v.nx * c; Ry += v.ny * c;
+        }
+        var D = Sxx * Syy - Sxy * Sxy;
+        if (Math.abs(D) < 0.01) return { error: 'Visuals massa paral·leles.' };
+        tx = (Syy * Rx - Sxy * Ry) / D;
+        ty = (Sxx * Ry - Sxy * Rx) / D;
+      }
+
+      var sqErr = 0, distLines = [];
+      for (var m = 0; m < valid.length; m++) {
+        var u = valid[m];
+        var distM = Math.sqrt(Math.pow(tx - u.x, 2) + Math.pow(ty - u.y, 2));
+        var perp = Math.abs((tx - u.x) * u.nx + (ty - u.y) * u.ny);
+        sqErr += perp * perp;
+        distLines.push(u.name + ': ' + (distM / 1000).toFixed(2).replace('.', ',') + ' km (' + Math.round(u.az) + '°)');
+      }
+      var rmsM = Math.round(Math.sqrt(sqErr / valid.length));
+      var resLL = utm31ToLatLon(tx, ty);
+      return { x: Math.round(tx), y: Math.round(ty), lat: resLL.lat, lon: resLL.lon, rmsM: rmsM, distLines: distLines, observers: valid };
+    }
+
+    function renderLiveTriState(obsList) {
+      liveTriObs = obsList || [];
+      if ($('triLiveCount')) $('triLiveCount').textContent = String(liveTriObs.length);
+      var chips = $('triLiveChips');
+      if (chips) {
+        if (!liveTriObs.length) {
+          chips.innerHTML = '<span style="font-size:12px; color:var(--muted);">Cap visual enviada encara. Quan 2 o més dotacions enviïn rumb, es creuaran automàticament al mapa.</span>';
+        } else {
+          chips.innerHTML = liveTriObs.map(function(o) {
+            return '<span class="tri-live-chip">'
+              + '<span>' + escapeHtml(o.name) + ' · <strong>' + Math.round(o.az) + '°</strong> (' + escapeHtml(o.timeStr || '') + ')</span>'
+              + '<button type="button" class="tri-chip-del" title="Treure visual" onclick="removeLiveTriUnit(\'' + escapeHtml(o.unitId) + '\')">&times;</button>'
+              + '</span>';
+          }).join('');
+        }
+      }
+
+      if (liveTriObs.length >= 2) {
+        var calc = computeTriangulationFromList(liveTriObs);
+        if (calc && !calc.error) {
+          hideErr('triErr');
+          lastTriResult = calc;
+          $('triResUtm').textContent = '31T ' + calc.x + ' ' + calc.y;
+          $('triResMeta').textContent = 'DIRECTE (' + calc.observers.length + ' dotacions) · '
+            + (calc.observers.length >= 3 ? ('Incertesa ±' + calc.rmsM + ' m') : 'Intersecció exacta UTM 31T');
+          $('triResDist').textContent = calc.distLines.join('  |  ');
+          $('triMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + calc.lat.toFixed(6) + ',' + calc.lon.toFixed(6);
+          $('triResultBox').classList.remove('hidden');
+          renderTriMapOrFallback(calc.observers, calc.x, calc.y, calc.lat, calc.lon, calc.rmsM);
+        } else if (calc && calc.error) {
+          showErr('triErr', calc.error);
+        }
+      }
+    }
+
+    async function fetchLiveTriangulation(showBusy) {
+      if (navigator.onLine === false) return;
+      if (showBusy) setBtnBusy('btnTriLiveRefresh', true, '...', 'Actualitzar');
+      try {
+        var res = await apiGet('getLiveTriangulation');
+        if (res && res.observations) {
+          renderLiveTriState(res.observations);
+        }
+      } catch (e) {} finally {
+        if (showBusy) setBtnBusy('btnTriLiveRefresh', false, null, 'Actualitzar');
+      }
+    }
+
+    async function submitMyLiveBearing() {
+      var msg = $('triLiveMsg');
+      msg.classList.add('hidden');
+      var name = ($('triMyName').value || '').trim() || ($('smokeInd') && $('smokeInd').value.trim()) || 'Dotació ADF';
+      var parsed = parseCoordString($('triMyCoord').value || '');
+      var az = parseFloat(String($('triMyAz').value || '').replace(',', '.'));
+      if (!parsed) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Primer prem «GPS» o tria un punt UTM 31T vàlid.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      if (isNaN(az)) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Indica l\'azimut (0–359°) o captura\'l amb la brúixola.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      setBtnBusy('btnSendLiveBearing', true, 'Enviant...', 'Enviar visual en directe');
+      try {
+        var res = await apiPost('submitTriBearing', {
+          unitId: PLAYER_ID,
+          name: name,
+          x: parsed.x, y: parsed.y,
+          lat: parsed.lat, lon: parsed.lon,
+          az: az
+        });
+        msg.style.color = 'var(--green)';
+        msg.textContent = 'Visual de «' + name + '» (' + Math.round(((az % 360) + 360) % 360) + '°) publicada en directe!';
+        msg.classList.remove('hidden');
+        if (res && res.observations) renderLiveTriState(res.observations);
+        if (!liveTriSyncOn) toggleLiveTriSync();
+      } catch (err) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Error enviant visual (sense cobertura o Code.gs antic): ' + err.message;
+        msg.classList.remove('hidden');
+      } finally {
+        setBtnBusy('btnSendLiveBearing', false, null, 'Enviar visual en directe');
+      }
+    }
+
+    async function removeLiveTriUnit(unitId) {
+      if (!unitId) return;
+      try {
+        var res = await apiPost('clearLiveTriangulation', { unitId: unitId });
+        if (res && res.observations) renderLiveTriState(res.observations);
+      } catch (e) {}
+    }
+
+    async function clearLiveTriRoom() {
+      if (!window.confirm('Segur que vols netejar totes les visuals de la sala de triangulació en directe?')) return;
+      try {
+        var res = await apiPost('clearLiveTriangulation', {});
+        if (res && res.observations) renderLiveTriState(res.observations);
+        $('triResultBox').classList.add('hidden');
+      } catch (e) {}
+    }
+
+    function passTriToIntervention() {
+      if (!lastTriResult) return;
+      tapFeedback();
+      showCabinaTab('check');
+      var acc = $('accIntMemoria');
+      if (acc) acc.open = true;
+      if ($('intCoords')) $('intCoords').value = lastTriResult.lat.toFixed(5) + ', ' + lastTriResult.lon.toFixed(5);
+      if ($('intNotes')) {
+        $('intNotes').value = 'Localitzat per triangulació · UTM 31T ' + lastTriResult.x + ' ' + lastTriResult.y
+          + (lastTriResult.distLines ? (' (' + lastTriResult.distLines.join(' | ') + ')') : '');
+      }
+      if (acc) acc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     /* ========================================================================
