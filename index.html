@@ -3292,10 +3292,9 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
             <div>
               <h3 style="margin:0;"><span class="live-dot"></span>Triangulació col·laborativa en directe</h3>
-              <div id="triLiveMeta" style="font-size:11.5px; color:var(--muted); font-weight:700;">Cada vehicle envia la seva visual i el mapa creua totes les línies sol.</div>
+              <div id="triLiveMeta" style="font-size:11.5px; color:var(--muted); font-weight:700;">Sincronització automàtica en directe mentre ets en aquesta pestanya.</div>
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button type="button" id="btnTriLiveSync" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:11.5px;" onclick="toggleLiveTriSync()">Auto: OFF</button>
               <button type="button" id="btnTriLiveRefresh" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:11.5px;" onclick="fetchLiveTriangulation(true)">Actualitzar</button>
             </div>
           </div>
@@ -4410,6 +4409,9 @@
       $('btnSoundToggle').classList.toggle('hidden', !isAdminView);
       if ($('btnSosTop')) {
         $('btnSosTop').classList.toggle('hidden', !state.accessUnlocked || isAdminView || viewId === 'viewAdminPin' || viewId === 'viewMemoria');
+      }
+      if (viewId !== 'viewCabina' && typeof stopLiveTriSync === 'function') {
+        stopLiveTriSync();
       }
     }
 
@@ -5993,6 +5995,7 @@
      * CABINA: NAVEGACIÓ + GPS + CANT DE COLUMNA
      * ======================================================================== */
     var cabinaInitialized = false;
+    var activeCabinaTab = 'gps';
     var currentGps = null;
     var smokeState = {
       forma: 'Vertical',
@@ -6029,23 +6032,34 @@
       loadLiveMeteo(false);
       loadPlaAlfa(false);
       loadFleetStatus(false);
-      if (cabinaInitialized) return;
-      cabinaInitialized = true;
-      updateSmokeScript();
-      initTriObservers();
-      nextTrainerDrill();
-      initMemoriaFormsDefaults();
-      renderVehicleChecklist($('chkVehicle') ? $('chkVehicle').value : 'S-401');
-      fetchLiveTriangulation(false);
+      if (!cabinaInitialized) {
+        cabinaInitialized = true;
+        updateSmokeScript();
+        initTriObservers();
+        nextTrainerDrill();
+        initMemoriaFormsDefaults();
+        renderVehicleChecklist($('chkVehicle') ? $('chkVehicle').value : 'S-401');
+      }
+      if (activeCabinaTab === 'tri') {
+        startLiveTriSync();
+      } else {
+        stopLiveTriSync();
+      }
     }
 
     function showCabinaTab(tab) {
       tapFeedback();
+      activeCabinaTab = tab;
       var map = { gps: 'cabTabGps', tri: 'cabTabTri', check: 'cabTabCheck', train: 'cabTabTrain' };
       Object.keys(map).forEach(function(k) {
         $(map[k]).classList.toggle('active', k === tab);
         $('cabPanel_' + k).classList.toggle('hidden', k !== tab);
       });
+      if (tab === 'tri') {
+        startLiveTriSync();
+      } else {
+        stopLiveTriSync();
+      }
     }
 
     function fetchMyGps() {
@@ -8176,7 +8190,6 @@
      * TRIANGULACIÓ COL·LABORATIVA EN DIRECTE (MULTI-VEHICLE + PASSAR A MEMÒRIA)
      * ======================================================================== */
     var liveTriTimer = null;
-    var liveTriSyncOn = false;
     var liveTriObs = [];
 
     function applyMyLiveTriPreset(idxStr) {
@@ -8201,22 +8214,29 @@
       );
     }
 
-    function stopLiveTriSync() {
-      liveTriSyncOn = false;
-      if (liveTriTimer) { clearInterval(liveTriTimer); liveTriTimer = null; }
-      if ($('btnTriLiveSync')) $('btnTriLiveSync').textContent = 'Auto: OFF';
+    function isLiveTriPanelVisible() {
+      if (document.visibilityState === 'hidden') return false;
+      var vc = $('viewCabina');
+      var pt = $('cabPanel_tri');
+      return !!(vc && !vc.classList.contains('hidden') && pt && !pt.classList.contains('hidden'));
     }
 
-    function toggleLiveTriSync() {
-      tapFeedback();
-      if (liveTriSyncOn) {
+    function stopLiveTriSync() {
+      if (liveTriTimer) { clearInterval(liveTriTimer); liveTriTimer = null; }
+    }
+
+    function startLiveTriSync() {
+      if (!isLiveTriPanelVisible()) {
         stopLiveTriSync();
         return;
       }
-      liveTriSyncOn = true;
-      if ($('btnTriLiveSync')) $('btnTriLiveSync').textContent = 'Auto: ON (6s)';
-      fetchLiveTriangulation(true);
+      if (navigator.onLine !== false) fetchLiveTriangulation(false);
+      if (liveTriTimer) return;
       liveTriTimer = setInterval(function() {
+        if (!isLiveTriPanelVisible()) {
+          stopLiveTriSync();
+          return;
+        }
         if (navigator.onLine !== false) fetchLiveTriangulation(false);
       }, 6000);
     }
@@ -8355,7 +8375,7 @@
         msg.textContent = 'Visual de «' + name + '» (' + Math.round(((az % 360) + 360) % 360) + '°) publicada en directe!';
         msg.classList.remove('hidden');
         if (res && res.observations) renderLiveTriState(res.observations);
-        if (!liveTriSyncOn) toggleLiveTriSync();
+        startLiveTriSync();
       } catch (err) {
         msg.style.color = 'var(--ember)';
         msg.textContent = 'Error enviant visual (sense cobertura o Code.gs antic): ' + err.message;
@@ -9094,8 +9114,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    window.addEventListener('online', updateOnlineBanner);
+    window.addEventListener('online', function() {
+      updateOnlineBanner();
+      if (isLiveTriPanelVisible()) startLiveTriSync();
+    });
     window.addEventListener('offline', updateOnlineBanner);
+    document.addEventListener('visibilitychange', function() {
+      if (isLiveTriPanelVisible()) startLiveTriSync();
+      else stopLiveTriSync();
+    });
 
     window.addEventListener('DOMContentLoaded', function() {
       applyTheme(localStorage.getItem('adf247_theme') === 'dark');
