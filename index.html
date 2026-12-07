@@ -456,6 +456,36 @@
     }
     .notif-title { font-size: 14px; font-weight: 900; color: var(--ink); }
     .notif-meta { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .notif-del-btn {
+      border: 1px solid rgba(201, 64, 34, 0.35);
+      background: transparent;
+      color: var(--ember);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin-left: 6px;
+    }
+    .notif-del-btn:hover {
+      background: var(--ember);
+      color: #fff;
+    }
+    .notif-ttl-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
     .notif-body { font-size: 13px; color: var(--ink); line-height: 1.4; }
     .usr-row {
       display: flex;
@@ -3367,12 +3397,13 @@
   <!-- MODAL CENTRE DE NOTIFICACIONS (IN-APP + ONESIGNAL PUSH) -->
   <div id="notifModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="Centre de notificacions">
     <div class="compass-card" style="max-width:450px; text-align:left; max-height:90vh; overflow-y:auto;">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
         <div>
           <div class="eyebrow" style="margin-bottom:2px;">Avisos i Push · ADF Sabadell 247</div>
           <h2 style="margin:0; font-size:19px;">Notificacions</h2>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="btnClearAllNotifs" class="btn btn-outline btn-sm hidden" style="padding:4px 9px; font-size:12px; border-color:var(--ember); color:var(--ember);" onclick="adminClearAllNotifs('btnClearAllNotifs')">Netejar tot</button>
           <button type="button" id="btnRefreshNotifs" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:12px;" onclick="loadNotifications(true)">Actualitzar</button>
           <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closeNotifModal()">Tancar</button>
         </div>
@@ -3384,11 +3415,13 @@
             <div style="font-size:13px; font-weight:900; color:var(--green);">Notificacions Push al mòbil (OneSignal)</div>
             <div id="pushStatusText" style="font-size:11.5px; color:var(--muted); margin-top:2px;">Comprovant estat del navegador...</div>
           </div>
-          <button type="button" id="btnEnablePush" class="btn btn-primary btn-sm" style="padding:6px 11px; font-size:12px;" onclick="requestOneSignalPermission()">Activar Push</button>
+          <span id="pushActivePill" class="status-pill status-open hidden">Actives ✓</span>
+          <button type="button" id="btnEnablePush" class="btn btn-primary btn-sm hidden" style="padding:6px 11px; font-size:12px;" onclick="requestOneSignalPermission()">Activar Push</button>
         </div>
       </div>
 
       <div id="notifListContainer"><p class="sub">Carregant avisos...</p></div>
+      <div id="notifTtlFoot" class="notif-ttl-foot hidden"></div>
     </div>
   </div>
 
@@ -4617,7 +4650,7 @@
               <button type="button" id="btnCopyTriUtm" class="btn btn-outline btn-sm" onclick="copyTriUtm()">Copiar UTM</button>
               <a id="triMapLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; background:var(--blue); color:#fff;">Google Maps</a>
               <button type="button" class="btn btn-yellow btn-sm" onclick="sendTriToCapOp()">Enviar al Cap Operatiu</button>
-              <button type="button" class="btn btn-primary btn-sm" style="background:var(--ember);" onclick="passTriToIntervention()">Passar a Intervenció</button>
+              <button type="button" id="btnPassTriToInt" class="btn btn-primary btn-sm hidden" style="background:var(--ember);" onclick="passTriToIntervention()">Passar a Intervenció</button>
             </div>
           </div>
         </div>
@@ -4802,7 +4835,13 @@
 
       <!-- SUBTAB 1: REGISTRE DE CAMPANYA (INTERVENCIÓ, ACTIVITAT/GUÀRDIA, FOTOS) -->
       <div id="memHubPanel_reg">
-<!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
+        <div id="memNonAdminRegNotice" class="lock-notice hidden" style="margin-bottom:12px;">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>El registre d'intervencions d'incendi i hores de guàrdia està reservat a <strong>Administració</strong>. Pots pujar fotografies de campanya directament aquí sota.</span>
+        </div>
+
+        <div id="memAdminFormsBox" class="hidden">
+        <!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
         <details id="accIntMemoria" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
             <span style="color:var(--ember);">Registrar intervenció d'incendi (Memòria)</span>
@@ -4977,6 +5016,7 @@
             </div>
           </div>
         </details>
+        </div>
 
         <!-- Pujada directa de fotografies de campanya a Drive per a la Memòria -->
         <div class="op-block" style="padding:12px 14px; border-color:var(--green); background:var(--green-soft);">
@@ -5356,6 +5396,21 @@
         <div id="admNotifStatus" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
         <div class="btn-row" style="margin-top:10px;">
           <button type="button" id="btnAdmSendNotif" class="btn btn-primary btn-sm" onclick="adminSendBroadcastNotif()">Enviar notificació ara</button>
+          <button type="button" id="btnAdmClearNotifs" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="adminClearAllNotifs('btnAdmClearNotifs')">Netejar notificacions</button>
+        </div>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <label for="admNotifTtl" style="font-size:12px; font-weight:800; color:var(--muted); margin:0;">Esborrat automàtic d'avisos antics:</label>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <select id="admNotifTtl" onchange="adminSaveNotifsTtl()" style="width:auto; padding:6px 10px; font-size:12.5px;">
+              <option value="6">Al cap de 6 hores</option>
+              <option value="12">Al cap de 12 hores</option>
+              <option value="24" selected>Al cap de 24 hores</option>
+              <option value="48">Al cap de 48 hores</option>
+              <option value="72">Al cap de 72 hores</option>
+              <option value="168">Al cap de 7 dies</option>
+              <option value="0">Manual (no caduquen)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -5789,6 +5844,7 @@
       oneSignalInitPromise: null,
       oneSignalError: '',
       notifications: [],
+      notifsTtlHours: 24,
       adminUsersCache: [],
       adminPin: '',
       rolePins: { admin: '', formacions: '', manteniment: '' },
@@ -6279,6 +6335,7 @@
       selectCarnet(state.user ? state.user.carnet : state.carnet);
       applyRefrescLockUI();
       applyUserProfileToForms();
+      refreshMemoriaAdminLockUI();
 
       if (state.oneSignalAppId) initOneSignalSdk(state.oneSignalAppId);
 
@@ -6299,6 +6356,10 @@
           state.oneSignalAppId = info.oneSignalAppId;
           try { localStorage.setItem('adf247_os_appid', info.oneSignalAppId); } catch (e) {}
           initOneSignalSdk(info.oneSignalAppId);
+        }
+        if (info && typeof info.notifsTtlHours === 'number') {
+          state.notifsTtlHours = info.notifsTtlHours;
+          syncNotifTtlUI();
         }
         if (info && info.latestNotifId) {
           updateNotifUnreadBadge(info.latestNotifId);
@@ -6989,6 +7050,7 @@
         if (res.plaAlfa) saveAndRenderPlaAlfa(res.plaAlfa, false);
         showOnly('viewPanelAdmin');
         renderAdminDashboard(res.plaAlfa, res.fleet);
+        syncNotifTtlUI();
         if (!res.fleet) loadFleetStatus(true);
       } else if (role === 'formacions') {
         showOnly('viewAdmin');
@@ -7068,6 +7130,9 @@
 
     function refreshMemoriaAdminLockUI() {
       var unlocked = !!getPinForRole('admin');
+      if ($('memAdminFormsBox')) $('memAdminFormsBox').classList.toggle('hidden', !unlocked);
+      if ($('memNonAdminRegNotice')) $('memNonAdminRegNotice').classList.toggle('hidden', unlocked);
+      if ($('btnPassTriToInt')) $('btnPassTriToInt').classList.toggle('hidden', !unlocked);
       if ($('memPdfLockBox')) $('memPdfLockBox').classList.toggle('hidden', unlocked);
       if ($('memPdfUnlockedBox')) $('memPdfUnlockedBox').classList.toggle('hidden', !unlocked);
     }
@@ -10378,7 +10443,7 @@
     }
 
     function passTriToIntervention() {
-      if (!lastTriResult) return;
+      if (!lastTriResult || !getPinForRole('admin')) return;
       tapFeedback();
       switchBottomTab('memoria');
       showMemoriaHubTab('reg');
@@ -10481,8 +10546,16 @@
     }
 
     async function saveInterventionToSheet() {
-      var p = readInterventionPayload();
+      var pin = getPinForRole('admin');
       var msg = $('intStatusMsg');
+      if (!pin) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Només Administració pot registrar intervencions d\'incendi.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      var p = readInterventionPayload();
+      p.pin = pin;
       if (!p.sector && !p.poblacio) {
         msg.style.color = 'var(--ember)';
         msg.textContent = 'Indica almenys la població i el sector/paratge.';
@@ -10527,7 +10600,16 @@
     }
 
     async function saveActivityToSheet() {
+      var pin = getPinForRole('admin');
+      var msg = $('actStatusMsg');
+      if (!pin) {
+        msg.style.color = 'var(--ember)';
+        msg.textContent = 'Només Administració pot registrar guàrdies o activitats.';
+        msg.classList.remove('hidden');
+        return;
+      }
       var payload = {
+        pin: pin,
         data: ($('actData').value || todayDmyStr()).trim(),
         categoria: $('actCat').value,
         titol: ($('actTitol').value || '').trim(),
@@ -10537,7 +10619,6 @@
         vehicles: ($('actVehs').value || '').trim(),
         descripcio: ($('actDesc').value || '').trim()
       };
-      var msg = $('actStatusMsg');
       if (!payload.titol) {
         msg.style.color = 'var(--ember)';
         msg.textContent = 'Escriu un títol curt per a l\'activitat o guàrdia.';
@@ -11948,6 +12029,8 @@
       state.adminPin = '';
       state.activeRole = '';
       state.playerName = '';
+      updateGestioBadges();
+      refreshMemoriaAdminLockUI();
       if ($('inpName')) $('inpName').value = '';
       if ($('inpLoginPin')) $('inpLoginPin').value = '';
       try {
@@ -11973,15 +12056,74 @@
       badge.classList.toggle('hidden', lastSeen === latestId);
     }
 
+    function formatTtlHoursText(h) {
+      var num = Number(h);
+      if (isNaN(num) || num <= 0) return 'Les notificacions es mantenen fins que Administració les netegi manualment.';
+      if (num === 168) return 'Els avisos s\'esborren automàticament al cap de 7 dies.';
+      return 'Els avisos s\'esborren automàticament al cap de ' + num + ' hores.';
+    }
+
+    function syncNotifTtlUI() {
+      var sel = $('admNotifTtl');
+      if (sel) {
+        var valStr = String(state.notifsTtlHours);
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === valStr) { sel.selectedIndex = i; break; }
+        }
+      }
+      var foot = $('notifTtlFoot');
+      if (foot) {
+        foot.textContent = formatTtlHoursText(state.notifsTtlHours);
+        foot.classList.remove('hidden');
+      }
+    }
+
     function openNotifModal() {
       tapFeedback();
       $('notifModal').classList.remove('hidden');
+      if ($('btnClearAllNotifs')) {
+        $('btnClearAllNotifs').classList.toggle('hidden', !getPinForRole('admin'));
+      }
+      syncNotifTtlUI();
       refreshOneSignalStatusUI();
       loadNotifications(true);
     }
 
     function closeNotifModal() {
       $('notifModal').classList.add('hidden');
+    }
+
+    function renderNotificationsList(list) {
+      var box = $('notifListContainer');
+      if (!box) return;
+      var isAdmin = !!getPinForRole('admin');
+      if ($('btnClearAllNotifs')) {
+        $('btnClearAllNotifs').classList.toggle('hidden', !isAdmin || !list.length);
+      }
+      if (!list.length) {
+        box.innerHTML = '<p class="sub" style="text-align:center; padding:14px 0;">No hi ha cap notificació activa ara mateix.</p>';
+        return;
+      }
+      var typeLabels = { urgent: 'URGENT', alfa: 'PLA ALFA', manteniment: 'MANTENIMENT', formacions: 'FORMACIONS', info: 'AVÍS' };
+      box.innerHTML = list.map(function(n) {
+        var tKey = String(n.type || 'info').toLowerCase();
+        var tLbl = typeLabels[tKey] || 'AVÍS';
+        var warnCls = (tKey === 'urgent' || tKey === 'manteniment' || tKey === 'alfa') ? ' warn' : '';
+        var delBtn = isAdmin
+          ? ('<button type="button" class="notif-del-btn" title="Esborrar aquesta notificació" aria-label="Esborrar notificació" onclick="adminDeleteSingleNotif(\'' + escapeHtml(n.id) + '\', this)">&times;</button>')
+          : '';
+        return '<div class="notif-item type-' + escapeHtml(tKey) + '">'
+          + '<div class="notif-head">'
+          + '<span class="code-tag' + warnCls + '">' + tLbl + '</span>'
+          + '<div style="display:flex; align-items:center;">'
+          + '<span class="notif-meta">' + escapeHtml(n.date) + (n.author ? (' · ' + escapeHtml(n.author)) : '') + '</span>'
+          + delBtn
+          + '</div>'
+          + '</div>'
+          + '<div class="notif-title">' + escapeHtml(n.title) + '</div>'
+          + '<div class="notif-body">' + escapeHtml(n.message) + '</div>'
+          + '</div>';
+      }).join('');
     }
 
     async function loadNotifications(force) {
@@ -11991,33 +12133,101 @@
       try {
         var res = await apiGet('getNotifications', { token: state.sessionToken || '', force: force ? '1' : '0' });
         var list = (res && res.notifications) ? res.notifications : [];
+        if (res && typeof res.ttlHours === 'number') {
+          state.notifsTtlHours = res.ttlHours;
+          syncNotifTtlUI();
+        }
         state.notifications = list;
         if (list.length) {
           localStorage.setItem('adf247_last_notif_seen', list[0].id);
-          if ($('notifBadge')) $('notifBadge').classList.add('hidden');
         }
-        if (!list.length) {
-          box.innerHTML = '<p class="sub" style="text-align:center; padding:14px 0;">Encara no hi ha cap notificació registrada.</p>';
-        } else {
-          var typeLabels = { urgent: 'URGENT', alfa: 'PLA ALFA', manteniment: 'MANTENIMENT', formacions: 'FORMACIONS', info: 'AVÍS' };
-          box.innerHTML = list.map(function(n) {
-            var tKey = String(n.type || 'info').toLowerCase();
-            var tLbl = typeLabels[tKey] || 'AVÍS';
-            var warnCls = (tKey === 'urgent' || tKey === 'manteniment' || tKey === 'alfa') ? ' warn' : '';
-            return '<div class="notif-item type-' + escapeHtml(tKey) + '">'
-              + '<div class="notif-head">'
-              + '<span class="code-tag' + warnCls + '">' + tLbl + '</span>'
-              + '<span class="notif-meta">' + escapeHtml(n.date) + (n.author ? (' · ' + escapeHtml(n.author)) : '') + '</span>'
-              + '</div>'
-              + '<div class="notif-title">' + escapeHtml(n.title) + '</div>'
-              + '<div class="notif-body">' + escapeHtml(n.message) + '</div>'
-              + '</div>';
-          }).join('');
-        }
+        if ($('notifBadge')) $('notifBadge').classList.add('hidden');
+        renderNotificationsList(list);
       } catch (err) {
         box.innerHTML = '<div class="err-msg">No s\'han pogut carregar els avisos (revisa connexió).</div>';
       } finally {
         if (force) setBtnBusy('btnRefreshNotifs', false, null, 'Actualitzar');
+      }
+    }
+
+    async function adminDeleteSingleNotif(notifId, btnEl) {
+      var pin = getPinForRole('admin');
+      if (!pin || !notifId) return;
+      tapFeedback();
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '…'; }
+      try {
+        var res = await apiPost('adminDeleteNotification', { pin: pin, id: notifId });
+        state.notifications = (res && res.notifications) ? res.notifications : [];
+        if (state.notifications.length) {
+          localStorage.setItem('adf247_last_notif_seen', state.notifications[0].id);
+        } else {
+          localStorage.removeItem('adf247_last_notif_seen');
+        }
+        renderNotificationsList(state.notifications);
+      } catch (err) {
+        alert('Error esborrant notificació: ' + (err.message || err));
+        if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '&times;'; }
+      }
+    }
+
+    async function adminClearAllNotifs(triggerBtnId) {
+      var pin = getPinForRole('admin');
+      if (!pin) return;
+      if (!window.confirm('Segur que vols netejar totes les notificacions per a tots els voluntaris?')) return;
+      tapFeedback();
+      var idleTxt = triggerBtnId === 'btnClearAllNotifs' ? 'Netejar tot' : 'Netejar notificacions';
+      setBtnBusy(triggerBtnId, true, 'Netejant...', idleTxt);
+      var admSt = $('admNotifStatus');
+      if (triggerBtnId === 'btnAdmClearNotifs' && admSt) admSt.classList.add('hidden');
+      try {
+        var res = await apiPost('adminClearNotifications', { pin: pin });
+        state.notifications = [];
+        localStorage.removeItem('adf247_last_notif_seen');
+        if ($('notifBadge')) $('notifBadge').classList.add('hidden');
+        renderNotificationsList([]);
+        if (triggerBtnId === 'btnAdmClearNotifs' && admSt) {
+          admSt.style.color = 'var(--green)';
+          admSt.textContent = 'Notificacions netejades! (' + (res.deletedCount || 0) + ' eliminades)';
+          admSt.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (triggerBtnId === 'btnAdmClearNotifs' && admSt) {
+          admSt.style.color = 'var(--ember)';
+          admSt.textContent = 'Error netejant notificacions: ' + err.message;
+          admSt.classList.remove('hidden');
+        } else {
+          alert('Error netejant notificacions: ' + (err.message || err));
+        }
+      } finally {
+        setBtnBusy(triggerBtnId, false, null, idleTxt);
+      }
+    }
+
+    async function adminSaveNotifsTtl() {
+      var pin = getPinForRole('admin');
+      var sel = $('admNotifTtl');
+      if (!pin || !sel) return;
+      var hours = Number(sel.value);
+      var st = $('admNotifStatus');
+      if (st) st.classList.add('hidden');
+      try {
+        var res = await apiPost('adminSetNotifsTtl', { pin: pin, ttlHours: hours });
+        state.notifsTtlHours = res.ttlHours;
+        syncNotifTtlUI();
+        if (st) {
+          st.style.color = 'var(--green)';
+          st.textContent = (hours > 0
+            ? ('Caducitat desada: els avisos s\'esborraran sols al cap de ' + (hours === 168 ? '7 dies' : (hours + ' h')) + '.')
+            : 'Caducitat automàtica desactivada (només esborrat manual).')
+            + (res.purgedCount ? (' (' + res.purgedCount + ' avisos antics netejats ara)') : '');
+          st.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (st) {
+          st.style.color = 'var(--ember)';
+          st.textContent = 'Error desant caducitat: ' + err.message;
+          st.classList.remove('hidden');
+        }
       }
     }
 
@@ -12326,7 +12536,10 @@
     function refreshOneSignalStatusUI() {
       var stEl = $('pushStatusText');
       var btn = $('btnEnablePush');
+      var pill = $('pushActivePill');
       if (!stEl || !btn) return;
+      if (pill) pill.classList.add('hidden');
+
       if (!state.oneSignalAppId) {
         stEl.textContent = 'Pendent d\'activar per Administració (OneSignal App ID). Els avisos in-app ja funcionen.';
         btn.classList.add('hidden');
@@ -12351,12 +12564,15 @@
           btn.textContent = 'Reintentar';
           btn.classList.remove('hidden');
         } else if (osSub && osSub.optedIn) {
-          stEl.textContent = 'Actives i sincronitzades amb OneSignal! Rebràs avisos del teu rol i carnet.';
-          btn.textContent = 'Sincronitzar';
-          btn.classList.remove('hidden');
+          stEl.textContent = 'Actives en aquest dispositiu. Rebràs avisos del teu rol i carnet.';
+          btn.classList.add('hidden');
+          if (pill) pill.classList.remove('hidden');
+        } else if (!state.oneSignalInitialized) {
+          stEl.textContent = 'Connectant amb OneSignal...';
+          btn.classList.add('hidden');
         } else {
-          stEl.textContent = 'Permís concedit. Prem Sincronitzar per vincular la subscripció amb OneSignal.';
-          btn.textContent = 'Sincronitzar';
+          stEl.textContent = 'Permís concedit. Prem per vincular aquest dispositiu amb OneSignal.';
+          btn.textContent = 'Vincular Push';
           btn.classList.remove('hidden');
         }
       } else if (perm === 'denied') {
