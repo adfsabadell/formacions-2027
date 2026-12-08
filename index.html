@@ -3803,7 +3803,7 @@
           <div class="privacy-body">
             <p><strong>Responsable i finalitat:</strong> Eina operativa d'ús exclusiu per al voluntariat de l'<strong>ADF Sabadell (L247)</strong> destinada a guàrdies, control de flota, formacions, triangulació i avisos operatius. Mai s'utilitza amb fins comercials ni publicitaris.</p>
             <p><strong>Proveïdors tècnics:</strong> L'aplicació emmagatzema les dades operatives a <strong>Google Workspace / Drive</strong> i utilitza <strong>OneSignal</strong> per enviar notificacions Push filtrades per carnet i rol.</p>
-            <p><strong>Control i drets:</strong> La instal·lació i les notificacions Push són opcionals i es poden silenciar o desactivar en qualsevol moment des dels ajustos del dispositiu. Per consultar o donar de baixa les teves dades, adreça't a l'Administració de l'ADF.</p>
+            <p><strong>Control i drets:</strong> La instal·lació i les notificacions Push són opcionals i es poden silenciar o desactivar en qualsevol moment des dels ajustos del dispositiu. Per consultar o donar de baixa les teves dades, adreça't a Administració / Junta de l'ADF.</p>
           </div>
         </details>
       </div>
@@ -3847,7 +3847,7 @@
       <div id="playerHomeError" class="err-msg hidden"></div>
 
       <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-        <button id="btnJoinLive" class="btn btn-primary" onclick="joinLiveRoom()">Entrar al Quiz</button>
+        <button id="btnJoinLive" class="btn btn-primary" onclick="joinLiveRoom()">Entrar al Directe (tipus Kahoot)</button>
 
         <div style="border-top: 1px solid var(--rule); margin: 8px 0;"></div>
 
@@ -5440,7 +5440,7 @@
         <button type="button" id="roleCardManteniment" class="role-card role-manteniment" onclick="selectGestioRole('manteniment')">
           <div>
             <div class="role-card-title">Manteniment</div>
-            <div class="role-card-desc">Flota 360º: semàfor de vehicles, gestió i tancament d'avaries obertes, caducitats (ITV/assegurança) i revisions.</div>
+            <div class="role-card-desc">Flota 360º: semàfor de vehicles, gestió i tancament d'avaries obertes, caducitats (ITV/extintors) i revisions.</div>
           </div>
           <div><span id="roleBadgeManteniment" class="role-badge">PIN Manteniment</span></div>
         </button>
@@ -5718,10 +5718,10 @@
         <div id="admOpenIssuesBox"><p class="sub">Carregant avaries...</p></div>
       </div>
 
-      <!-- 3. Caducitats ITV, Assegurança, Extintors -->
+      <!-- 3. Caducitats ITV i Extintors -->
       <details class="study-acc" open style="margin-bottom:14px;">
         <summary style="padding:12px 14px; font-size:14.5px;">
-          <span style="color:var(--green);">Caducitats de flota (ITV · Assegurança · Extintor / Farmaciola)</span>
+          <span style="color:var(--green);">Caducitats de flota (ITV · Extintor)</span>
           <span style="color:var(--muted); font-size:12px;">Editable</span>
         </summary>
         <div class="study-body" style="padding:12px 14px;">
@@ -7432,10 +7432,17 @@
         renderFleetStatusGrids(data.fleet.vehicles, false, data.fleet.openIssues || []);
       }
 
-      // Caducitats editables
+      // Caducitats editables (ITV i Extintors; filtra Assegurança i Farmaciola)
       var expBox = $('mantExpiriesBox');
       if (expBox) {
-        var list = data.expiriesList || [];
+        var list = (data.expiriesList || []).filter(function(ex) {
+          var low = String(ex.element || '').toLowerCase();
+          return low.indexOf('asseguran') === -1 && low !== 'farmaciola';
+        }).map(function(ex) {
+          return Object.assign({}, ex, {
+            element: String(ex.element || '').replace(/\s*\/\s*farmaciola/gi, '').trim()
+          });
+        });
         if (!list.length) {
           expBox.innerHTML = '<p class="sub">No hi ha files a «Flota_Caducitats».</p>';
         } else {
