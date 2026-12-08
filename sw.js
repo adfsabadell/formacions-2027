@@ -1,11 +1,11 @@
-/* ADF Sabadell 247 — Service Worker Unificat (Offline PWA + OneSignal Push) v16.6 */
+/* ADF Sabadell 247 — Service Worker Unificat (Offline PWA + OneSignal Push) v16.7 */
 try {
   importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 } catch (e) {
   /* Sense connexió en arrancar SW: continuem en mode 100% offline */
 }
 
-const CACHE_NAME = 'adf247-operativa-v16-6';
+const CACHE_NAME = 'adf247-operativa-v16-7';
 const APP_SHELL = [
   './',
   './index.html',

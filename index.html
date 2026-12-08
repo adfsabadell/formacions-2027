@@ -120,6 +120,9 @@
       gap: 2px;
       box-shadow: 0 -4px 18px rgba(24,28,25,0.06);
     }
+    .bottom-nav.nav-general {
+      grid-template-columns: repeat(4, 1fr);
+    }
 
     /* CERCA MANUAL + TARGETES OPERATIVES + TEMARI */
     .search-box {
@@ -1784,6 +1787,57 @@
     .setup-skip-btn:hover {
       color: var(--ink);
       background: var(--sand);
+    }
+    .gen-access-box {
+      margin-top: 15px;
+      border-radius: 13px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .gen-access-box[open] {
+      border-color: var(--green);
+      background: var(--white);
+    }
+    .gen-access-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .gen-access-box summary::-webkit-details-marker { display: none; }
+    .gen-access-sum-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .gen-access-sum-left svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+    .gen-access-body {
+      padding: 10px 13px 13px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .gen-access-hint {
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--muted);
+      margin: 0 0 10px;
     }
     .privacy-box {
       margin-top: 16px;
@@ -3717,6 +3771,23 @@
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
 
+        <details id="generalCodeDetails" class="gen-access-box">
+          <summary>
+            <span class="gen-access-sum-left">
+              <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>Accés general amb codi (Formació)</span>
+            </span>
+            <span style="font-size:11px; color:var(--muted); font-weight:800;">Quiz</span>
+          </summary>
+          <div class="gen-access-body">
+            <p class="gen-access-hint">Accés ràpid per al voluntariat al <strong>Quiz, Lliga, Entrenador i Temari</strong> (sense operativa interna ni dades de flota).</p>
+            <label class="field-lbl" for="inpAccessPin" style="text-align:center; margin-top:0;">Codi general d'accés</label>
+            <input type="password" id="inpAccessPin" class="gate-pin-input" inputmode="numeric" maxlength="12" placeholder="•••" autocomplete="off" onkeydown="if(event.key==='Enter') submitAccessPin()" />
+            <div id="accessPinErr" class="err-msg hidden"></div>
+            <button type="button" id="btnAccessPin" class="btn btn-outline btn-sm" style="margin-top:10px; width:100%;" onclick="submitAccessPin()">Entrar amb codi general</button>
+          </div>
+        </details>
+
         <div id="installGateWrap" class="login-install-wrap hidden">
           <button type="button" id="btnInstallGate" class="btn login-install-btn hidden" onclick="triggerInstallApp()">
             <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -4442,11 +4513,11 @@
   <!-- ====================================================================== -->
   <main id="viewCabina" class="wrap hidden">
     <div class="card" style="padding-bottom:14px;">
-      <div class="eyebrow">Eines operatives · 100% funcionals offline</div>
-      <h1 style="margin-bottom:8px;">Cabina i camp</h1>
+      <div id="cabEyebrow" class="eyebrow">Eines operatives · 100% funcionals offline</div>
+      <h1 id="cabMainTitle" style="margin-bottom:8px;">Cabina i camp</h1>
 
       <!-- 4 Sub-pestanyes de Cabina (ordre operatiu net) -->
-      <div class="subtabs">
+      <div id="cabSubtabsBar" class="subtabs">
         <button type="button" id="cabTabGps" class="subtab-btn active" onclick="showCabinaTab('gps')">Camp i GPS</button>
         <button type="button" id="cabTabCheck" class="subtab-btn" onclick="showCabinaTab('check')">Vehicles i km</button>
         <button type="button" id="cabTabTri" class="subtab-btn" onclick="showCabinaTab('tri')">Triangulació</button>
@@ -4882,7 +4953,7 @@
       </div>
 
       <!-- Configuració privada local de telèfons WhatsApp (al peu de Cabina) -->
-      <details class="study-acc" style="margin-top:10px; margin-bottom:0;">
+      <details id="cabPhonesDetails" class="study-acc" style="margin-top:10px; margin-bottom:0;">
         <summary style="padding:10px 13px; font-size:12.5px;">
           <span>Configurar telèfons WhatsApp (Cap Operatiu i Manteniment)</span>
           <span id="capOpSavedTag" style="color:var(--muted); font-size:11.5px;">Opcional</span>
@@ -5252,7 +5323,7 @@
             <li><strong>Cartografia:</strong> Escales ICGC (1:25.000), corbes de nivell, coordenades UTM (fus 31T) i quadrícules SOC, toponímia local crítica (Rodal, Sant Pau de Riu-sec, Togores, Can Deu, Can Bonvilar) i límits amb municipis veïns.</li>
             <li><strong>Primers auxilis:</strong> Identificació de cremades greus (avís immediat al 112), actuació en cremades lleus en 5 passos (protegir, refredar amb aigua a 15–25 ºC durant 10–15 min, mai gel ni rebentar butllofes), cop de calor, inhalació de fum (CO) i ús de la farmaciola del vehicle.</li>
           </ul>
-          <div class="btn-row" style="margin-top:6px;">
+          <div id="f2ManualBtns" class="btn-row" style="margin-top:6px;">
             <button class="btn btn-outline btn-sm" onclick="openManualSection('radio')">Obrir ràdio i canals</button>
             <button class="btn btn-outline btn-sm" onclick="openManualSection('auxilis')">Obrir primers auxilis</button>
           </div>
@@ -5880,7 +5951,7 @@
     </button>
     <button type="button" id="navCabina" class="nav-btn" onclick="switchBottomTab('cabina')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-      <span>Cabina</span>
+      <span id="navCabinaLbl">Cabina</span>
     </button>
     <button type="button" id="navMemoria" class="nav-btn" onclick="switchBottomTab('memoria')">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -6120,10 +6191,44 @@
      * ======================================================================== */
     var activeManualTab = 'radio';
 
+    function isGeneralAccessMode() {
+      return !!(state.accessUnlocked && state.sessionLegacy && !state.user);
+    }
+
+    function applyAccessModeUI() {
+      var gen = isGeneralAccessMode();
+      var bnav = $('bottomNav');
+      if (bnav) bnav.classList.toggle('nav-general', gen);
+      if ($('navXuleta')) $('navXuleta').classList.toggle('hidden', gen);
+      if ($('navMemoria')) $('navMemoria').classList.toggle('hidden', gen);
+      if ($('navCabinaLbl')) $('navCabinaLbl').textContent = gen ? 'Entrenador' : 'Cabina';
+      if ($('cabSubtabsBar')) $('cabSubtabsBar').classList.toggle('hidden', gen);
+      if ($('cabPhonesDetails')) $('cabPhonesDetails').classList.toggle('hidden', gen);
+      if ($('cabEyebrow')) {
+        $('cabEyebrow').textContent = gen
+          ? 'Accés general · Pràctica 100% offline'
+          : 'Eines operatives · 100% funcionals offline';
+      }
+      if ($('cabMainTitle')) {
+        $('cabMainTitle').textContent = gen ? 'Entrenador operatiu' : 'Cabina i camp';
+      }
+      if ($('f2ManualBtns')) $('f2ManualBtns').classList.toggle('hidden', gen);
+    }
+
     function showOnly(viewId) {
       if (typeof needsMandatorySetup === 'function' && needsMandatorySetup() && viewId !== 'viewMandatorySetup') {
         viewId = 'viewMandatorySetup';
       }
+      var genMode = isGeneralAccessMode();
+      if (genMode) {
+        var allowedGen = [
+          'viewMandatorySetup', 'viewAccessGate', 'viewPlayerHome', 'viewPlayerLive',
+          'viewStandalone', 'viewLeague', 'viewCabina', 'viewFormacions'
+        ];
+        if (allowedGen.indexOf(viewId) === -1) viewId = 'viewPlayerHome';
+      }
+      applyAccessModeUI();
+
       var all = [
         'viewMandatorySetup', 'viewAccessGate', 'viewPlayerHome', 'viewPlayerLive', 'viewStandalone',
         'viewLeague', 'viewCheatsheet', 'viewCabina', 'viewMemoriaHub', 'viewFormacions',
@@ -6144,14 +6249,14 @@
       var isMgmtView = (viewId === 'viewAdmin' || viewId === 'viewPanelAdmin' || viewId === 'viewPanelManteniment' || viewId === 'viewGestioPortal');
       $('btnSoundToggle').classList.toggle('hidden', viewId !== 'viewAdmin');
       if ($('btnSwitchRole')) {
-        $('btnSwitchRole').classList.toggle('hidden', isGateOrSetup || (!state.accessUnlocked && !isMgmtView));
+        $('btnSwitchRole').classList.toggle('hidden', isGateOrSetup || genMode || (!state.accessUnlocked && !isMgmtView));
         $('btnSwitchRole').textContent = isMgmtView ? 'Vista Voluntari' : 'Gestió';
       }
       if ($('btnSosTop')) {
-        $('btnSosTop').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
+        $('btnSosTop').classList.toggle('hidden', isGateOrSetup || genMode || !state.accessUnlocked || isMgmtView || viewId === 'viewMemoria');
       }
       if ($('btnNotifBell')) {
-        $('btnNotifBell').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || viewId === 'viewMemoria');
+        $('btnNotifBell').classList.toggle('hidden', isGateOrSetup || genMode || !state.accessUnlocked || viewId === 'viewMemoria');
       }
       if ($('btnUserProfile')) {
         $('btnUserProfile').classList.toggle('hidden', isGateOrSetup || !state.accessUnlocked || viewId === 'viewMemoria');
@@ -6211,6 +6316,46 @@
 
 
 
+    async function submitAccessPin() {
+      var inp = $('inpAccessPin');
+      var pin = inp ? inp.value.trim() : '';
+      hideErr('accessPinErr');
+      if (!pin) {
+        showErr('accessPinErr', 'Introdueix el codi general d\'accés.');
+        return;
+      }
+      setBtnBusy('btnAccessPin', true, 'Verificant...', 'Entrar amb codi general');
+      try {
+        var res = await apiPost('checkAccessPin', { pin: pin });
+        state.refrescEnabled = !!res.refrescEnabled;
+        if (inp) inp.value = '';
+        if ($('generalCodeDetails')) $('generalCodeDetails').open = false;
+        hideSessionExpiredBanner();
+
+        if (res.role === 'admin' || res.role === 'formacions' || res.role === 'manteniment') {
+          state.sessionLegacy = false;
+          await completeRoleLogin(res.role, pin);
+          return;
+        }
+
+        saveLocalUserSession('', null, {
+          legacyMode: true,
+          remember: false,
+          expiresAt: Date.now() + LEGACY_SESSION_TTL_MS
+        });
+        applyAccessModeUI();
+        applyRefrescLockUI();
+        switchBottomTab('quiz');
+        if (state.refrescEnabled && state.sessions.length) {
+          preloadSessionQuiz(state.sessions[0]);
+        }
+      } catch (err) {
+        showErr('accessPinErr', err.message || 'Codi general incorrecte.');
+      } finally {
+        setBtnBusy('btnAccessPin', false, null, 'Entrar amb codi general');
+      }
+    }
+
     async function toggleRefrescFromAdmin() {
       var fPin = getPinForRole('formacions');
       if (!fPin) return;
@@ -6235,6 +6380,9 @@
       if (!state.accessUnlocked) {
         showOnly('viewAccessGate');
         return;
+      }
+      if (isGeneralAccessMode() && (tab === 'xuleta' || tab === 'memoria')) {
+        tab = 'quiz';
       }
       tapFeedback();
       stopTimers();
@@ -6336,6 +6484,7 @@
     }
 
     function openManualSection(section) {
+      if (isGeneralAccessMode()) return;
       switchBottomTab('xuleta');
       clearManualSearch();
       showXuletaTab(section);
@@ -7114,6 +7263,7 @@
     async function completeRoleLogin(role, pin) {
       var res = await apiPost('roleCheckPin', { pin: pin, role: role });
       state.accessUnlocked = true;
+      state.sessionLegacy = false;
       state.refrescEnabled = !!res.refrescEnabled;
       if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
 
@@ -8093,6 +8243,11 @@
     }
 
     function initCabinaOnce() {
+      if (isGeneralAccessMode()) {
+        if (!trnCurrent) nextTrainerDrill();
+        showCabinaTab('train');
+        return;
+      }
       loadCapOpPhone();
       applyOpNoticesState();
       loadLiveMeteo(false);
@@ -8114,6 +8269,7 @@
     }
 
     function showCabinaTab(tab) {
+      if (isGeneralAccessMode()) tab = 'train';
       tapFeedback();
       activeCabinaTab = tab;
       var map = { gps: 'cabTabGps', tri: 'cabTabTri', check: 'cabTabCheck', train: 'cabTabTrain' };
@@ -11880,6 +12036,7 @@
         state.sessionExpiresAt = 0;
         clearAllStoredSessions();
       }
+      applyAccessModeUI();
       applyUserProfileToForms();
       updateGestioBadges();
       refreshMemoriaAdminLockUI();
@@ -11959,7 +12116,15 @@
           chip.textContent = 'Sortir';
           chip.title = 'Tancar sessió';
         }
-        if (pill) pill.classList.add('hidden');
+        if (pill) {
+          if (isGeneralAccessMode()) {
+            pill.innerHTML = '<span><strong>Accés general (Formació)</strong> · Quiz, Lliga, Entrenador i Temari</span>'
+              + '<button type="button" class="note-dismiss-btn" onclick="logoutUserAccount()">Inicia sessió</button>';
+            pill.classList.remove('hidden');
+          } else {
+            pill.classList.add('hidden');
+          }
+        }
       }
     }
 
@@ -12011,6 +12176,8 @@
           remember: false
         });
         if ($('inpLoginPin')) $('inpLoginPin').value = '';
+      if ($('inpAccessPin')) $('inpAccessPin').value = '';
+      applyAccessModeUI();
         applyRefrescLockUI();
         showOnly('viewPlayerHome');
         if (state.refrescEnabled && state.sessions.length) preloadSessionQuiz(state.sessions[0]);

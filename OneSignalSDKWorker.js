@@ -1,2 +1,2 @@
-/* Worker de compatibilitat OneSignal -> delega al Service Worker unificat v16.6 */
+/* Worker de compatibilitat OneSignal -> delega al Service Worker unificat v16.7 */
 importScripts('./sw.js');
