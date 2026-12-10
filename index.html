@@ -5075,11 +5075,11 @@
     <div class="card" style="padding-bottom:16px;">
       <div class="eyebrow">Campanya i Històric · ADF Sabadell 247</div>
       <h1 style="margin-bottom:8px;">Memòria d'Activitat</h1>
-      <p class="sub" style="margin-bottom:12px;">Tot el registre de campanya (intervencions, hores de guàrdia, activitats i fotografies) i generació del document oficial en PDF.</p>
+      <p class="sub" style="margin-bottom:12px;">Tot el registre de campanya (intervencions, hores de guàrdia, activitats i fotografies) i generació del document editable en Word (.docx).</p>
 
       <div class="subtabs">
         <button type="button" id="memHubTabReg" class="subtab-btn active" onclick="showMemoriaHubTab('reg')">Registrar campanya</button>
-        <button type="button" id="memHubTabPdf" class="subtab-btn" onclick="showMemoriaHubTab('pdf')">Generar PDF i Configuració (Admin)</button>
+        <button type="button" id="memHubTabPdf" class="subtab-btn" onclick="showMemoriaHubTab('pdf')">Generar Word i Configuració (Admin)</button>
       </div>
 
       <!-- SUBTAB 1: REGISTRE DE CAMPANYA (INTERVENCIÓ, ACTIVITAT/GUÀRDIA, FOTOS) -->
@@ -5287,14 +5287,14 @@
           <p class="sub" style="font-size:13px; margin-bottom:12px;">Si has iniciat sessió com a Administració s'obre sol. Si no, introdueix la <strong>clau d'Administració</strong>:</p>
           <input type="password" id="inpMemAdminPin" style="max-width:280px; margin:0 auto; display:block; text-align:center;" maxlength="64" placeholder="Clau d'Administració" autocomplete="off" onkeydown="if(event.key==='Enter') unlockMemoriaAdminPanel()" />
           <div id="memAdminPinErr" class="err-msg hidden"></div>
-          <button type="button" id="btnUnlockMemAdmin" class="btn btn-primary" style="max-width:260px; margin:12px auto 0;" onclick="unlockMemoriaAdminPanel()">Desbloquejar Memòria PDF</button>
+          <button type="button" id="btnUnlockMemAdmin" class="btn btn-primary" style="max-width:260px; margin:12px auto 0;" onclick="unlockMemoriaAdminPanel()">Desbloquejar Memòria Word</button>
         </div>
 
         <div id="memPdfUnlockedBox" class="hidden">
           <div class="op-block alert-green" style="padding:14px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
               <div>
-                <h3 style="margin:0 0 3px;">Generar Memòria d'Activitat (PDF oficial)</h3>
+                <h3 style="margin:0 0 3px;">Generar Memòria d'Activitat (Word .docx editable)</h3>
                 <div style="font-size:12.5px; color:var(--muted);">Portada, KPIs, taula d'intervencions, mapa, gràfics 2020–actual, activitats, formacions i fotos.</div>
               </div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -5513,7 +5513,7 @@
         <button type="button" id="roleCardAdmin" class="role-card role-admin" onclick="selectGestioRole('admin')">
           <div>
             <div class="role-card-title">Administració</div>
-            <div class="role-card-desc">Estat general de campanya, Pla Alfa automàtic, gestió d'usuaris, avisos Push i Memòria Anual (PDF i cens).</div>
+            <div class="role-card-desc">Estat general de campanya, Pla Alfa automàtic, gestió d'usuaris, avisos Push i Memòria Anual (Word i cens).</div>
           </div>
           <div><span id="roleBadgeAdmin" class="role-badge">PIN Administració</span></div>
         </button>
@@ -5597,7 +5597,7 @@
       <div class="adm-refresc-bar" style="margin-top:12px; border-color:var(--green); background:var(--green-soft);">
         <div>
           <div style="font-size:14px; font-weight:900; color:var(--green);">Memòria d'Activitat (Apartat dedicat)</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el PDF oficial (A4 Vertical / Horitzontal), edita el cens anual o puja fotografies de campanya.</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el document editable en Word (.docx, A4 Vertical / Horitzontal), edita el cens anual o puja fotografies de campanya.</div>
         </div>
         <div class="btn-row" style="flex:0 0 auto; gap:8px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="openMemoriaFromAdmin('pdf')">Obrir Generador Memòria</button>
@@ -6011,11 +6011,11 @@
         <div id="memToolbarTitle" style="font-size:17px; font-weight:900;">Memòria d'Activitat</div>
       </div>
       <div class="btn-row" style="flex:0 0 auto; gap:8px; align-items:center;">
-        <select id="selMemOrient" class="mem-orient-sel" onchange="setMemoriaOrientation(this.value)" title="Orientació del PDF">
+        <select id="selMemOrient" class="mem-orient-sel" onchange="setMemoriaOrientation(this.value)" title="Orientació del document Word">
           <option value="portrait" selected>Format: A4 Vertical</option>
           <option value="landscape">Format: A4 Horitzontal</option>
         </select>
-        <button type="button" id="btnPrintMemPdf" class="btn btn-yellow btn-sm" onclick="printMemoriaPdf()">Imprimir / Desar PDF</button>
+        <button type="button" id="btnPrintMemPdf" class="btn btn-yellow btn-sm" onclick="downloadMemoriaWord()">Descarregar Word (.docx)</button>
         <button type="button" id="btnCopyMemExec" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="copyMemoriaExecSummary()">Copiar resum</button>
         <button type="button" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45);" onclick="closeMemoriaView()">Tornar</button>
       </div>
@@ -7306,7 +7306,7 @@
       if ($(cardId)) $(cardId).classList.add('selected');
 
       var meta = {
-        admin: { eye: 'Administració · Junta i Caps Operatius', title: 'Accés Administració', sub: 'Introdueix el PIN d\'Administració (també desbloqueja Memòria PDF).' },
+        admin: { eye: 'Administració · Junta i Caps Operatius', title: 'Accés Administració', sub: 'Introdueix el PIN d\'Administració (també desbloqueja Memòria Word).' },
         formacions: { eye: 'Formacions · Ponent i Projector', title: 'Accés Formacions', sub: 'Introdueix el PIN de Formacions (o d\'Administració).' },
         manteniment: { eye: 'Manteniment · Flota 360º', title: 'Accés Manteniment', sub: 'Introdueix el PIN de Manteniment (o d\'Administració).' }
       }[role];
@@ -7474,7 +7474,7 @@
         showErr('memAdminPinErr', 'Introdueix el PIN d\'Administració.');
         return;
       }
-      setBtnBusy('btnUnlockMemAdmin', true, 'Verificant...', 'Desbloquejar Memòria PDF');
+      setBtnBusy('btnUnlockMemAdmin', true, 'Verificant...', 'Desbloquejar Memòria Word');
       try {
         var res = await apiPost('roleCheckPin', { pin: pin, role: 'admin' });
         if (res.grantedRole !== 'admin') throw new Error('Cal el PIN d\'Administració.');
@@ -7488,7 +7488,7 @@
       } catch (err) {
         showErr('memAdminPinErr', err.message || 'PIN d\'Administració incorrecte.');
       } finally {
-        setBtnBusy('btnUnlockMemAdmin', false, null, 'Desbloquejar Memòria PDF');
+        setBtnBusy('btnUnlockMemAdmin', false, null, 'Desbloquejar Memòria Word');
       }
     }
 
@@ -11893,49 +11893,1091 @@
       }
     }
 
-    async function printMemoriaPdf() {
-      setBtnBusy('btnPrintMemPdf', true, 'Preparant fotos...', 'Imprimir / Desar PDF');
+    /* ========================================================================
+     * EXPORTADOR NATIU A WORD (.DOCX · OOXML) — 100% EDITABLE I SENSE DEPENDÈNCIES
+     * ======================================================================== */
+    var DOCX_CRC32_TABLE = null;
+    function docxCrc32(bytes) {
+      if (!DOCX_CRC32_TABLE) {
+        DOCX_CRC32_TABLE = new Uint32Array(256);
+        for (var i = 0; i < 256; i++) {
+          var c = i;
+          for (var k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          DOCX_CRC32_TABLE[i] = c >>> 0;
+        }
+      }
+      var crc = 0xFFFFFFFF;
+      for (var j = 0; j < bytes.length; j++) {
+        crc = DOCX_CRC32_TABLE[(crc ^ bytes[j]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function docxUtf8Bytes(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(str);
+      }
+      var enc = unescape(encodeURIComponent(str));
+      var out = new Uint8Array(enc.length);
+      for (var i = 0; i < enc.length; i++) out[i] = enc.charCodeAt(i);
+      return out;
+    }
+
+    function docxBuildZipBlob(files, mime) {
+      var now = new Date();
+      var dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+      var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+      var localParts = [];
+      var centralParts = [];
+      var offset = 0;
+
+      for (var i = 0; i < files.length; i++) {
+        var nameBytes = docxUtf8Bytes(files[i].name);
+        var data = files[i].data instanceof Uint8Array ? files[i].data : docxUtf8Bytes(String(files[i].data || ''));
+        var crc = docxCrc32(data);
+        var len = data.length;
+
+        var lh = new ArrayBuffer(30 + nameBytes.length);
+        var lhv = new DataView(lh);
+        lhv.setUint32(0, 0x04034b50, true);
+        lhv.setUint16(4, 20, true);
+        lhv.setUint16(6, 0x0800, true);
+        lhv.setUint16(8, 0, true);
+        lhv.setUint16(10, dosTime, true);
+        lhv.setUint16(12, dosDate, true);
+        lhv.setUint32(14, crc, true);
+        lhv.setUint32(18, len, true);
+        lhv.setUint32(22, len, true);
+        lhv.setUint16(26, nameBytes.length, true);
+        lhv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+
+        localParts.push(new Uint8Array(lh));
+        localParts.push(data);
+
+        var cd = new ArrayBuffer(46 + nameBytes.length);
+        var cdv = new DataView(cd);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint16(8, 0x0800, true);
+        cdv.setUint16(10, 0, true);
+        cdv.setUint16(12, dosTime, true);
+        cdv.setUint16(14, dosDate, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, len, true);
+        cdv.setUint32(24, len, true);
+        cdv.setUint16(28, nameBytes.length, true);
+        cdv.setUint16(30, 0, true);
+        cdv.setUint16(32, 0, true);
+        cdv.setUint16(34, 0, true);
+        cdv.setUint16(36, 0, true);
+        cdv.setUint32(38, 0, true);
+        cdv.setUint32(42, offset, true);
+        new Uint8Array(cd, 46).set(nameBytes);
+
+        centralParts.push(new Uint8Array(cd));
+        offset += 30 + nameBytes.length + len;
+      }
+
+      var cdSize = 0;
+      for (var c = 0; c < centralParts.length; c++) cdSize += centralParts[c].length;
+
+      var eocd = new ArrayBuffer(22);
+      var ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(localParts.concat(centralParts, [new Uint8Array(eocd)]), {
+        type: mime || 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+
+    function docxEscXml(str) {
+      return String(str == null ? '' : str)
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function docxBase64ToBytes(b64) {
+      var clean = String(b64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
+      var bin = atob(clean);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function docxGetImageDims(bytes, ext) {
+      return new Promise(function(resolve) {
+        try {
+          var blob = new Blob([bytes], { type: ext === 'png' ? 'image/png' : 'image/jpeg' });
+          var url = URL.createObjectURL(blob);
+          var im = new Image();
+          var done = false;
+          var fin = function(w, h) {
+            if (done) return;
+            done = true;
+            try { URL.revokeObjectURL(url); } catch (e) {}
+            resolve({ w: w || 800, h: h || 600 });
+          };
+          im.onload = function() { fin(im.naturalWidth || im.width || 800, im.naturalHeight || im.height || 600); };
+          im.onerror = function() { fin(800, 600); };
+          im.src = url;
+          setTimeout(function() { fin(800, 600); }, 2500);
+        } catch (e) {
+          resolve({ w: 800, h: 600 });
+        }
+      });
+    }
+
+    function docxRasterizeCanvasToPng(canvas) {
       try {
-        if (memMapInstance) {
-          try { memMapInstance.invalidateSize(); } catch (e) {}
-        }
-        var docEl = $('memDocContainer');
-        if (docEl) {
-          var imgs = Array.prototype.slice.call(docEl.querySelectorAll('img'));
-          var loaders = imgs.map(function(im) {
-            try { im.loading = 'eager'; } catch (e) {}
-            if (im.complete && im.naturalWidth > 0) {
-              return (typeof im.decode === 'function')
-                ? im.decode().catch(function() {})
-                : Promise.resolve();
+        var dataUrl = canvas.toDataURL('image/png');
+        return { bytes: docxBase64ToBytes(dataUrl), ext: 'png', w: canvas.width, h: canvas.height };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function docxFetchImageData(src, fallbackImgEl) {
+      var s = String(src || '').trim();
+      if (!s) return null;
+
+      // 1. Data URI directe (ex: fotos incrustades 2025)
+      if (s.indexOf('data:image/') === 0) {
+        var isPng = s.indexOf('image/png') !== -1;
+        var bytes0 = docxBase64ToBytes(s);
+        var dims0 = await docxGetImageDims(bytes0, isPng ? 'png' : 'jpg');
+        return { bytes: bytes0, ext: isPng ? 'png' : 'jpg', w: dims0.w, h: dims0.h };
+      }
+
+      // 2. Fetch directe (mateix origen com logo.png o URLs externes amb CORS)
+      try {
+        var resp = await fetch(s, { mode: 'cors', credentials: 'omit' });
+        if (resp && resp.ok) {
+          var ct = String(resp.headers.get('content-type') || '').toLowerCase();
+          var buf = await resp.arrayBuffer();
+          var rawBytes = new Uint8Array(buf);
+          if (rawBytes.length > 0) {
+            if (ct.indexOf('png') !== -1 || /\.png(?:\?|$)/i.test(s)) {
+              var dp = await docxGetImageDims(rawBytes, 'png');
+              return { bytes: rawBytes, ext: 'png', w: dp.w, h: dp.h };
             }
-            return new Promise(function(resolve) {
-              var done = false;
-              var fin = function() { if (!done) { done = true; resolve(); } };
-              im.addEventListener('load', fin, { once: true });
-              im.addEventListener('error', fin, { once: true });
-              setTimeout(fin, 3500);
+            if (ct.indexOf('jpeg') !== -1 || ct.indexOf('jpg') !== -1 || /\.jpe?g(?:\?|$)/i.test(s)) {
+              var dj = await docxGetImageDims(rawBytes, 'jpg');
+              return { bytes: rawBytes, ext: 'jpg', w: dj.w, h: dj.h };
+            }
+            // WebP o altre format -> re-codificar a JPEG via canvas per a compatibilitat 100% Word
+            var blobTmp = new Blob([rawBytes], { type: ct || 'image/jpeg' });
+            var urlTmp = URL.createObjectURL(blobTmp);
+            var conv = await new Promise(function(resolve) {
+              var im = new Image();
+              im.onload = function() {
+                try {
+                  var c = document.createElement('canvas');
+                  c.width = im.naturalWidth || 800;
+                  c.height = im.naturalHeight || 600;
+                  c.getContext('2d').drawImage(im, 0, 0);
+                  var dUrl = c.toDataURL('image/jpeg', 0.9);
+                  URL.revokeObjectURL(urlTmp);
+                  resolve({ bytes: docxBase64ToBytes(dUrl), ext: 'jpg', w: c.width, h: c.height });
+                } catch (eC) { URL.revokeObjectURL(urlTmp); resolve(null); }
+              };
+              im.onerror = function() { URL.revokeObjectURL(urlTmp); resolve(null); };
+              im.src = urlTmp;
             });
-          });
-          await Promise.race([
-            Promise.all(loaders),
-            new Promise(function(resolve) { setTimeout(resolve, 4500); })
-          ]);
+            if (conv) return conv;
+          }
         }
-      } catch (e) {}
-      setBtnBusy('btnPrintMemPdf', false, null, 'Imprimir / Desar PDF');
-      var prevTitle = document.title;
-      var memYr = (lastMemoriaData && lastMemoriaData.year) ? lastMemoriaData.year : (new Date()).getFullYear();
-      document.title = 'Memòria d\'Activitat ' + memYr + ' - ADF Sabadell 247';
-      var restoreTitle = function() {
-        document.title = prevTitle;
-        window.removeEventListener('afterprint', restoreTitle);
-      };
-      window.addEventListener('afterprint', restoreTitle);
-      setTimeout(function() {
-        window.print();
-        setTimeout(restoreTitle, 4000);
-      }, 220);
+      } catch (eFetch) {}
+
+      // 3. Proxy autenticat a Code.gs per a fotos de Google Drive (evita bloquejos CORS)
+      if (/^https?:\/\//i.test(s) && state.adminPin && navigator.onLine !== false) {
+        try {
+          var pr = await apiGet('adminProxyImage', { pin: state.adminPin, url: s });
+          if (pr && pr.ok && pr.base64) {
+            var extP = (pr.mime && pr.mime.indexOf('png') !== -1) ? 'png' : 'jpg';
+            var bP = docxBase64ToBytes(pr.base64);
+            var dP = await docxGetImageDims(bP, extP);
+            return { bytes: bP, ext: extP, w: dP.w, h: dP.h };
+          }
+        } catch (eProxy) {}
+      }
+
+      // 4. Últim intent des de l'element <img> ja pintat al DOM (si és taint-free)
+      if (fallbackImgEl && fallbackImgEl.complete && fallbackImgEl.naturalWidth > 0) {
+        try {
+          var c2 = document.createElement('canvas');
+          c2.width = fallbackImgEl.naturalWidth;
+          c2.height = fallbackImgEl.naturalHeight;
+          c2.getContext('2d').drawImage(fallbackImgEl, 0, 0);
+          var du2 = c2.toDataURL('image/jpeg', 0.9);
+          return { bytes: docxBase64ToBytes(du2), ext: 'jpg', w: c2.width, h: c2.height };
+        } catch (eDom) {}
+      }
+
+      return null;
+    }
+
+    async function docxSvgToPng(svgEl, scale) {
+      if (!svgEl) return null;
+      try {
+        var sc = scale || 2;
+        var vb = (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/);
+        var w = vb.length === 4 ? parseFloat(vb[2]) : (svgEl.clientWidth || 460);
+        var h = vb.length === 4 ? parseFloat(vb[3]) : (svgEl.clientHeight || 220);
+        if (!w || isNaN(w)) w = 460;
+        if (!h || isNaN(h)) h = 220;
+        var clone = svgEl.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        clone.setAttribute('width', String(w));
+        clone.setAttribute('height', String(h));
+        var xmlStr = new XMLSerializer().serializeToString(clone);
+        var blob = new Blob([xmlStr], { type: 'image/svg+xml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        return await new Promise(function(resolve) {
+          var im = new Image();
+          im.onload = function() {
+            try {
+              var cv = document.createElement('canvas');
+              cv.width = Math.round(w * sc);
+              cv.height = Math.round(h * sc);
+              var ctx = cv.getContext('2d');
+              ctx.fillStyle = '#FAF7EC';
+              ctx.fillRect(0, 0, cv.width, cv.height);
+              ctx.drawImage(im, 0, 0, cv.width, cv.height);
+              URL.revokeObjectURL(url);
+              resolve(docxRasterizeCanvasToPng(cv));
+            } catch (eR) {
+              URL.revokeObjectURL(url);
+              resolve(null);
+            }
+          };
+          im.onerror = function() { URL.revokeObjectURL(url); resolve(null); };
+          im.src = url;
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function docxRenderStaticMapPng(mapEl) {
+      if (!mapEl) return null;
+      try {
+        var svgEl = mapEl.querySelector('svg.mem-print-map-svg');
+        var vb = svgEl ? (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/) : [];
+        var W = vb.length === 4 ? Math.round(parseFloat(vb[2])) : 1000;
+        var H = vb.length === 4 ? Math.round(parseFloat(vb[3])) : 465;
+        var cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        var ctx = cv.getContext('2d');
+
+        // Fons cartogràfic net (es veurà sempre encara que no hi hagi cobertura)
+        ctx.fillStyle = '#E4EFE7';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(28,77,50,0.12)';
+        ctx.lineWidth = 1;
+        for (var gx = 50; gx < W; gx += 50) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (var gy = 50; gy < H; gy += 50) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+        // Carregar les tessel·les OSM amb CORS per dibuixar-les nítides al canvas
+        var tileImgs = Array.prototype.slice.call(mapEl.querySelectorAll('img.mem-print-map-tile'));
+        await Promise.all(tileImgs.map(function(tEl) {
+          return new Promise(function(resolve) {
+            var left = parseFloat(tEl.style.left || '0') / 100 * W;
+            var top = parseFloat(tEl.style.top || '0') / 100 * H;
+            var tw = parseFloat(tEl.style.width || '0') / 100 * W;
+            var th = parseFloat(tEl.style.height || '0') / 100 * H;
+            var im = new Image();
+            im.crossOrigin = 'anonymous';
+            var done = false;
+            var fin = function() { if (!done) { done = true; resolve(); } };
+            im.onload = function() {
+              try { ctx.drawImage(im, left, top, tw, th); } catch (eD) {}
+              fin();
+            };
+            im.onerror = fin;
+            im.src = tEl.src;
+            setTimeout(fin, 3200);
+          });
+        }));
+
+        // Dibuixar els pins vermells/grocs exactes sobre el mapa
+        if (svgEl) {
+          var circles = svgEl.querySelectorAll('circle');
+          for (var c = 0; c < circles.length; c++) {
+            var cx = parseFloat(circles[c].getAttribute('cx') || '0');
+            var cy = parseFloat(circles[c].getAttribute('cy') || '0');
+            var r = parseFloat(circles[c].getAttribute('r') || '8.5');
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(201,64,34,0.95)';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#F2C418';
+            ctx.stroke();
+          }
+        }
+
+        // Llegenda inferior dreta
+        var capEl = mapEl.querySelector('.mem-print-map-cap');
+        var capTxt = capEl ? String(capEl.textContent || '').trim() : '';
+        if (capTxt) {
+          ctx.font = 'bold 14px Arial, sans-serif';
+          var tw2 = ctx.measureText(capTxt).width + 26;
+          var bx = W - tw2 - 12, by = H - 34;
+          ctx.fillStyle = 'rgba(255,255,255,0.94)';
+          ctx.fillRect(bx, by, tw2, 24);
+          ctx.strokeStyle = '#1C4D32';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, by, tw2, 24);
+          ctx.beginPath();
+          ctx.arc(bx + 11, by + 12, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#C94022';
+          ctx.fill();
+          ctx.strokeStyle = '#F2C418';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#123221';
+          ctx.fillText(capTxt, bx + 20, by + 17);
+        }
+
+        // Marc exterior verd ADF
+        ctx.strokeStyle = '#1C4D32';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2, 2, W - 4, H - 4);
+
+        return docxRasterizeCanvasToPng(cv);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function docxMakeRun(text, opts) {
+      var o = opts || {};
+      var txt = String(text == null ? '' : text);
+      if (!txt) return '';
+      var rPr = '<w:rPr>';
+      if (o.font) rPr += '<w:rFonts w:ascii="' + o.font + '" w:hAnsi="' + o.font + '" w:cs="' + o.font + '"/>';
+      if (o.bold) rPr += '<w:b/>';
+      if (o.italic) rPr += '<w:i/>';
+      if (o.color) rPr += '<w:color w:val="' + o.color.replace('#', '') + '"/>';
+      if (o.sz) rPr += '<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>';
+      rPr += '</w:rPr>';
+      var lines = txt.split('\n');
+      var out = '';
+      for (var i = 0; i < lines.length; i++) {
+        if (i > 0) out += '<w:r>' + rPr + '<w:br/></w:r>';
+        if (lines[i]) {
+          out += '<w:r>' + rPr + '<w:t xml:space="preserve">' + docxEscXml(lines[i]) + '</w:t></w:r>';
+        }
+      }
+      return out;
+    }
+
+    function docxExtractRuns(node, inherit) {
+      var cur = Object.assign({ bold: false, italic: false, color: '', sz: 0, font: '' }, inherit || {});
+      var out = '';
+      var children = node.childNodes || [];
+      for (var i = 0; i < children.length; i++) {
+        var ch = children[i];
+        if (ch.nodeType === 3) {
+          var raw = String(ch.nodeValue || '').replace(/\s+/g, ' ');
+          if (raw) out += docxMakeRun(raw, cur);
+        } else if (ch.nodeType === 1) {
+          var tag = ch.tagName.toUpperCase();
+          if (tag === 'BR') {
+            out += '<w:r><w:br/></w:r>';
+          } else if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'BUTTON') {
+            continue;
+          } else {
+            var next = Object.assign({}, cur);
+            if (tag === 'STRONG' || tag === 'B') next.bold = true;
+            if (tag === 'EM' || tag === 'I') next.italic = true;
+            if (tag === 'CODE') next.font = 'Courier New';
+            if (tag === 'SMALL') next.sz = cur.sz ? Math.max(14, cur.sz - 3) : 17;
+            out += docxExtractRuns(ch, next);
+          }
+        }
+      }
+      return out;
+    }
+
+    function docxMakePara(runsXml, opts) {
+      var o = opts || {};
+      var pPr = '<w:pPr>';
+      if (o.style) pPr += '<w:pStyle w:val="' + o.style + '"/>';
+      if (o.keepNext) pPr += '<w:keepNext/>';
+      if (o.keepLines) pPr += '<w:keepLines/>';
+      if (o.pageBreakBefore) pPr += '<w:pageBreakBefore/>';
+      if (o.bdrLeft) {
+        pPr += '<w:pBdr><w:left w:val="single" w:sz="24" w:space="8" w:color="' + o.bdrLeft.replace('#', '') + '"/></w:pBdr>';
+      }
+      if (o.bdrBottom) {
+        pPr += '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + o.bdrBottom.replace('#', '') + '"/></w:pBdr>';
+      }
+      if (o.shd) {
+        pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shd.replace('#', '') + '"/>';
+      }
+      if (o.before !== undefined || o.after !== undefined || o.line !== undefined) {
+        pPr += '<w:spacing'
+          + (o.before !== undefined ? (' w:before="' + o.before + '"') : '')
+          + (o.after !== undefined ? (' w:after="' + o.after + '"') : '')
+          + (o.line !== undefined ? (' w:line="' + o.line + '" w:lineRule="auto"') : '')
+          + '/>';
+      }
+      if (o.indLeft || o.hanging) {
+        pPr += '<w:ind'
+          + (o.indLeft ? (' w:left="' + o.indLeft + '"') : '')
+          + (o.hanging ? (' w:hanging="' + o.hanging + '"') : '')
+          + '/>';
+      }
+      if (o.align) pPr += '<w:jc w:val="' + o.align + '"/>';
+      pPr += '</w:pPr>';
+      return '<w:p>' + pPr + (runsXml || '') + '</w:p>';
+    }
+
+    function docxMakeImageDrawing(rId, docPrId, widthCm, heightCm, altText) {
+      var cx = Math.max(180000, Math.round(widthCm * 360000));
+      var cy = Math.max(180000, Math.round(heightCm * 360000));
+      var nm = docxEscXml(altText || ('Imatge ' + docPrId));
+      return '<w:r><w:drawing>'
+        + '<wp:inline distT="0" distB="0" distL="0" distR="0">'
+        + '<wp:extent cx="' + cx + '" cy="' + cy + '"/>'
+        + '<wp:effectExtent l="0" t="0" r="0" b="0"/>'
+        + '<wp:docPr id="' + docPrId + '" name="Pic' + docPrId + '" descr="' + nm + '"/>'
+        + '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+        + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+        + '<pic:pic>'
+        + '<pic:nvPicPr><pic:cNvPr id="' + docPrId + '" name="Pic' + docPrId + '"/><pic:cNvPicPr/></pic:nvPicPr>'
+        + '<pic:blipFill><a:blip r:embed="' + rId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+        + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>'
+        + '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+        + '</pic:pic>'
+        + '</a:graphicData></a:graphic>'
+        + '</wp:inline>'
+        + '</w:drawing></w:r>';
+    }
+
+    function docxMakeCell(innerXml, opts) {
+      var o = opts || {};
+      var tcPr = '<w:tcPr>';
+      if (o.w) tcPr += '<w:tcW w:w="' + Math.round(o.w) + '" w:type="dxa"/>';
+      if (o.gridSpan && o.gridSpan > 1) tcPr += '<w:gridSpan w:val="' + o.gridSpan + '"/>';
+      if (o.borders) {
+        tcPr += '<w:tcBorders>' + o.borders + '</w:tcBorders>';
+      }
+      if (o.fill) tcPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill.replace('#', '') + '"/>';
+      var padV = (o.padV !== undefined) ? o.padV : 80;
+      var padH = (o.padH !== undefined) ? o.padH : 110;
+      tcPr += '<w:tcMar><w:top w:w="' + padV + '" w:type="dxa"/><w:bottom w:w="' + padV + '" w:type="dxa"/><w:left w:w="' + padH + '" w:type="dxa"/><w:right w:w="' + padH + '" w:type="dxa"/></w:tcMar>';
+      if (o.vAlign) tcPr += '<w:vAlign w:val="' + o.vAlign + '"/>';
+      tcPr += '</w:tcPr>';
+      return '<w:tc>' + tcPr + (innerXml || '<w:p/>') + '</w:tc>';
+    }
+
+    function docxMakeTable(rowsXml, colWidths, opts) {
+      var o = opts || {};
+      var totalW = 0;
+      for (var i = 0; i < colWidths.length; i++) totalW += Math.round(colWidths[i]);
+      var gridCols = colWidths.map(function(w) { return '<w:gridCol w:w="' + Math.round(w) + '"/>'; }).join('');
+      var bdrXml = o.noBorders
+        ? '<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>'
+        : '<w:tblBorders>'
+          + '<w:top w:val="single" w:sz="' + (o.outerSz || 6) + '" w:space="0" w:color="' + (o.borderColor || 'D4CEB8') + '"/>'
+          + '<w:left w:val="single" w:sz="' + (o.outerSz || 6) + '" w:space="0" w:color="' + (o.borderColor || 'D4CEB8') + '"/>'
+          + '<w:bottom w:val="single" w:sz="' + (o.outerSz || 6) + '" w:space="0" w:color="' + (o.borderColor || 'D4CEB8') + '"/>'
+          + '<w:right w:val="single" w:sz="' + (o.outerSz || 6) + '" w:space="0" w:color="' + (o.borderColor || 'D4CEB8') + '"/>'
+          + '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="' + (o.innerColor || 'D4CEB8') + '"/>'
+          + '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="' + (o.innerColor || 'D4CEB8') + '"/>'
+          + '</w:tblBorders>';
+      var jcXml = o.align ? ('<w:jc w:val="' + o.align + '"/>') : '';
+      return '<w:tbl><w:tblPr>'
+        + '<w:tblW w:w="' + totalW + '" w:type="dxa"/>'
+        + jcXml
+        + '<w:tblLayout w:type="fixed"/>'
+        + bdrXml
+        + '</w:tblPr>'
+        + '<w:tblGrid>' + gridCols + '</w:tblGrid>'
+        + rowsXml
+        + '</w:tbl>';
+    }
+
+    async function downloadMemoriaWord() {
+      var docEl = $('memDocContainer');
+      if (!docEl || !docEl.innerHTML.trim()) {
+        alert('Primer genera la Memòria abans de descarregar-la en Word.');
+        return;
+      }
+      var y = (lastMemoriaData && lastMemoriaData.year) ? lastMemoriaData.year : (new Date()).getFullYear();
+      var isLand = (memPrintOrient === 'landscape');
+      var pageW = isLand ? 16838 : 11906;
+      var pageH = isLand ? 11906 : 16838;
+      var marT = isLand ? 907 : 1020;
+      var marB = isLand ? 907 : 1020;
+      var marL = isLand ? 1020 : 964;
+      var marR = isLand ? 1020 : 964;
+      var contentW = pageW - marL - marR; // Portrait: 9978 dxa (~17.6 cm) · Landscape: 14798 dxa (~26.1 cm)
+      var contentCm = contentW / 567.0;
+
+      setBtnBusy('btnPrintMemPdf', true, 'Preparant Word (.docx)...', 'Descarregar Word (.docx)');
+
+      try {
+        var mediaList = [];
+        var mediaCache = {};
+        var docPrSeq = 1;
+
+        function registerMedia(imgObj) {
+          if (!imgObj || !imgObj.bytes || !imgObj.bytes.length) return null;
+          var idx = mediaList.length + 1;
+          var ext = (imgObj.ext === 'png') ? 'png' : 'jpg';
+          var rId = 'rIdImg' + idx;
+          var target = 'media/img' + idx + '.' + ext;
+          mediaList.push({ rId: rId, target: target, path: 'word/' + target, bytes: imgObj.bytes, ext: ext });
+          return { rId: rId, w: imgObj.w || 800, h: imgObj.h || 600 };
+        }
+
+        async function registerImageUrl(src, imgEl) {
+          var key = String(src || '').trim();
+          if (!key) return null;
+          if (mediaCache[key]) return mediaCache[key];
+          var data = await docxFetchImageData(key, imgEl);
+          if (!data) return null;
+          var reg = registerMedia(data);
+          if (reg) mediaCache[key] = reg;
+          return reg;
+        }
+
+        function fitBoxCm(origW, origH, maxWcm, maxHcm) {
+          var ratio = (origW && origH) ? (origW / origH) : 1.33;
+          var w = maxWcm;
+          var h = w / ratio;
+          if (h > maxHcm) {
+            h = maxHcm;
+            w = h * ratio;
+          }
+          return { w: Math.max(0.8, w), h: Math.max(0.8, h) };
+        }
+
+        var bodyXml = [];
+
+        async function convertTableEl(tblEl) {
+          var isIntTable = tblEl.classList.contains('mem-table-int');
+          var rows = Array.prototype.slice.call(tblEl.querySelectorAll('tr'));
+          if (!rows.length) return '';
+          var maxCols = 0;
+          rows.forEach(function(tr) {
+            var c = tr.querySelectorAll('th, td').length;
+            if (c > maxCols) maxCols = c;
+          });
+          if (!maxCols) return '';
+
+          // Amplades proporcionals intel·ligents
+          var colWidths = [];
+          if (isIntTable && maxCols === 19) {
+            var weights19 = [9, 6, 6, 9, 12, 6, 6, 11, 7, 6, 4, 5, 4, 4, 4, 4, 7, 4, 9];
+            var wSum = 0;
+            for (var wi = 0; wi < weights19.length; wi++) wSum += weights19[wi];
+            for (var wj = 0; wj < weights19.length; wj++) colWidths.push(Math.round(contentW * weights19[wj] / wSum));
+          } else if (maxCols === 2 && tblEl.textContent.indexOf('NIVELL 0') !== -1) {
+            colWidths = [Math.round(contentW * 0.24), contentW - Math.round(contentW * 0.24)];
+          } else if (maxCols === 3 && tblEl.style && tblEl.style.maxWidth) {
+            var subW = Math.min(contentW, 6800);
+            colWidths = [Math.round(subW * 0.40), Math.round(subW * 0.32), subW - Math.round(subW * 0.72)];
+          } else {
+            var eqW = Math.floor(contentW / maxCols);
+            for (var k = 0; k < maxCols; k++) colWidths.push(k === maxCols - 1 ? (contentW - eqW * (maxCols - 1)) : eqW);
+          }
+
+          var baseSz = isIntTable ? (isLand ? 16 : 13) : 18;
+          var padV = isIntTable ? 45 : 70;
+          var padH = isIntTable ? 38 : 95;
+          var rowsXml = '';
+
+          for (var rIdx = 0; rIdx < rows.length; rIdx++) {
+            var tr = rows[rIdx];
+            var cells = Array.prototype.slice.call(tr.children).filter(function(el) {
+              return el.tagName === 'TH' || el.tagName === 'TD';
+            });
+            if (!cells.length) continue;
+            var isHeader = (tr.parentNode && tr.parentNode.tagName === 'THEAD') || cells[0].tagName === 'TH';
+            var isTotalRow = (tr.style && tr.style.background && tr.style.background.indexOf('E4EFE7') !== -1);
+            var trPr = '<w:trPr><w:cantSplit/>' + (isHeader ? '<w:tblHeader/>' : '') + '</w:trPr>';
+            var cellsXml = '';
+
+            for (var cIdx = 0; cIdx < cells.length; cIdx++) {
+              var cell = cells[cIdx];
+              var span = parseInt(cell.getAttribute('colspan') || '1', 10) || 1;
+              var cw = 0;
+              for (var s = 0; s < span && (cIdx + s) < colWidths.length; s++) cw += colWidths[cIdx + s];
+              if (!cw) cw = colWidths[Math.min(cIdx, colWidths.length - 1)] || 800;
+
+              var fill = isHeader ? '1C4D32' : (isTotalRow ? 'E4EFE7' : (rIdx % 2 === 0 ? 'FAF7EC' : 'FFFFFF'));
+              var txtColor = isHeader ? 'FAF7EC' : '1A1E1B';
+
+              // Color distintiu de Pla Alfa si la cel·la té insígnia
+              var badge = cell.querySelector('.mem-alfa-badge');
+              if (badge && !isHeader) {
+                var bgTxt = String(badge.textContent || '').toUpperCase();
+                if (bgTxt.indexOf('NIVELL 1') !== -1) fill = 'FFF5C2';
+                else if (bgTxt.indexOf('NIVELL 2') !== -1) fill = 'FDEBD0';
+                else if (bgTxt.indexOf('NIVELL 3') !== -1) fill = 'FBE9E4';
+                else if (bgTxt.indexOf('NIVELL 4') !== -1) fill = 'F5D0D0';
+              }
+
+              var runs = docxExtractRuns(cell, {
+                bold: isHeader || isTotalRow,
+                color: txtColor,
+                sz: baseSz
+              });
+              var align = isHeader ? (isIntTable ? 'center' : 'left') : (isIntTable && cIdx >= 5 && cIdx !== 7 ? 'center' : 'left');
+              var pXml = docxMakePara(runs, { align: align, before: 15, after: 15, line: 220 });
+              cellsXml += docxMakeCell(pXml, { w: cw, gridSpan: span, fill: fill, padV: padV, padH: padH, vAlign: 'center' });
+            }
+            rowsXml += '<w:tr>' + trPr + cellsXml + '</w:tr>';
+          }
+
+          return docxMakeTable(rowsXml, colWidths, { borderColor: 'D4CEB8', innerColor: 'D4CEB8' })
+            + docxMakePara('', { before: 0, after: 80 });
+        }
+
+        async function convertPhotoRowsEl(galEl) {
+          var photoRows = Array.prototype.slice.call(galEl.querySelectorAll('.mem-photo-row'));
+          if (!photoRows.length) return '';
+          var out = '';
+          for (var r = 0; r < photoRows.length; r++) {
+            var rowEl = photoRows[r];
+            var figs = Array.prototype.slice.call(rowEl.querySelectorAll('figure.mem-photo-fig'));
+            if (!figs.length) continue;
+            var n = figs.length;
+            var colW = Math.floor(contentW / n);
+            var colWidths = [];
+            for (var k = 0; k < n; k++) colWidths.push(k === n - 1 ? (contentW - colW * (n - 1)) : colW);
+
+            var maxImgWcm = (n === 1) ? Math.min(contentCm * 0.62, 11.5) : ((contentCm / n) - 0.85);
+            var maxImgHcm = (n === 1) ? 8.2 : (n === 3 ? 5.2 : 6.6);
+            var cellsXml = '';
+
+            for (var f = 0; f < figs.length; f++) {
+              var fig = figs[f];
+              var imEl = fig.querySelector('img');
+              var capEl = fig.querySelector('figcaption');
+              var capTxt = capEl ? String(capEl.textContent || '').trim() : '';
+              var reg = imEl ? await registerImageUrl(imEl.getAttribute('src') || imEl.src, imEl) : null;
+              var cellInner = '';
+              if (reg) {
+                var fit = fitBoxCm(reg.w, reg.h, maxImgWcm, maxImgHcm);
+                var drawXml = docxMakeImageDrawing(reg.rId, docPrSeq++, fit.w, fit.h, capTxt || 'Fotografia ADF');
+                cellInner += docxMakePara(drawXml, { align: 'center', before: 40, after: 50, keepNext: true });
+              } else {
+                cellInner += docxMakePara(docxMakeRun('[Fotografia: ' + (capTxt || 'sense vista prèvia') + ']', { italic: true, color: '5B645E', sz: 17 }), { align: 'center', before: 60, after: 50 });
+              }
+              if (capTxt) {
+                cellInner += docxMakePara(docxMakeRun(capTxt, { bold: true, color: '48524C', sz: 17 }), { align: 'center', before: 20, after: 40 });
+              }
+              cellsXml += docxMakeCell(cellInner, { w: colWidths[f], fill: 'FAF7EC', padV: 80, padH: 85, vAlign: 'center' });
+            }
+            out += docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cellsXml + '</w:tr>', colWidths, { borderColor: 'D4CEB8', innerColor: 'D4CEB8' });
+            out += docxMakePara('', { before: 0, after: 70 });
+          }
+          return out;
+        }
+
+        async function convertChartsGridEl(gridEl) {
+          var cards = Array.prototype.slice.call(gridEl.querySelectorAll('.mem-chart-card'));
+          if (!cards.length) return '';
+          var n = Math.min(2, cards.length);
+          var colW = Math.floor(contentW / n);
+          var colWidths = (n === 2) ? [colW, contentW - colW] : [contentW];
+          var maxWcm = (contentCm / n) - 0.8;
+          var cellsXml = '';
+          for (var i = 0; i < cards.length; i++) {
+            var card = cards[i];
+            var h4 = card.querySelector('h4');
+            var svg = card.querySelector('svg');
+            var titleTxt = h4 ? String(h4.textContent || '').trim() : '';
+            var inner = '';
+            if (titleTxt) {
+              inner += docxMakePara(docxMakeRun(titleTxt, { bold: true, color: '123221', sz: 19 }), { align: 'center', before: 30, after: 60, keepNext: true });
+            }
+            var pngObj = svg ? await docxSvgToPng(svg, 2) : null;
+            if (pngObj) {
+              var reg = registerMedia(pngObj);
+              if (reg) {
+                var fit = fitBoxCm(reg.w, reg.h, maxWcm, 7.2);
+                inner += docxMakePara(docxMakeImageDrawing(reg.rId, docPrSeq++, fit.w, fit.h, titleTxt), { align: 'center', before: 20, after: 30 });
+              }
+            }
+            cellsXml += docxMakeCell(inner, { w: colWidths[i % n], fill: 'FAF7EC', padV: 90, padH: 85, vAlign: 'top' });
+          }
+          return docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cellsXml + '</w:tr>', colWidths, { borderColor: 'D4CEB8', innerColor: 'D4CEB8' })
+            + docxMakePara('', { before: 0, after: 90 });
+        }
+
+        async function convertElement(el) {
+          if (!el || el.nodeType !== 1) return;
+          var tag = el.tagName.toUpperCase();
+          var cls = el.classList;
+
+          if (el.id === 'memLeafletMap') return; // El mapa interactiu es substitueix pel mapa estàtic PNG
+
+          if (cls.contains('mem-cover')) {
+            var instTxt = '';
+            var ih = el.querySelector('.mem-inst-header');
+            if (ih) instTxt = String(ih.textContent || '').trim();
+            bodyXml.push(docxMakePara(docxMakeRun('AGRUPACIÓ DE DEFENSA FORESTAL · SABADELL 247   ·   MEMÒRIA ' + y, { bold: true, color: '1C4D32', sz: 18 }), { align: 'center', bdrBottom: '1C4D32', before: 0, after: 380 }));
+
+            var logoImg = el.querySelector('img');
+            if (logoImg) {
+              var regL = await registerImageUrl(logoImg.getAttribute('src') || 'logo.png', logoImg);
+              if (regL) {
+                var fitL = fitBoxCm(regL.w, regL.h, 4.0, 4.0);
+                bodyXml.push(docxMakePara(docxMakeImageDrawing(regL.rId, docPrSeq++, fitL.w, fitL.h, 'Escut ADF Sabadell 247'), { align: 'center', before: 240, after: 220 }));
+              }
+            }
+            bodyXml.push(docxMakePara(docxMakeRun('A.D. FORESTAL SABADELL · NÚM. 247', { bold: true, color: '1C4D32', sz: 22 }), { align: 'center', before: 60, after: 120 }));
+            bodyXml.push(docxMakePara(docxMakeRun('MEMÒRIA D\'ACTIVITAT ' + y, { bold: true, color: '123221', sz: 48 }), { align: 'center', before: 60, after: 360 }));
+
+            var sfBox = el.querySelector('.mem-sfadf-box');
+            if (sfBox) {
+              var sfP = sfBox.querySelector('p');
+              var sfDiv = sfBox.querySelector('div');
+              var sfInner = '';
+              if (sfP) sfInner += docxMakePara(docxMakeRun(sfP.textContent.trim(), { bold: true, color: '1A1E1B', sz: 20 }), { align: 'center', before: 60, after: 120, line: 276 });
+              if (sfDiv) sfInner += docxMakePara(docxMakeRun(sfDiv.textContent.trim(), { bold: true, color: '123221', sz: 21 }), { align: 'center', before: 40, after: 60 });
+              var sfCell = docxMakeCell(sfInner, { w: contentW, fill: 'FAF7EC', padV: 220, padH: 260 });
+              bodyXml.push(docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + sfCell + '</w:tr>', [contentW], { borderColor: '1C4D32', outerSz: 12 }));
+            }
+            if (lastMemoriaData && lastMemoriaData.generatedAt) {
+              bodyXml.push(docxMakePara(docxMakeRun('Generat automàticament el ' + lastMemoriaData.generatedAt, { italic: true, color: '5B645E', sz: 18 }), { align: 'center', before: 240, after: 0 }));
+            }
+            bodyXml.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+            return;
+          }
+
+          if (cls.contains('mem-backcover')) {
+            bodyXml.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+            var backImg = el.querySelector('img');
+            if (backImg) {
+              var regB = await registerImageUrl(backImg.getAttribute('src') || 'logo.png', backImg);
+              if (regB) {
+                var fitB = fitBoxCm(regB.w, regB.h, 5.4, 5.4);
+                bodyXml.push(docxMakePara(docxMakeImageDrawing(regB.rId, docPrSeq++, fitB.w, fitB.h, 'Escut ADF Sabadell 247'), { align: 'center', before: 1400, after: 300 }));
+              }
+            }
+            bodyXml.push(docxMakePara(docxMakeRun('A.D. FORESTAL SABADELL 247', { bold: true, color: '123221', sz: 34 }), { align: 'center', before: 120, after: 120 }));
+            bodyXml.push(docxMakePara(docxMakeRun('adfsabadell@hotmail.com  ·  @adfsabadell  ·  Memòria d\'Activitat ' + y, { bold: true, color: '5B645E', sz: 21 }), { align: 'center', before: 40, after: 0 }));
+            return;
+          }
+
+          if (cls.contains('mem-sec') || cls.contains('mem-keep')) {
+            var kids = Array.prototype.slice.call(el.children);
+            for (var i = 0; i < kids.length; i++) {
+              await convertElement(kids[i]);
+            }
+            return;
+          }
+
+          if (tag === 'H2') {
+            bodyXml.push(docxMakePara(docxMakeRun(el.textContent.trim(), { bold: true, color: '123221', sz: 28 }), {
+              style: 'Heading1', keepNext: true, bdrLeft: 'F2C418', before: 240, after: 110
+            }));
+            return;
+          }
+
+          if (tag === 'H3') {
+            bodyXml.push(docxMakePara(docxMakeRun(el.textContent.trim(), { bold: true, color: '1C4D32', sz: 23 }), {
+              style: 'Heading2', keepNext: true, before: 180, after: 80
+            }));
+            return;
+          }
+
+          if (tag === 'P') {
+            var isMutedItalic = (el.style && el.style.fontStyle === 'italic');
+            var runsP = docxExtractRuns(el, {
+              italic: isMutedItalic,
+              color: isMutedItalic ? '5B645E' : '1A1E1B',
+              sz: 20
+            });
+            if (runsP) bodyXml.push(docxMakePara(runsP, { before: 40, after: 90, line: 276 }));
+            return;
+          }
+
+          if (tag === 'UL' || tag === 'OL') {
+            var isAlpha = (tag === 'OL' && String(el.getAttribute('type') || '').toLowerCase() === 'a');
+            var items = Array.prototype.slice.call(el.children).filter(function(c) { return c.tagName === 'LI'; });
+            for (var liIdx = 0; liIdx < items.length; liIdx++) {
+              var prefix = (tag === 'UL')
+                ? '•  '
+                : (isAlpha ? (String.fromCharCode(97 + liIdx) + ')  ') : ((liIdx + 1) + '.  '));
+              var liRuns = docxMakeRun(prefix, { bold: true, color: '1C4D32', sz: 20 }) + docxExtractRuns(items[liIdx], { color: '1A1E1B', sz: 20 });
+              bodyXml.push(docxMakePara(liRuns, { indLeft: 420, hanging: 240, before: 20, after: 65, line: 268 }));
+            }
+            return;
+          }
+
+          if (cls.contains('mem-hierarchy')) {
+            var boxes = Array.prototype.slice.call(el.querySelectorAll('.mem-hier-box'));
+            var boxW = Math.min(contentW, 7400);
+            for (var hIdx = 0; hIdx < boxes.length; hIdx++) {
+              var cXml = docxMakeCell(docxMakePara(docxMakeRun(boxes[hIdx].textContent.trim(), { bold: true, color: '123221', sz: 19 }), { align: 'center', before: 40, after: 40 }), { w: boxW, fill: 'FAF7EC', padV: 90, padH: 140 });
+              bodyXml.push(docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cXml + '</w:tr>', [boxW], { borderColor: '1C4D32', outerSz: 10, align: 'center' }));
+              if (hIdx < boxes.length - 1) {
+                bodyXml.push(docxMakePara(docxMakeRun('↓', { bold: true, color: '1C4D32', sz: 24 }), { align: 'center', before: 15, after: 15 }));
+              }
+            }
+            bodyXml.push(docxMakePara('', { before: 0, after: 60 }));
+            return;
+          }
+
+          if (cls.contains('mem-org-box')) {
+            var orgKids = Array.prototype.slice.call(el.children);
+            for (var oi = 0; oi < orgKids.length; oi++) {
+              var ok = orgKids[oi];
+              var nodes = ok.classList.contains('mem-org-row')
+                ? Array.prototype.slice.call(ok.querySelectorAll('.mem-org-node'))
+                : (ok.classList.contains('mem-org-node') ? [ok] : []);
+              if (!nodes.length) continue;
+              var nCol = nodes.length;
+              var cwOrg = Math.floor(contentW / nCol);
+              var widthsOrg = [];
+              for (var wk = 0; wk < nCol; wk++) widthsOrg.push(wk === nCol - 1 ? (contentW - cwOrg * (nCol - 1)) : cwOrg);
+              var cellsOrg = '';
+              for (var ni = 0; ni < nodes.length; ni++) {
+                var isTopJunta = (nodes[ni].style && nodes[ni].style.background && nodes[ni].style.background.indexOf('123221') !== -1);
+                var nRuns = docxExtractRuns(nodes[ni], { bold: true, color: isTopJunta ? 'F2C418' : '123221', sz: nCol >= 5 ? 16 : 19 });
+                cellsOrg += docxMakeCell(docxMakePara(nRuns, { align: 'center', before: 30, after: 30 }), {
+                  w: widthsOrg[ni], fill: isTopJunta ? '123221' : 'FAF7EC', padV: 85, padH: 60, vAlign: 'center'
+                });
+              }
+              bodyXml.push(docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cellsOrg + '</w:tr>', widthsOrg, { borderColor: '1C4D32', innerColor: '1C4D32' }));
+              bodyXml.push(docxMakePara('', { before: 0, after: 55 }));
+            }
+            return;
+          }
+
+          if (cls.contains('mem-sectors-grid')) {
+            var sCards = Array.prototype.slice.call(el.querySelectorAll('.mem-sector-card'));
+            if (sCards.length) {
+              var sw = Math.floor(contentW / sCards.length);
+              var sWidths = [];
+              for (var si = 0; si < sCards.length; si++) sWidths.push(si === sCards.length - 1 ? (contentW - sw * (sCards.length - 1)) : sw);
+              var sCells = sCards.map(function(sc, idx) {
+                var sRuns = docxExtractRuns(sc, { color: '1A1E1B', sz: 18 });
+                var topBdr = '<w:top w:val="single" w:sz="18" w:space="0" w:color="1C4D32"/>';
+                return docxMakeCell(docxMakePara(sRuns, { before: 30, after: 30, line: 250 }), { w: sWidths[idx], fill: 'FAF7EC', borders: topBdr, padV: 100, padH: 100, vAlign: 'top' });
+              }).join('');
+              bodyXml.push(docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + sCells + '</w:tr>', sWidths, { borderColor: 'D4CEB8', innerColor: 'D4CEB8' }));
+              bodyXml.push(docxMakePara('', { before: 0, after: 80 }));
+            }
+            return;
+          }
+
+          if (cls.contains('mem-kpi-grid')) {
+            var kCards = Array.prototype.slice.call(el.querySelectorAll('.mem-kpi'));
+            if (kCards.length) {
+              var kw = Math.floor(contentW / kCards.length);
+              var kWidths = [];
+              for (var ki = 0; ki < kCards.length; ki++) kWidths.push(ki === kCards.length - 1 ? (contentW - kw * (kCards.length - 1)) : kw);
+              var kCells = kCards.map(function(kc, idx) {
+                var st = kc.querySelector('strong');
+                var sp = kc.querySelector('span');
+                var sm = kc.querySelector('small');
+                var inn = '';
+                if (st) inn += docxMakePara(docxMakeRun(st.textContent.trim(), { bold: true, color: 'F2C418', sz: 28 }), { align: 'center', before: 30, after: 25 });
+                if (sp) inn += docxMakePara(docxMakeRun(sp.textContent.trim(), { bold: true, color: 'FAF7EC', sz: 17 }), { align: 'center', before: 10, after: 20 });
+                if (sm) inn += docxMakePara(docxMakeRun(sm.textContent.trim(), { color: 'B8C9BF', sz: 15 }), { align: 'center', before: 10, after: 20 });
+                var botBdr = '<w:bottom w:val="single" w:sz="24" w:space="0" w:color="F2C418"/>';
+                return docxMakeCell(inn, { w: kWidths[idx], fill: '123221', borders: botBdr, padV: 110, padH: 70, vAlign: 'center' });
+              }).join('');
+              bodyXml.push(docxMakeTable('<w:tr><w:trPr><w:cantSplit/></w:trPr>' + kCells + '</w:tr>', kWidths, { borderColor: '1C4D32', innerColor: 'FAF7EC' }));
+              bodyXml.push(docxMakePara('', { before: 0, after: 90 }));
+            }
+            return;
+          }
+
+          if (cls.contains('mem-table-wrap')) {
+            var tblIn = el.querySelector('table');
+            if (tblIn) bodyXml.push(await convertTableEl(tblIn));
+            return;
+          }
+
+          if (tag === 'TABLE') {
+            bodyXml.push(await convertTableEl(el));
+            return;
+          }
+
+          if (cls.contains('mem-print-map')) {
+            var mapPng = await docxRenderStaticMapPng(el);
+            if (mapPng) {
+              var regM = registerMedia(mapPng);
+              if (regM) {
+                var fitM = fitBoxCm(regM.w, regM.h, contentCm, isLand ? 10.5 : 8.8);
+                bodyXml.push(docxMakePara(docxMakeImageDrawing(regM.rId, docPrSeq++, fitM.w, fitM.h, 'Mapa intervencions ' + y), { align: 'center', before: 60, after: 110 }));
+              }
+            }
+            return;
+          }
+
+          if (cls.contains('mem-charts-grid')) {
+            bodyXml.push(await convertChartsGridEl(el));
+            return;
+          }
+
+          if (cls.contains('mem-gallery-rows')) {
+            bodyXml.push(await convertPhotoRowsEl(el));
+            return;
+          }
+
+          // Fallback genèric per contenidors div
+          if (el.children && el.children.length) {
+            var subKids = Array.prototype.slice.call(el.children);
+            for (var sk = 0; sk < subKids.length; sk++) {
+              await convertElement(subKids[sk]);
+            }
+          } else {
+            var tFallback = String(el.textContent || '').trim();
+            if (tFallback) bodyXml.push(docxMakePara(docxMakeRun(tFallback, { sz: 20 }), { before: 30, after: 70 }));
+          }
+        }
+
+        // Recórrer totes les seccions de la Memòria renderitzada
+        var topSections = Array.prototype.slice.call(docEl.children);
+        for (var sIdx = 0; sIdx < topSections.length; sIdx++) {
+          await convertElement(topSections[sIdx]);
+        }
+
+        // Muntar els XMLs oficials OOXML (.docx)
+        var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          + '<Default Extension="xml" ContentType="application/xml"/>'
+          + '<Default Extension="png" ContentType="image/png"/>'
+          + '<Default Extension="jpg" ContentType="image/jpeg"/>'
+          + '<Default Extension="jpeg" ContentType="image/jpeg"/>'
+          + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+          + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+          + '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>'
+          + '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+          + '</Types>';
+
+        var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+          + '</Relationships>';
+
+        var docRelsItems = ''
+          + '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+          + '<Relationship Id="rIdHdr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>'
+          + '<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>';
+        for (var mi = 0; mi < mediaList.length; mi++) {
+          docRelsItems += '<Relationship Id="' + mediaList[mi].rId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + mediaList[mi].target + '"/>';
+        }
+        var docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+          + docRelsItems + '</Relationships>';
+
+        var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+          + '<w:docDefaults><w:rPrDefault><w:rPr>'
+          + '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'
+          + '<w:color w:val="1A1E1B"/><w:sz w:val="20"/><w:szCs w:val="20"/>'
+          + '</w:rPr></w:rPrDefault></w:docDefaults>'
+          + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
+          + '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>'
+          + '<w:pPr><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr>'
+          + '<w:rPr><w:b/><w:color w:val="123221"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>'
+          + '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>'
+          + '<w:pPr><w:keepNext/><w:outlineLvl w:val="1"/></w:pPr>'
+          + '<w:rPr><w:b/><w:color w:val="1C4D32"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr></w:style>'
+          + '</w:styles>';
+
+        var hdrXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+          + docxMakePara(
+              docxMakeRun('AGRUPACIÓ DE DEFENSA FORESTAL · SABADELL 247   ·   MEMÒRIA D\'ACTIVITAT ' + y, { bold: true, color: '1C4D32', sz: 16 }),
+              { align: 'right', bdrBottom: '1C4D32', before: 0, after: 40 }
+            )
+          + '</w:hdr>';
+
+        var ftrXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+          + '<w:p><w:pPr><w:jc w:val="right"/></w:pPr>'
+          + docxMakeRun('ADF Sabadell 247 · L247 · Pàgina ', { color: '5B645E', sz: 16 })
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>'
+          + '<w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:t>1</w:t></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>'
+          + docxMakeRun(' de ', { color: '5B645E', sz: 16 })
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>'
+          + '<w:r><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:t>1</w:t></w:r>'
+          + '<w:r><w:rPr><w:color w:val="5B645E"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>'
+          + '</w:p></w:ftr>';
+
+        var sectPrXml = '<w:sectPr>'
+          + '<w:headerReference w:type="default" r:id="rIdHdr1"/>'
+          + '<w:footerReference w:type="default" r:id="rIdFtr1"/>'
+          + '<w:pgSz w:w="' + pageW + '" w:h="' + pageH + '"' + (isLand ? ' w:orient="landscape"' : '') + '/>'
+          + '<w:pgMar w:top="' + marT + '" w:right="' + marR + '" w:bottom="' + marB + '" w:left="' + marL + '" w:header="567" w:footer="567" w:gutter="0"/>'
+          + '<w:titlePg/>'
+          + '</w:sectPr>';
+
+        var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          + '<w:document'
+          + ' xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+          + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+          + ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+          + ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+          + ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+          + '<w:body>' + bodyXml.join('') + sectPrXml + '</w:body></w:document>';
+
+        var zipEntries = [
+          { name: '[Content_Types].xml', data: docxUtf8Bytes(contentTypesXml) },
+          { name: '_rels/.rels', data: docxUtf8Bytes(rootRelsXml) },
+          { name: 'word/_rels/document.xml.rels', data: docxUtf8Bytes(docRelsXml) },
+          { name: 'word/styles.xml', data: docxUtf8Bytes(stylesXml) },
+          { name: 'word/header1.xml', data: docxUtf8Bytes(hdrXml) },
+          { name: 'word/footer1.xml', data: docxUtf8Bytes(ftrXml) },
+          { name: 'word/document.xml', data: docxUtf8Bytes(documentXml) }
+        ];
+        for (var mj = 0; mj < mediaList.length; mj++) {
+          zipEntries.push({ name: mediaList[mj].path, data: mediaList[mj].bytes });
+        }
+
+        var blob = docxBuildZipBlob(zipEntries, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+        var fname = 'Memoria_Activitat_' + y + '_ADF_Sabadell_247.docx';
+        var dlUrl = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function() {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          try { URL.revokeObjectURL(dlUrl); } catch (e) {}
+        }, 1200);
+      } catch (err) {
+        alert('Error generant el fitxer Word (.docx): ' + (err.message || err));
+      } finally {
+        setBtnBusy('btnPrintMemPdf', false, null, 'Descarregar Word (.docx)');
+      }
     }
 
     function copyMemoriaExecSummary() {
