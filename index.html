@@ -4337,7 +4337,8 @@
         <button type="button" id="xtTabBomba" class="subtab-btn" onclick="showXuletaTab('bomba')">Bomba, hidrant i fuel</button>
         <button type="button" id="xtTabAuxilis" class="subtab-btn" onclick="showXuletaTab('auxilis')">Primers auxilis</button>
         <button type="button" id="xtTabTels" class="subtab-btn" onclick="showXuletaTab('tels')">Telèfons</button>
-        <button type="button" id="xtTabDriveOp" class="subtab-btn" onclick="showXuletaTab('driveop')">Arxius Drive</button>
+        <button type="button" id="xtTabDriveOp" class="subtab-btn" onclick="showXuletaTab('driveop')">Info Operativa</button>
+        <button type="button" id="xtTabDriveForm" class="subtab-btn" onclick="showXuletaTab('driveform')">Formació Oberta</button>
       </div>
 
       <!-- SUBTAB 1: RÀDIO, CANALS, INDICATIUS I ALFABET -->
@@ -4808,6 +4809,25 @@
           <input type="text" id="inpDriveSearch_operativa" placeholder="Filtrar arxius d'Informació Operativa..." oninput="filterDriveLibrary('operativa', this.value)" autocomplete="off" />
         </div>
         <div id="driveTree_operativa"><p class="sub">Carregant arxius des de Google Drive...</p></div>
+      </div>
+
+      <!-- SUBTAB 9: FORMACIÓ OBERTA (CARPETA DRIVE EN DIRECTE) -->
+      <div id="xtPanel_driveform" class="xt-panel hidden">
+        <div class="drive-bar">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--green);">Formació Oberta · Google Drive</div>
+            <div id="driveMeta_formacio_man" class="drive-bar-meta">Sincronització automàtica amb Drive...</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnRefreshDrive_formacio_man" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:12px;" onclick="loadDriveLibrary('formacio', true)">Actualitzar ara</button>
+            <a id="driveExtLink_formacio_man" class="btn btn-outline btn-sm hidden" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="#" target="_blank" rel="noopener noreferrer">Carpeta Drive ↗</a>
+          </div>
+        </div>
+        <div class="search-box" style="margin-bottom:10px;">
+          <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="inpDriveSearch_formacio_man" placeholder="Cercar manuals, vídeos, eines, hidrants, PVI..." oninput="filterDriveLibrary('formacio', this.value)" autocomplete="off" />
+        </div>
+        <div id="driveTree_formacio_man"><p class="sub">Carregant arxius des de Google Drive...</p></div>
       </div>
     </div>
   </main>
@@ -6738,6 +6758,7 @@
       } else if (tab === 'xuleta') {
         showOnly('viewCheatsheet');
         if (activeManualTab === 'driveop') loadDriveLibrary('operativa', false);
+        if (activeManualTab === 'driveform') loadDriveLibrary('formacio', false);
       } else if (tab === 'cabina') {
         showOnly('viewCabina');
         initCabinaOnce();
@@ -6763,7 +6784,8 @@
         bomba: 'xtTabBomba',
         auxilis: 'xtTabAuxilis',
         tels: 'xtTabTels',
-        driveop: 'xtTabDriveOp'
+        driveop: 'xtTabDriveOp',
+        driveform: 'xtTabDriveForm'
       };
       Object.keys(map).forEach(function(k) {
         if ($(map[k])) $(map[k]).classList.toggle('active', k === name);
@@ -6771,6 +6793,7 @@
       });
       if (name === 'flota') loadFleetStatus(false);
       if (name === 'driveop') loadDriveLibrary('operativa', false);
+      if (name === 'driveform') loadDriveLibrary('formacio', false);
     }
 
     var activeFormacionsTab = 'temari';
@@ -6896,57 +6919,87 @@
       return out;
     }
 
+    function getDriveUiSlots(section) {
+      if (section === 'operativa') {
+        return [{
+          tree: 'driveTree_operativa',
+          meta: 'driveMeta_operativa',
+          ext: 'driveExtLink_operativa',
+          btn: 'btnRefreshDrive_operativa',
+          inp: 'inpDriveSearch_operativa'
+        }];
+      }
+      return [
+        {
+          tree: 'driveTree_formacio',
+          meta: 'driveMeta_formacio',
+          ext: 'driveExtLink_formacio',
+          btn: 'btnRefreshDrive_formacio',
+          inp: 'inpDriveSearch_formacio'
+        },
+        {
+          tree: 'driveTree_formacio_man',
+          meta: 'driveMeta_formacio_man',
+          ext: 'driveExtLink_formacio_man',
+          btn: 'btnRefreshDrive_formacio_man',
+          inp: 'inpDriveSearch_formacio_man'
+        }
+      ];
+    }
+
     function renderDriveLibrary(section) {
       var data = driveLibCache[section];
-      var treeEl = $('driveTree_' + section);
-      var metaEl = $('driveMeta_' + section);
-      var extEl = $('driveExtLink_' + section);
-      if (!treeEl) return;
+      var slots = getDriveUiSlots(section);
+      var qNorm = normalizeText(driveLibQueries[section] || '').trim();
+      var htmlOut = '';
+      var metaText = '';
 
       if (!data) {
-        treeEl.innerHTML = '<p class="sub">Carregant arxius des de Google Drive...</p>';
-        return;
-      }
-
-      if (extEl && data.folderUrl) {
-        extEl.href = data.folderUrl;
-        extEl.classList.remove('hidden');
-      }
-
-      if (data.errorMsg) {
-        if (metaEl) metaEl.textContent = 'Cal revisar permisos de la carpeta a Drive';
-        treeEl.innerHTML = '<div class="err-msg">' + escapeHtml(data.errorMsg) + '</div>';
-        return;
-      }
-
-      if (metaEl) {
+        htmlOut = '<p class="sub">Carregant arxius des de Google Drive...</p>';
+      } else if (data.errorMsg) {
+        metaText = 'Cal revisar permisos de la carpeta a Drive';
+        htmlOut = '<div class="err-msg">' + escapeHtml(data.errorMsg) + '</div>';
+      } else {
         var fTxt = (data.totalFiles || 0) + ' arxius' + (data.totalFolders ? (' · ' + data.totalFolders + ' carpetes') : '');
-        metaEl.textContent = fTxt + (data.syncedAt ? (' · Sincronitzat: ' + data.syncedAt) : '');
+        metaText = fTxt + (data.syncedAt ? (' · Sincronitzat: ' + data.syncedAt) : '');
+        var viewTree = qNorm ? filterDriveNode(data.tree, qNorm) : data.tree;
+        var matchedCount = countDriveTreeFiles(viewTree);
+        if (!matchedCount && (!viewTree || !(viewTree.folders && viewTree.folders.length))) {
+          htmlOut = qNorm
+            ? ('<p class="sub">Cap arxiu trobat per «' + escapeHtml(driveLibQueries[section].trim()) + '».</p>')
+            : '<p class="sub">Encara no hi ha arxius dins aquesta carpeta de Google Drive.</p>';
+        } else {
+          htmlOut = renderDriveFolderNodeHtml(viewTree, true, !!qNorm);
+        }
       }
 
-      var qNorm = normalizeText(driveLibQueries[section] || '').trim();
-      var viewTree = qNorm ? filterDriveNode(data.tree, qNorm) : data.tree;
-      var matchedCount = countDriveTreeFiles(viewTree);
-
-      if (!matchedCount && (!viewTree || !(viewTree.folders && viewTree.folders.length))) {
-        treeEl.innerHTML = qNorm
-          ? ('<p class="sub">Cap arxiu trobat per «' + escapeHtml(driveLibQueries[section].trim()) + '».</p>')
-          : '<p class="sub">Encara no hi ha arxius dins aquesta carpeta de Google Drive.</p>';
-        return;
-      }
-
-      treeEl.innerHTML = renderDriveFolderNodeHtml(viewTree, true, !!qNorm);
+      slots.forEach(function(sl) {
+        var treeEl = $(sl.tree);
+        var metaEl = $(sl.meta);
+        var extEl = $(sl.ext);
+        if (extEl && data && data.folderUrl) {
+          extEl.href = data.folderUrl;
+          extEl.classList.remove('hidden');
+        }
+        if (metaEl && metaText) metaEl.textContent = metaText;
+        if (treeEl) treeEl.innerHTML = htmlOut;
+      });
     }
 
     function filterDriveLibrary(section, query) {
-      driveLibQueries[section] = String(query || '');
+      var qStr = String(query || '');
+      driveLibQueries[section] = qStr;
+      getDriveUiSlots(section).forEach(function(sl) {
+        var inp = $(sl.inp);
+        if (inp && inp.value !== qStr) inp.value = qStr;
+      });
       renderDriveLibrary(section);
     }
 
     async function loadDriveLibrary(section, force) {
       var sec = (section === 'operativa') ? 'operativa' : 'formacio';
       var storageKey = 'adf247_drive_lib_' + sec;
-      var btnId = 'btnRefreshDrive_' + sec;
+      var slots = getDriveUiSlots(sec);
 
       // 1. Pintar de seguida la còpia local (0 ms i visible encara que no hi hagi cobertura)
       if (!driveLibCache[sec]) {
@@ -6962,12 +7015,14 @@
       }
 
       if (navigator.onLine === false) {
-        var metaOff = $('driveMeta_' + sec);
-        if (metaOff && driveLibCache[sec]) {
-          metaOff.textContent = 'Mode offline (última còpia: ' + (driveLibCache[sec].syncedAt || 'desada') + ')';
-        } else if ($('driveTree_' + sec) && !driveLibCache[sec]) {
-          $('driveTree_' + sec).innerHTML = '<div class="err-msg">Sense connexió: obre aquesta pestanya amb cobertura un cop per desar l\'índex d\'arxius.</div>';
-        }
+        slots.forEach(function(sl) {
+          var metaOff = $(sl.meta);
+          if (metaOff && driveLibCache[sec]) {
+            metaOff.textContent = 'Mode offline (última còpia: ' + (driveLibCache[sec].syncedAt || 'desada') + ')';
+          } else if ($(sl.tree) && !driveLibCache[sec]) {
+            $(sl.tree).innerHTML = '<div class="err-msg">Sense connexió: obre aquesta pestanya amb cobertura un cop per desar l\'índex d\'arxius.</div>';
+          }
+        });
         return;
       }
 
@@ -6976,7 +7031,7 @@
         return;
       }
 
-      setBtnBusy(btnId, true, 'Sincronitzant...', 'Actualitzar ara');
+      slots.forEach(function(sl) { setBtnBusy(sl.btn, true, 'Sincronitzant...', 'Actualitzar ara'); });
       try {
         var res = await apiGet('getDriveLibrary', { section: sec, force: force ? '1' : '0' });
         if (res && res.ok) {
@@ -6988,11 +7043,15 @@
           renderDriveLibrary(sec);
         }
       } catch (err) {
-        if (!driveLibCache[sec] && $('driveTree_' + sec)) {
-          $('driveTree_' + sec).innerHTML = '<div class="err-msg">No s\'ha pogut sincronitzar Drive: ' + escapeHtml(err.message) + '</div>';
+        if (!driveLibCache[sec]) {
+          slots.forEach(function(sl) {
+            if ($(sl.tree)) {
+              $(sl.tree).innerHTML = '<div class="err-msg">No s\'ha pogut sincronitzar Drive: ' + escapeHtml(err.message) + '</div>';
+            }
+          });
         }
       } finally {
-        setBtnBusy(btnId, false, null, 'Actualitzar ara');
+        slots.forEach(function(sl) { setBtnBusy(sl.btn, false, null, 'Actualitzar ara'); });
       }
     }
 
@@ -7046,7 +7105,7 @@
 
       clearBtn.classList.remove('hidden');
       tabsEl.classList.add('hidden');
-      for (var p = 0; p < panels.length; p++) panels[p].classList.remove('hidden');
+      for (var p = 0; p < panels.length; p++) { var isDrv = (panels[p].id === 'xtPanel_driveop' || panels[p].id === 'xtPanel_driveform'); panels[p].classList.toggle('hidden', isDrv); }
 
       var matches = 0;
       for (var j = 0; j < items.length; j++) {
