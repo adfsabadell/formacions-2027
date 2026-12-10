@@ -4276,9 +4276,9 @@
         <div class="op-block alert-red searchable">
           <h3 style="color:var(--ember);">Rols incompatibles i normes de base</h3>
           <ul style="margin:6px 0 0; padding-left:18px; font-size:13.8px; line-height:1.5;">
-            <li><strong>Conducció:</strong> El conductor NO pot ser responsable de comunicacions.</li>
-            <li><strong>Intervenció:</strong> Responsable de guàrdia NO pot ser punta de llança (excepte dotació de només 2 grocs).</li>
-            <li><strong>Sempre:</strong> Punta de llança i bomba són incompatibles.</li>
+            <li><strong>Conducció:</strong> el conductor NO pot ser responsable de comunicacions.</li>
+            <li><strong>Intervenció:</strong> responsable de guàrdia NO pot ser punta de llança (excepte dotació de només 2 grocs).</li>
+            <li><strong>Sempre:</strong> punta de llança i bomba són incompatibles.</li>
             <li><strong>Prohibit fumar</strong> (o vapejar) dins els vehicles, a la Base i a menys de 500 m de zona forestal en dies de guàrdia o risc (Alfa 2–4).</li>
           </ul>
         </div>
@@ -4302,7 +4302,7 @@
           <ol class="step-list" style="margin-bottom:0;">
             <li>Deixar vehicles repostats, dipòsits d'aigua plens, motobomba i motoserra amb benzina, mànegues enrotllades, eines netes i interior net.</li>
             <li>Emissores apagades, walkies i tablets ben posats carregant.</li>
-            <li>Baixa a <strong>controladf.cat</strong> + Grup d'Intervenció + <a href="https://ja.cat/CampanyaADF247" target="_blank" rel="noopener noreferrer" style="color:var(--green); font-weight:800;">formulari de km de vehicles</a>.</li>
+            <li>Baixa a <strong>controladf.cat</strong> + Control Vallès (C16) + Grup d'Intervenció + <a href="https://ja.cat/CampanyaADF247" target="_blank" rel="noopener noreferrer" style="color:var(--green); font-weight:800;">formulari de km de vehicles</a>.</li>
             <li>Comunicar immediatament qualsevol avaria o desperfecte a Manteniment.</li>
           </ol>
         </div>
@@ -5424,7 +5424,7 @@
         <button type="button" id="roleCardAdmin" class="role-card role-admin" onclick="selectGestioRole('admin')">
           <div>
             <div class="role-card-title">Administració</div>
-            <div class="role-card-desc">Control del Pla Alfa d'avui, estat general de campanya i accés directe a la Memòria Anual (PDF i cens).</div>
+            <div class="role-card-desc">Estat general de campanya, Pla Alfa automàtic, gestió d'usuaris, avisos Push i Memòria Anual (PDF i cens).</div>
           </div>
           <div><span id="roleBadgeAdmin" class="role-badge">PIN Administració</span></div>
         </button>
@@ -5492,21 +5492,15 @@
         </div>
       </div>
 
-      <!-- Control Pla Alfa -->
-      <div class="adm-refresc-bar" style="margin-top:0; flex-direction:column; align-items:stretch;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <div>
-            <div style="font-size:14px; font-weight:900; color:var(--ink);">Pla Alfa d'avui · Sabadell</div>
-            <div id="admPlaAlfaStatus" style="font-size:12px; color:var(--muted); margin-top:2px;">Sense fixar encara per avui</div>
-          </div>
-          <a class="btn btn-outline btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/pla-alfa/" target="_blank" rel="noopener noreferrer">Mapa oficial</a>
+      <!-- Pla Alfa automàtic (Agents Rurals) -->
+      <div class="adm-refresc-bar" style="margin-top:0;">
+        <div>
+          <div style="font-size:14px; font-weight:900; color:var(--ink);">Pla Alfa d'avui · Sabadell <span class="code-tag" style="margin-left:4px; font-size:11px;">Automàtic</span></div>
+          <div id="admPlaAlfaStatus" style="font-size:12px; color:var(--muted); margin-top:2px;">Sincronització automàtica amb Agents Rurals...</div>
         </div>
-        <div class="alfa-btn-row" id="admAlfaBtns">
-          <button type="button" class="alfa-pick-btn a0" onclick="adminUpdatePlaAlfa(0)">Alfa 0</button>
-          <button type="button" class="alfa-pick-btn a1" onclick="adminUpdatePlaAlfa(1)">Alfa 1</button>
-          <button type="button" class="alfa-pick-btn a2" onclick="adminUpdatePlaAlfa(2)">Alfa 2</button>
-          <button type="button" class="alfa-pick-btn a3" onclick="adminUpdatePlaAlfa(3)">Alfa 3</button>
-          <button type="button" class="alfa-pick-btn a4" onclick="adminUpdatePlaAlfa(4)">Alfa 4</button>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" id="btnAdmRefreshAlfa" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="adminRefreshPlaAlfaAuto()">Sincronitzar ara</button>
+          <a class="btn btn-outline btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/pla-alfa/" target="_blank" rel="noopener noreferrer">Mapa oficial</a>
         </div>
       </div>
 
@@ -7291,6 +7285,7 @@
         showOnly('viewPanelAdmin');
         renderAdminDashboard(res.plaAlfa, res.fleet);
         syncNotifTtlUI();
+        if (!res.plaAlfa || !res.plaAlfa.isToday) loadPlaAlfa(true);
         if (!res.fleet) loadFleetStatus(true);
       } else if (role === 'formacions') {
         showOnly('viewAdmin');
@@ -10216,7 +10211,6 @@
       var pill = $('plaAlfaPill');
       var txt = $('plaAlfaText');
       var admSt = $('admPlaAlfaStatus');
-      var admBtns = $('admAlfaBtns');
 
       var lvl = (pa && pa.level !== null && pa.level !== undefined && pa.level !== '') ? Number(pa.level) : null;
       var hasLvl = (lvl !== null && !isNaN(lvl) && lvl >= 0 && lvl <= 4);
@@ -10239,15 +10233,9 @@
       if (admSt) {
         admSt.textContent = hasLvl
           ? ('Actual: Alfa ' + lvl + (isToday ? ' (avui)' : ' (anterior)')
-              + (pa.source ? (' · ' + pa.source) : '')
+              + (pa.source ? (' · ' + pa.source) : ' · Automàtic')
               + (pa.updatedAt ? (' · ' + pa.updatedAt) : ''))
-          : 'Sense fixar encara per avui';
-      }
-      if (admBtns) {
-        var btns = admBtns.querySelectorAll('button');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle('active', hasLvl && i === lvl);
-        }
+          : 'Pendent de sincronització automàtica amb Agents Rurals';
       }
       if (hasLvl && $('intAlfa')) {
         $('intAlfa').value = 'Alfa ' + lvl;
@@ -10334,23 +10322,16 @@
       }
     }
 
-    async function adminUpdatePlaAlfa(lvl) {
-      var aPin = getPinForRole('admin');
-      if (!aPin) return;
-      state.adminPin = aPin;
+    async function adminRefreshPlaAlfaAuto() {
       tapFeedback();
-      if ($('admPlaAlfaStatus')) $('admPlaAlfaStatus').textContent = 'Desant Alfa ' + lvl + '...';
+      setBtnBusy('btnAdmRefreshAlfa', true, 'Sincronitzant...', 'Sincronitzar ara');
+      if ($('admPlaAlfaStatus')) $('admPlaAlfaStatus').textContent = 'Consultant capa oficial d\'Agents Rurals...';
       try {
-        var res = await apiPost('adminSetPlaAlfa', { pin: state.adminPin, level: lvl, note: '' });
-        if (res && res.plaAlfa) {
-          saveAndRenderPlaAlfa(res.plaAlfa, false);
-        }
-      } catch (err) {
-        if ($('admPlaAlfaStatus')) $('admPlaAlfaStatus').textContent = 'Cal actualitzar Code.gs a Apps Script.';
-        alert(err.message || 'No s\'ha pogut actualitzar el Pla Alfa. Assegura\'t d\'haver implementat el Code.gs nou.');
+        await loadPlaAlfa(true);
+      } finally {
+        setBtnBusy('btnAdmRefreshAlfa', false, null, 'Sincronitzar ara');
       }
     }
-
     /* ========================================================================
      * SEMÀFOR FLOTA 360º (AVARIES PERSISTENTS + CADUCITATS + RESOLUCIÓ 1 TOC)
      * ======================================================================== */
