@@ -432,9 +432,97 @@
     .user-chip-btn {
       border-color: var(--yellow) !important;
       color: var(--yellow) !important;
-      max-width: 112px;
+      max-width: 132px;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .user-chip-btn.rank-cap-op {
+      background: #1D6FD8 !important;
+      border-color: #93C5FD !important;
+      color: #FFFFFF !important;
+      font-weight: 800;
+    }
+    .user-chip-btn.rank-cap-colla {
+      background: #C94022 !important;
+      border-color: #FCA5A5 !important;
+      color: #FFFFFF !important;
+      font-weight: 800;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      vertical-align: middle;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .rank-badge.rank-cap-op {
+      background: #1D6FD8;
+      color: #FFFFFF;
+      border: 1px solid #1E40AF;
+    }
+    .rank-badge.rank-cap-colla {
+      background: #C94022;
+      color: #FFFFFF;
+      border: 1px solid #991B1B;
+    }
+    html.dark-mode .rank-badge.rank-cap-op {
+      background: #2563EB;
+      border-color: #60A5FA;
+    }
+    html.dark-mode .rank-badge.rank-cap-colla {
+      background: #DC2626;
+      border-color: #F87171;
+    }
+    .usr-row.is-cap-op {
+      border-left: 5px solid #1D6FD8;
+    }
+    .usr-row.is-cap-colla {
+      border-left: 5px solid #C94022;
+    }
+    .session-pill-info.is-cap-op {
+      background: #E8F1FC;
+      border-color: #1D6FD8;
+      border-left: 5px solid #1D6FD8;
+      color: #154B96;
+    }
+    .session-pill-info.is-cap-colla {
+      background: var(--ember-soft);
+      border-color: #C94022;
+      border-left: 5px solid #C94022;
+      color: #962A13;
+    }
+    html.dark-mode .session-pill-info.is-cap-op {
+      background: #132844;
+      border-color: #3B82F6;
+      color: #BFDBFE;
+    }
+    html.dark-mode .session-pill-info.is-cap-colla {
+      background: #361B15;
+      border-color: #E86242;
+      color: #FECACA;
+    }
+    .op-block.prof-cap-op {
+      border-left: 5px solid #1D6FD8;
+      background: #F0F6FE;
+    }
+    .op-block.prof-cap-colla {
+      border-left: 5px solid #C94022;
+      background: var(--ember-soft);
+    }
+    html.dark-mode .op-block.prof-cap-op {
+      background: #132844;
+      border-left-color: #3B82F6;
+    }
+    html.dark-mode .op-block.prof-cap-colla {
+      background: #361B15;
+      border-left-color: #E86242;
     }
     .notif-item {
       background: var(--paper);
@@ -3553,6 +3641,7 @@
         <div>
           <div class="eyebrow" style="margin-bottom:2px;">Compte personal · ADF Sabadell 247</div>
           <h2 id="profNameTitle" style="margin:0; font-size:19px;">El meu perfil</h2>
+          <div id="profRankSlot" style="margin-top:5px;" class="hidden"></div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closeProfileModal()">Tancar</button>
       </div>
@@ -5606,7 +5695,7 @@
               </div>
               <div>
                 <label class="field-lbl" for="usrIndicatiu">Indicatiu (opcional)</label>
-                <input type="text" id="usrIndicatiu" placeholder="Ex: Sabadell 70" maxlength="32" style="padding:8px 10px; font-size:13.5px;" />
+                <input type="text" id="usrIndicatiu" placeholder="Ex: SBD 10 / SBD 20" maxlength="32" oninput="syncRankFromIndicatiu()" style="padding:8px 10px; font-size:13.5px;" />
               </div>
             </div>
             <div class="two-col">
@@ -5625,6 +5714,12 @@
                 </select>
               </div>
             </div>
+            <label class="field-lbl" for="usrCommandRank">Càrrec operatiu (etiqueta de comandament)</label>
+            <select id="usrCommandRank" style="padding:8px 10px; font-size:13.5px;">
+              <option value="">Cap (Voluntari)</option>
+              <option value="cap_operatiu">Cap Operatiu (Etiqueta blava · SBD 10/11)</option>
+              <option value="cap_colla">Cap de Colla (Etiqueta vermella · SBD 20–60)</option>
+            </select>
             <label class="field-lbl" style="margin-bottom:2px;">Permisos de gestió (a més de Voluntari)</label>
             <div class="role-chk-row">
               <label class="role-chk-pill"><input type="checkbox" id="usrRoleAdmin" /> Administració</label>
@@ -12075,18 +12170,66 @@
       }, 30000);
     }
 
+    function getUserCommandRank(u) {
+      if (!u) return '';
+      var roles = Array.isArray(u.roles) ? u.roles : [];
+      if (roles.indexOf('cap_operatiu') !== -1 || u.rank === 'cap_operatiu') return 'cap_operatiu';
+      if (roles.indexOf('cap_colla') !== -1 || u.rank === 'cap_colla') return 'cap_colla';
+      var ind = String(u.indicatiu || '').trim().toUpperCase();
+      if (/(?:^|\b)(?:SBD|SABADELL)\s*[-]?\s*(10|11)\b/.test(ind)) return 'cap_operatiu';
+      if (/(?:^|\b)(?:SBD|SABADELL)\s*[-]?\s*(20|30|40|50|60)\b/.test(ind)) return 'cap_colla';
+      return '';
+    }
+
+    function getRankLabel(rank) {
+      if (rank === 'cap_operatiu') return 'Cap Operatiu';
+      if (rank === 'cap_colla') return 'Cap de Colla';
+      return '';
+    }
+
+    function renderRankBadgeHtml(rank, extraStyle) {
+      if (rank === 'cap_operatiu') {
+        return '<span class="rank-badge rank-cap-op"' + (extraStyle ? (' style="' + extraStyle + '"') : '') + '>Cap Operatiu</span>';
+      }
+      if (rank === 'cap_colla') {
+        return '<span class="rank-badge rank-cap-colla"' + (extraStyle ? (' style="' + extraStyle + '"') : '') + '>Cap de Colla</span>';
+      }
+      return '';
+    }
+
+    function syncRankFromIndicatiu() {
+      var indEl = $('usrIndicatiu');
+      var rkEl = $('usrCommandRank');
+      if (!indEl || !rkEl) return;
+      var ind = String(indEl.value || '').trim().toUpperCase();
+      if (/(?:^|\b)(?:SBD|SABADELL)\s*[-]?\s*(10|11)\b/.test(ind)) {
+        rkEl.value = 'cap_operatiu';
+      } else if (/(?:^|\b)(?:SBD|SABADELL)\s*[-]?\s*(20|30|40|50|60)\b/.test(ind)) {
+        rkEl.value = 'cap_colla';
+      }
+    }
+
     function applyUserProfileToForms() {
       var u = state.user;
       var chip = $('btnUserProfile');
       var pill = $('quizUserSessionPill');
       if (u) {
         var firstName = String(u.name || u.username || 'Perfil').split(' ')[0];
+        var rank = getUserCommandRank(u);
+        var rankLbl = getRankLabel(rank);
+        var rankBadge = renderRankBadgeHtml(rank, 'margin-left:6px;');
         if (chip) {
+          chip.classList.remove('rank-cap-op', 'rank-cap-colla');
+          if (rank === 'cap_operatiu') chip.classList.add('rank-cap-op');
+          else if (rank === 'cap_colla') chip.classList.add('rank-cap-colla');
           chip.textContent = firstName;
-          chip.title = u.name + ' (' + u.carnet + ')';
+          chip.title = u.name + (rankLbl ? (' · ' + rankLbl) : '') + ' (Carnet ' + u.carnet + ')';
         }
         if (pill) {
-          pill.innerHTML = '<span>Sessió: <strong>' + escapeHtml(u.name) + '</strong> · Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · ' + escapeHtml(u.indicatiu)) : '') + '</span>'
+          pill.classList.remove('is-cap-op', 'is-cap-colla');
+          if (rank === 'cap_operatiu') pill.classList.add('is-cap-op');
+          else if (rank === 'cap_colla') pill.classList.add('is-cap-colla');
+          pill.innerHTML = '<span>Sessió: <strong>' + escapeHtml(u.name) + '</strong>' + rankBadge + ' · Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · ' + escapeHtml(u.indicatiu)) : '') + '</span>'
             + '<button type="button" class="note-dismiss-btn" onclick="openProfileModal()">Perfil</button>';
           pill.classList.remove('hidden');
         }
@@ -12100,11 +12243,15 @@
         if ($('smokeInd') && !$('smokeInd').value) $('smokeInd').value = ind;
         if ($('triMyName') && !$('triMyName').value) $('triMyName').value = ind;
       } else {
-        if (chip && state.accessUnlocked) {
-          chip.textContent = 'Sortir';
-          chip.title = 'Tancar sessió';
+        if (chip) {
+          chip.classList.remove('rank-cap-op', 'rank-cap-colla');
+          if (state.accessUnlocked) {
+            chip.textContent = 'Sortir';
+            chip.title = 'Tancar sessió';
+          }
         }
         if (pill) {
+          pill.classList.remove('is-cap-op', 'is-cap-colla');
           if (isGeneralAccessMode()) {
             pill.innerHTML = '<span><strong>Accés general (Formació)</strong> · Quiz, Lliga, Entrenador i Temari</span>'
               + '<button type="button" class="note-dismiss-btn" onclick="logoutUserAccount()">Inicia sessió</button>';
@@ -12184,11 +12331,29 @@
         return;
       }
       $('profNameTitle').textContent = u.name;
-      var rolesNice = (u.roles || ['voluntari']).map(function(r) {
-        return '<span class="code-tag" style="margin-right:4px;">' + escapeHtml(r) + '</span>';
-      }).join('');
+      var rank = getUserCommandRank(u);
+      var rankSlot = $('profRankSlot');
+      if (rankSlot) {
+        if (rank) {
+          rankSlot.innerHTML = renderRankBadgeHtml(rank) + (u.indicatiu ? (' <span class="code-tag" style="margin-left:4px;">' + escapeHtml(u.indicatiu) + '</span>') : '');
+          rankSlot.classList.remove('hidden');
+        } else {
+          rankSlot.innerHTML = '';
+          rankSlot.classList.add('hidden');
+        }
+      }
+      var rolesNice = (u.roles || ['voluntari'])
+        .filter(function(r) { return r !== 'cap_operatiu' && r !== 'cap_colla'; })
+        .map(function(r) {
+          return '<span class="code-tag" style="margin-right:4px;">' + escapeHtml(r) + '</span>';
+        }).join('');
       var expText = formatExpiryLabel(state.sessionExpiresAt, state.sessionRemember, state.sessionLegacy);
-      $('profDetailsBox').innerHTML = ''
+      var detailsEl = $('profDetailsBox');
+      detailsEl.classList.remove('prof-cap-op', 'prof-cap-colla');
+      if (rank === 'cap_operatiu') detailsEl.classList.add('prof-cap-op');
+      else if (rank === 'cap_colla') detailsEl.classList.add('prof-cap-colla');
+      detailsEl.innerHTML = ''
+        + (rank ? ('<div style="margin-bottom:6px;"><strong>Càrrec operatiu:</strong> ' + renderRankBadgeHtml(rank, 'margin-left:4px;') + '</div>') : '')
         + '<div><strong>Usuari:</strong> ' + escapeHtml(u.username) + ' · <strong>ID:</strong> ' + escapeHtml(u.id) + '</div>'
         + '<div><strong>Carnet ADF:</strong> Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · <strong>Indicatiu:</strong> ' + escapeHtml(u.indicatiu)) : '') + '</div>'
         + '<div style="margin-top:6px;"><strong>Permisos:</strong> ' + rolesNice + '</div>'
@@ -12791,7 +12956,8 @@
             carnet: String(user.carnet || 'verd').toLowerCase(),
             role_admin: roles.indexOf('admin') !== -1 ? '1' : '0',
             role_formacions: roles.indexOf('formacions') !== -1 ? '1' : '0',
-            role_manteniment: roles.indexOf('manteniment') !== -1 ? '1' : '0'
+            role_manteniment: roles.indexOf('manteniment') !== -1 ? '1' : '0',
+            command_rank: getUserCommandRank(user) || 'voluntari'
           });
         } catch (e) {}
       };
@@ -13024,12 +13190,15 @@
         return;
       }
       box.innerHTML = users.map(function(u) {
-        var roleTags = (u.roles || []).filter(function(r) { return r !== 'voluntari'; })
+        var rank = getUserCommandRank(u);
+        var rankTag = renderRankBadgeHtml(rank, 'margin-left:5px;');
+        var roleTags = (u.roles || []).filter(function(r) { return r !== 'voluntari' && r !== 'cap_operatiu' && r !== 'cap_colla'; })
           .map(function(r) { return '<span class="code-tag" style="margin-left:4px;">' + escapeHtml(r) + '</span>'; }).join('');
         var stTag = u.active ? '' : ' <span class="code-tag warn">BAIXA</span>';
-        return '<div class="usr-row' + (u.active ? '' : ' is-inactive') + '">'
+        var rowCls = 'usr-row' + (u.active ? '' : ' is-inactive') + (rank === 'cap_operatiu' ? ' is-cap-op' : (rank === 'cap_colla' ? ' is-cap-colla' : ''));
+        return '<div class="' + rowCls + '">'
           + '<div>'
-          + '<strong>' + escapeHtml(u.name) + '</strong> <span style="color:var(--muted);">(@' + escapeHtml(u.username) + ')</span>' + stTag + roleTags
+          + '<strong>' + escapeHtml(u.name) + '</strong> <span style="color:var(--muted);">(@' + escapeHtml(u.username) + ')</span>' + rankTag + stTag + roleTags
           + '<div style="font-size:11.5px; color:var(--muted);">Carnet ' + escapeHtml(u.carnet) + (u.indicatiu ? (' · ' + escapeHtml(u.indicatiu)) : '') + (u.lastAccess ? (' · Últim accés: ' + escapeHtml(u.lastAccess)) : '') + '</div>'
           + '</div>'
           + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="editAdminUser(\'' + escapeHtml(u.id) + '\')">Editar</button>'
@@ -13049,6 +13218,7 @@
       $('usrName').value = u.name;
       $('usrCarnet').value = u.carnet || 'Verd';
       $('usrIndicatiu').value = u.indicatiu || '';
+      if ($('usrCommandRank')) $('usrCommandRank').value = getUserCommandRank(u);
       $('usrPin').value = '';
       $('usrActive').value = u.active ? 'Sí' : 'No';
       var roles = u.roles || [];
@@ -13066,6 +13236,7 @@
       $('usrName').value = '';
       $('usrCarnet').value = 'Verd';
       $('usrIndicatiu').value = '';
+      if ($('usrCommandRank')) $('usrCommandRank').value = '';
       $('usrPin').value = '';
       $('usrActive').value = 'Sí';
       $('usrRoleAdmin').checked = false;
@@ -13079,7 +13250,9 @@
       if (!pin) return;
       var msg = $('admUserSaveMsg');
       msg.classList.add('hidden');
+      var rank = $('usrCommandRank') ? $('usrCommandRank').value : '';
       var roles = ['voluntari'];
+      if (rank === 'cap_operatiu' || rank === 'cap_colla') roles.push(rank);
       if ($('usrRoleAdmin').checked) roles.push('admin');
       if ($('usrRoleForm').checked) roles.push('formacions');
       if ($('usrRoleMant').checked) roles.push('manteniment');
@@ -13091,6 +13264,7 @@
         name: $('usrName').value.trim(),
         carnet: $('usrCarnet').value,
         indicatiu: $('usrIndicatiu').value.trim(),
+        rank: rank,
         newPassword: $('usrPin').value.trim(),
         newPin: $('usrPin').value.trim(),
         active: $('usrActive').value === 'Sí',
