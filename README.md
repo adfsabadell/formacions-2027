@@ -1,4 +1,4 @@
-# ADF Sabadell 247 · App Operativa (v16.13)
+# ADF Sabadell 247 · App Operativa (v16.16)
 
 Aplicació web progressiva (**PWA**) d'ús intern per al voluntariat de l'**Agrupació de Defensa Forestal de Sabadell (L247)**. Combina eines operatives de campanya **100% funcionals sense cobertura (offline)** amb gestió en temps real connectada a **Google Sheets / Drive** i notificacions **Push (OneSignal)**.
 
@@ -8,29 +8,34 @@ Aplicació web progressiva (**PWA**) d'ús intern per al voluntariat de l'**Agru
 
 ### 1. Accés, Rols, Càrrecs i Seguretat
 * **Inici de sessió individual:** accés amb usuari i contrasenya (xifrada amb `SHA-256` a Google Apps Script). Respecta exactament les majúscules i minúscules en desar el nom d'usuari (p. ex. `247/GI/105`), mentre que el login i el control de duplicats funcionen sense distinció de majúscules. Inclou caducitat automàtica per inactivitat (45 min) o temps màxim (8 h).
-* **Etiquetes de càrrec operatiu:** identificació visual automàtica (per càrrec assignat o indicatiu) per a **Caps Operatius** en **blau** (`SBD 10/11`) i **Caps de Colla** en **vermell** (`SBD 20–60`), reflectida a la barra superior, a la targeta de sessió, al perfil de l'usuari i al llistat de gestió d'usuaris.
-* **Accés general amb codi (Formació):** entrada ràpida amb el codi general (`ACCESS_PIN`) limitada exclusivament a **Quiz, Lliga, Entrenador i Temari / Formació Oberta**, mantenint protegida tota l'operativa interna (Manual, Arxius Operatius, Flota, GPS, Memòria, Notificacions i Gestió).
+* **Etiquetatge visual per càrrec i carnet:**
+  * **Caps Operatius** en **blau** (`SBD 10/11`) i **Caps de Colla** en **vermell** (`SBD 20–60`).
+  * **Voluntaris (sense càrrec de cap):** identificats automàticament pel color del seu carnet — **Carnet Groc en groc** i **Carnet Verd en verd** — a la barra superior, al bàner de sessió del Quiz, al modal de perfil i al llistat de gestió d'usuaris.
+* **Carnet bloquejat per a usuaris registrats:** en iniciar sessió amb compte personal, el selector de Carnet Verd / Groc queda fixat automàticament al carnet assignat al perfil (sense possibilitat de modificar-lo manualment). En l'accés general amb codi de formació continua obert per escollir-lo abans del Quiz.
+* **Accés general amb codi (Formació):** entrada ràpida amb el codi general (`ACCESS_PIN`) limitada exclusivament a **Quiz, Lliga, Entrenador i Temari / Formació Oberta**, mantenint protegida tota l'operativa interna (Manual, Info Operativa, Flota, GPS, Memòria, Notificacions i Gestió).
 * **Control per rols:**
-  * **Voluntari:** accés operatiu complet (Quiz, Lliga, Manual + Arxius Drive d'Informació Operativa, Cabina/Flota/Triangulació, pujada de fotos a Memòria, Temari + Formació Oberta de Drive i botó 112).
+  * **Voluntari:** accés operatiu complet (Quiz, Lliga, Manual amb *Info Operativa* i *Formació Oberta* de Drive, Cabina/Flota/Triangulació, pujada de fotos a Memòria, Temari i botó 112).
   * **Formacions:** projector i sala de Quiz en directe (QR, podi animat, sons, resum WhatsApp), bloqueig/desbloqueig del Mode Refresc i radar de punts fluixos.
   * **Manteniment:** panell **Flota 360º** amb semàfor de vehicles, gestió i tancament d'avaries obertes, edició de caducitats (**ITV i extintors**) i històric de check-lists.
-  * **Administració:** supervisió del **Pla Alfa automàtic** (amb botó de sincronització directa amb Agents Rurals), gestió d'usuaris (altes, baixes, carnets, càrrec operatiu i rols), enviament i neteja de notificacions Push/in-app, caducitat automàtica d'avisos, registre d'incendis/guàrdies i generació oficial de la **Memòria Anual editable en Word (`.docx`)**.
-* **Configuració recomanada (PWA + Push):** assistent inicial suau per instal·lar l'app a la pantalla d'inici i activar OneSignal, amb opció de continuar al navegador i avís de privacitat (RGPD) integrat.
+  * **Administració:** supervisió del **Pla Alfa automàtic** (amb sincronització directa amb Agents Rurals), gestió d'usuaris (altes, baixes, carnets, càrrec operatiu i rols), enviament i neteja de notificacions Push/in-app, caducitat automàtica d'avisos, registre d'incendis/guàrdies i generació oficial de la **Memòria Anual editable en Word (`.docx`)**.
+* **Assistent inicial d'instal·lació (només el primer cop):** pantalla recomanada per instal·lar la PWA i activar OneSignal. Un cop es prem *Continuar al navegador*, la preferència queda desada permanentment (`localStorage`) perquè no torni a mostrar-se en futures visites. Inclou avís de privacitat (RGPD) integrat.
 
 ### 2. Formacions 2027 (Quiz, Lliga, Temari i Formació Oberta)
 * **Mode Directe (tipus Kahoot):** sala sincronitzada amb codi QR per a projector, compte enrere, pregunta final x2, ratxes, confeti i mini-valoració de 10 segons.
 * **Mode Refresc:** test autònom al ritme de cada voluntari (bloquejable des del panell de Formacions).
 * **Lliga Formacions 2027:** classificació general i per sessió (F1–F6) + semàfor individual *El meu progrés* (objectiu >51% i tall de 7/10).
 * **Temari F1–F6:** resum operatiu offline i calendari de sessions amb exportació `.ics` al calendari del mòbil.
-* **Formació Oberta (Google Drive en directe):** biblioteca integrada dins *Temari* i sincronitzada automàticament amb la carpeta **Formació Oberta** de Drive. Mostra subcarpetes desplegables, cercador instantani, etiqueta `Actualitzat` per a canvis recents, visor integrat dins l'app, accés directe a Drive i còpia local de l'índex per a consulta offline.
+* **Formació Oberta (Google Drive en directe):** biblioteca sincronitzada automàticament amb la carpeta **Formació Oberta** de Drive (accessible tant des de *Temari* com des de *Manual*). Mostra subcarpetes desplegables, cercador instantani, etiqueta `Actualitzat` per a arxius recents, visor integrat dins l'app, accés directe a Drive i còpia local de l'índex offline.
 
-### 3. Manual i Xuleta de Guàrdia (100% Offline + Informació Operativa Drive)
+### 3. Manual i Xuleta de Guàrdia (100% Offline + Carpetes Drive)
 * Cercador instantani offline i 7 blocs operatius: **Ràdio i indicatius** (150 MHz, 80 MHz, RESCAT, ICAO, control ràdio), **Flota i material** (S-200, S-401, S-402, S-403), **Guàrdia i Pla Alfa**, **Intervenció i cant de columnes**, **Bomba, hidrant EDAR i combustible**, **Primers auxilis** i **Telèfons institucionals**.
-* **Arxius Drive (Informació Operativa):** 8a subpestanya sincronitzada automàticament amb la carpeta **Informació Operativa** de Google Drive (cercador, visor dins l'app, botó *Actualitzar ara* i còpia de l'índex offline). Accessible únicament per al voluntariat autenticat.
+* **Dues pestanyes sincronitzades amb Google Drive:**
+  * **Info Operativa:** accés en directe a la carpeta **Informació Operativa** de Drive (cercador, visor integrat, botó *Actualitzar ara* i còpia de l'índex offline).
+  * **Formació Oberta:** accés directe a tota la biblioteca de **Formació Oberta** compartida amb la pestanya *Temari*.
 
 ### 4. Cabina i Camp
 * **GPS ETRS89 UTM Fus 31T:** càlcul exacte offline de coordenades UTM i Lat/Lon, còpia ràpida i obertura a Google Maps.
-* **Meteo en directe i Pla Alfa automàtic:** lectura de l'estació XEMA Sabadell - Parc Agrari amb **Radar 30-30-30** i indicador del **Pla Alfa d'avui 100% automàtic** des de la capa oficial d'Agents Rurals (sense selecció manual).
+* **Meteo en directe i Pla Alfa automàtic:** lectura de l'estació XEMA Sabadell - Parc Agrari amb **Radar 30-30-30** i indicador del **Pla Alfa d'avui 100% automàtic** des de la capa oficial d'Agents Rurals.
 * **Assistent de cant de columna:** generador de guió (Guia Bombers) llest per copiar o enviar per WhatsApp al Cap Operatiu.
 * **Triangulació de columnes:** accés a TowerCat, **sala col·laborativa en directe** entre dotacions i triangulador manual/offline UTM 31T amb **brúixola en directe** i mapa interactiu (ICGC Topogràfic, Satèl·lit i OSM).
 * **Flota 360º:** enllaç al formulari oficial de km, semàfor d'estat en temps real (avaries obertes i alertes d'ITV/extintors) i **Check-List per vehicle** amb fotografies de referència ampliables (S-401 oficial, S-402, S-403, S-200).
