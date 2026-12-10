@@ -14190,6 +14190,12 @@
       if (!isMandatoryEnforcedEnv()) return false;
       if (state.setupSkipped) return false;
       try {
+        if (localStorage.getItem('adf247_setup_skipped') === '1') {
+          state.setupSkipped = true;
+          return false;
+        }
+      } catch (e) {}
+      try {
         if (sessionStorage.getItem('adf247_setup_skipped') === '1') {
           state.setupSkipped = true;
           return false;
@@ -14203,6 +14209,7 @@
     function skipMandatorySetup() {
       tapFeedback();
       state.setupSkipped = true;
+      try { localStorage.setItem('adf247_setup_skipped', '1'); } catch (e) {}
       try { sessionStorage.setItem('adf247_setup_skipped', '1'); } catch (e) {}
       if (INITIAL_MODE === 'admin') openGestioPortal();
       else if (!state.accessUnlocked) showOnly('viewAccessGate');
