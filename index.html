@@ -3219,6 +3219,187 @@
       margin-bottom: 8px;
     }
 
+
+    /* BIBLIOTECA EN DIRECTE GOOGLE DRIVE (FORMACIÓ OBERTA + INFORMACIÓ OPERATIVA) */
+    .drive-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .drive-bar-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .drive-folder-acc {
+      background: var(--white);
+      border: 1.5px solid var(--rule);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .drive-folder-acc[open] {
+      border-color: var(--green);
+    }
+    .drive-folder-acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .drive-folder-acc summary::-webkit-details-marker { display: none; }
+    .drive-folder-body {
+      padding: 9px 11px;
+      border-top: 1px solid var(--rule);
+    }
+    .drive-folder-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .drive-folder-ico {
+      width: 17px;
+      height: 17px;
+      stroke: var(--green);
+      fill: var(--yellow-soft);
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+    .drive-file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 7px;
+    }
+    .drive-file-main {
+      flex: 1;
+      min-width: 175px;
+    }
+    .drive-file-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.32;
+      word-break: break-word;
+    }
+    .drive-file-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .drive-kind-pill {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: var(--sand);
+      color: var(--ink);
+    }
+    .drive-kind-pill.k-pdf { background: var(--ember); color: #FFFFFF; }
+    .drive-kind-pill.k-video { background: #1D6FD8; color: #FFFFFF; }
+    .drive-kind-pill.k-doc { background: var(--green); color: #FFFFFF; }
+    .drive-kind-pill.k-sheet { background: #1E7E4A; color: #FFFFFF; }
+    .drive-kind-pill.k-slides { background: #C49B00; color: #181C19; }
+    .drive-kind-pill.k-image { background: var(--blue); color: #FFFFFF; }
+    .drive-kind-pill.k-folder_link { background: var(--yellow); color: #181C19; }
+    .drive-new-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--green);
+      color: #FFFFFF;
+    }
+    html.dark-mode .drive-new-pill { color: #09170F; }
+    .drive-file-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .drive-preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(11, 32, 21, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .drive-preview-card {
+      width: 100%;
+      max-width: 920px;
+      height: 88vh;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    }
+    .drive-preview-head {
+      background: var(--green-dark);
+      color: #FAF7EC;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .drive-preview-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFFFFF;
+      flex: 1;
+      min-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .drive-preview-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #1A1E1B;
+    }
+
     .mem-photo-fig img { cursor: zoom-in; }
     .mem-photo-fig { break-inside: avoid; page-break-inside: avoid; }
     .photo-up-preview {
@@ -3476,6 +3657,20 @@
   <div id="imgModal" class="img-modal hidden" onclick="closeImgModal()">
     <img id="imgModalSrc" src="" alt="Imatge ampliada" />
     <span>Toca en qualsevol lloc per tancar</span>
+  </div>
+
+  <!-- MODAL PREVISUALITZACIÓ DOCUMENTS GOOGLE DRIVE -->
+  <div id="drivePreviewModal" class="drive-preview-modal hidden" role="dialog" aria-modal="true" aria-label="Visor de document Google Drive">
+    <div class="drive-preview-card">
+      <div class="drive-preview-head">
+        <div id="drivePreviewTitle" class="drive-preview-title">Document</div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <a id="drivePreviewOpenExt" class="btn btn-yellow btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="#" target="_blank" rel="noopener noreferrer">Obrir a Drive ↗</a>
+          <button type="button" class="btn btn-outline btn-sm" style="color:#FAF7EC; border-color:rgba(255,255,255,0.45); padding:5px 10px; font-size:12px;" onclick="closeDrivePreviewModal()">Tancar</button>
+        </div>
+      </div>
+      <iframe id="drivePreviewFrame" class="drive-preview-frame" title="Previsualització Google Drive" allow="autoplay; fullscreen"></iframe>
+    </div>
   </div>
 
   <!-- MODAL BRÚIXOLA EN DIRECTE (ANDROID + iOS) -->
@@ -4142,6 +4337,7 @@
         <button type="button" id="xtTabBomba" class="subtab-btn" onclick="showXuletaTab('bomba')">Bomba, hidrant i fuel</button>
         <button type="button" id="xtTabAuxilis" class="subtab-btn" onclick="showXuletaTab('auxilis')">Primers auxilis</button>
         <button type="button" id="xtTabTels" class="subtab-btn" onclick="showXuletaTab('tels')">Telèfons</button>
+        <button type="button" id="xtTabDriveOp" class="subtab-btn" onclick="showXuletaTab('driveop')">Arxius Drive</button>
       </div>
 
       <!-- SUBTAB 1: RÀDIO, CANALS, INDICATIUS I ALFABET -->
@@ -4593,6 +4789,25 @@
         <div class="reinforce">
           <strong>Privacitat:</strong> Per protecció de dades en web pública, els telèfons mòbils personals de Caps Operatius, Caps de Colla i altres ADF es consulten exclusivament al <strong>Grup d'Intervenció de WhatsApp</strong>.
         </div>
+      </div>
+
+      <!-- SUBTAB 8: INFORMACIÓ OPERATIVA (CARPETA DRIVE EN DIRECTE) -->
+      <div id="xtPanel_driveop" class="xt-panel hidden">
+        <div class="drive-bar">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--green);">Informació Operativa · Google Drive</div>
+            <div id="driveMeta_operativa" class="drive-bar-meta">Sincronització automàtica amb Drive...</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnRefreshDrive_operativa" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:12px;" onclick="loadDriveLibrary('operativa', true)">Actualitzar ara</button>
+            <a id="driveExtLink_operativa" class="btn btn-outline btn-sm hidden" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="#" target="_blank" rel="noopener noreferrer">Carpeta Drive ↗</a>
+          </div>
+        </div>
+        <div class="search-box" style="margin-bottom:10px;">
+          <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="inpDriveSearch_operativa" placeholder="Filtrar arxius d'Informació Operativa..." oninput="filterDriveLibrary('operativa', this.value)" autocomplete="off" />
+        </div>
+        <div id="driveTree_operativa"><p class="sub">Carregant arxius des de Google Drive...</p></div>
       </div>
     </div>
   </main>
@@ -5349,9 +5564,15 @@
   <main id="viewFormacions" class="wrap hidden">
     <div class="card">
       <div class="eyebrow">Pla Estratègic · Campanya 2027</div>
-      <h1>Temari de formacions 2027</h1>
-      <p class="sub">Repàs ràpid de les 6 sessions oficials per preparar-te abans de les guàrdies o del test de refresc.</p>
+      <h1>Formacions i biblioteca</h1>
+      <p class="sub" style="margin-bottom:10px;">Temari de les 6 sessions oficials i accés directe sincronitzat a la carpeta <strong>Formació Oberta</strong> del Drive.</p>
 
+      <div class="subtabs" style="margin-bottom:12px;">
+        <button type="button" id="formTabTemari" class="subtab-btn active" onclick="showFormacionsTab('temari')">Temari 2027 (F1–F6)</button>
+        <button type="button" id="formTabDrive" class="subtab-btn" onclick="showFormacionsTab('drive')">Formació Oberta (Drive)</button>
+      </div>
+
+      <div id="formPanel_temari">
       <div class="kpi-strip">
         <div class="kpi-mini"><strong>20 h</strong><span>Guàrdies mínim</span></div>
         <div class="kpi-mini"><strong>&gt;51%</strong><span>Assistència F1–F6</span></div>
@@ -5492,6 +5713,26 @@
           </ul>
         </div>
       </details>
+      </div>
+
+      <!-- FORMACIÓ OBERTA (CARPETA DRIVE EN DIRECTE) -->
+      <div id="formPanel_drive" class="hidden">
+        <div class="drive-bar">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--green);">Formació Oberta · Google Drive</div>
+            <div id="driveMeta_formacio" class="drive-bar-meta">Sincronització automàtica amb Drive...</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnRefreshDrive_formacio" class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:12px;" onclick="loadDriveLibrary('formacio', true)">Actualitzar ara</button>
+            <a id="driveExtLink_formacio" class="btn btn-outline btn-sm hidden" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="#" target="_blank" rel="noopener noreferrer">Carpeta Drive ↗</a>
+          </div>
+        </div>
+        <div class="search-box" style="margin-bottom:10px;">
+          <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="inpDriveSearch_formacio" placeholder="Cercar manuals, vídeos, eines, hidrants, PVI..." oninput="filterDriveLibrary('formacio', this.value)" autocomplete="off" />
+        </div>
+        <div id="driveTree_formacio"><p class="sub">Carregant arxius des de Google Drive...</p></div>
+      </div>
     </div>
   </main>
 
@@ -6496,6 +6737,7 @@
         loadLeague(false);
       } else if (tab === 'xuleta') {
         showOnly('viewCheatsheet');
+        if (activeManualTab === 'driveop') loadDriveLibrary('operativa', false);
       } else if (tab === 'cabina') {
         showOnly('viewCabina');
         initCabinaOnce();
@@ -6505,6 +6747,7 @@
         refreshMemoriaAdminLockUI();
       } else if (tab === 'formacions') {
         showOnly('viewFormacions');
+        if (activeFormacionsTab === 'drive') loadDriveLibrary('formacio', false);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6519,13 +6762,264 @@
         interv: 'xtTabInterv',
         bomba: 'xtTabBomba',
         auxilis: 'xtTabAuxilis',
-        tels: 'xtTabTels'
+        tels: 'xtTabTels',
+        driveop: 'xtTabDriveOp'
       };
       Object.keys(map).forEach(function(k) {
-        $(map[k]).classList.toggle('active', k === name);
-        $('xtPanel_' + k).classList.toggle('hidden', k !== name);
+        if ($(map[k])) $(map[k]).classList.toggle('active', k === name);
+        if ($('xtPanel_' + k)) $('xtPanel_' + k).classList.toggle('hidden', k !== name);
       });
       if (name === 'flota') loadFleetStatus(false);
+      if (name === 'driveop') loadDriveLibrary('operativa', false);
+    }
+
+    var activeFormacionsTab = 'temari';
+    function showFormacionsTab(tab) {
+      tapFeedback();
+      activeFormacionsTab = (tab === 'drive') ? 'drive' : 'temari';
+      if ($('formTabTemari')) $('formTabTemari').classList.toggle('active', activeFormacionsTab === 'temari');
+      if ($('formTabDrive')) $('formTabDrive').classList.toggle('active', activeFormacionsTab === 'drive');
+      if ($('formPanel_temari')) $('formPanel_temari').classList.toggle('hidden', activeFormacionsTab !== 'temari');
+      if ($('formPanel_drive')) $('formPanel_drive').classList.toggle('hidden', activeFormacionsTab !== 'drive');
+      if (activeFormacionsTab === 'drive') loadDriveLibrary('formacio', false);
+    }
+
+    /* ========================================================================
+     * BIBLIOTECA EN DIRECTE GOOGLE DRIVE (FORMACIÓ OBERTA + INFO OPERATIVA)
+     * ======================================================================== */
+    var driveLibCache = { formacio: null, operativa: null };
+    var driveLibLoadedAt = { formacio: 0, operativa: 0 };
+    var driveLibQueries = { formacio: '', operativa: '' };
+
+    function driveKindLabel(kind) {
+      var map = {
+        pdf: 'PDF',
+        video: 'VÍDEO',
+        doc: 'DOC',
+        sheet: 'FULL',
+        slides: 'PRES.',
+        image: 'IMG',
+        folder_link: 'CARPETA',
+        other: 'ARXIU'
+      };
+      return map[kind] || 'ARXIU';
+    }
+
+    function countDriveTreeFiles(node) {
+      if (!node) return 0;
+      var total = (node.files || []).length;
+      (node.folders || []).forEach(function(sub) { total += countDriveTreeFiles(sub); });
+      return total;
+    }
+
+    function filterDriveNode(node, qNorm) {
+      if (!node) return null;
+      var folderHit = qNorm && normalizeText(node.name).indexOf(qNorm) !== -1;
+      var files = (node.files || []).filter(function(f) {
+        if (!qNorm || folderHit) return true;
+        return normalizeText(f.name).indexOf(qNorm) !== -1 || normalizeText(driveKindLabel(f.kind)).indexOf(qNorm) !== -1;
+      });
+      var folders = [];
+      (node.folders || []).forEach(function(sub) {
+        var fSub = filterDriveNode(sub, folderHit ? '' : qNorm);
+        if (fSub && ((fSub.files && fSub.files.length) || (fSub.folders && fSub.folders.length))) {
+          folders.push(fSub);
+        }
+      });
+      return { id: node.id, name: node.name, viewUrl: node.viewUrl, files: files, folders: folders };
+    }
+
+    function renderDriveFileRowHtml(f) {
+      var nowMs = Date.now();
+      var isRecent = !!(f.updatedMs && (nowMs - f.updatedMs) < (14 * 86400000));
+      var kindCls = 'k-' + escapeHtml(f.kind || 'other');
+      var metaParts = [];
+      if (f.size) metaParts.push(escapeHtml(f.size));
+      if (f.updatedAt) metaParts.push('Act.: ' + escapeHtml(f.updatedAt));
+
+      var prevBtn = f.previewUrl
+        ? '<button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:12px;"'
+          + ' data-title="' + escapeHtml(f.name || 'Document') + '"'
+          + ' data-preview="' + escapeHtml(f.previewUrl || '') + '"'
+          + ' data-view="' + escapeHtml(f.viewUrl || '') + '"'
+          + ' onclick="openDrivePreviewFromBtn(this)">Veure</button>'
+        : '';
+      var openBtn = '<a class="btn btn-outline btn-sm" style="text-decoration:none; padding:5px 9px; font-size:12px;" href="' + escapeHtml(f.viewUrl || '#') + '" target="_blank" rel="noopener noreferrer">Obrir ↗</a>';
+
+      return '<div class="drive-file-row">'
+        + '<div class="drive-file-main">'
+        + '<div class="drive-file-name">' + escapeHtml(f.name) + '</div>'
+        + '<div class="drive-file-meta">'
+        + '<span class="drive-kind-pill ' + kindCls + '">' + driveKindLabel(f.kind) + '</span>'
+        + (isRecent ? '<span class="drive-new-pill">Actualitzat</span>' : '')
+        + (metaParts.length ? ('<span>' + metaParts.join(' · ') + '</span>') : '')
+        + '</div>'
+        + '</div>'
+        + '<div class="drive-file-actions">' + prevBtn + openBtn + '</div>'
+        + '</div>';
+    }
+
+    function renderDriveFolderNodeHtml(node, isRoot, expandAll) {
+      if (!node) return '';
+      var out = '';
+      var folders = node.folders || [];
+      var files = node.files || [];
+
+      if (!isRoot) {
+        var count = countDriveTreeFiles(node);
+        out += '<details class="drive-folder-acc"' + (expandAll ? ' open' : '') + '>'
+          + '<summary>'
+          + '<span class="drive-folder-title">'
+          + '<svg class="drive-folder-ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
+          + '<span>' + escapeHtml(node.name) + '</span>'
+          + '</span>'
+          + '<span class="code-tag" style="font-size:11px;">' + count + (count === 1 ? ' arxiu' : ' arxius') + '</span>'
+          + '</summary>'
+          + '<div class="drive-folder-body">';
+      }
+
+      if (files.length) {
+        out += files.map(renderDriveFileRowHtml).join('');
+      }
+      if (folders.length) {
+        out += folders.map(function(sub) {
+          return renderDriveFolderNodeHtml(sub, false, expandAll);
+        }).join('');
+      }
+      if (!files.length && !folders.length) {
+        out += '<p class="sub" style="margin:4px 0; font-size:12.5px;">Carpeta buida.</p>';
+      }
+
+      if (!isRoot) {
+        out += '</div></details>';
+      }
+      return out;
+    }
+
+    function renderDriveLibrary(section) {
+      var data = driveLibCache[section];
+      var treeEl = $('driveTree_' + section);
+      var metaEl = $('driveMeta_' + section);
+      var extEl = $('driveExtLink_' + section);
+      if (!treeEl) return;
+
+      if (!data) {
+        treeEl.innerHTML = '<p class="sub">Carregant arxius des de Google Drive...</p>';
+        return;
+      }
+
+      if (extEl && data.folderUrl) {
+        extEl.href = data.folderUrl;
+        extEl.classList.remove('hidden');
+      }
+
+      if (data.errorMsg) {
+        if (metaEl) metaEl.textContent = 'Cal revisar permisos de la carpeta a Drive';
+        treeEl.innerHTML = '<div class="err-msg">' + escapeHtml(data.errorMsg) + '</div>';
+        return;
+      }
+
+      if (metaEl) {
+        var fTxt = (data.totalFiles || 0) + ' arxius' + (data.totalFolders ? (' · ' + data.totalFolders + ' carpetes') : '');
+        metaEl.textContent = fTxt + (data.syncedAt ? (' · Sincronitzat: ' + data.syncedAt) : '');
+      }
+
+      var qNorm = normalizeText(driveLibQueries[section] || '').trim();
+      var viewTree = qNorm ? filterDriveNode(data.tree, qNorm) : data.tree;
+      var matchedCount = countDriveTreeFiles(viewTree);
+
+      if (!matchedCount && (!viewTree || !(viewTree.folders && viewTree.folders.length))) {
+        treeEl.innerHTML = qNorm
+          ? ('<p class="sub">Cap arxiu trobat per «' + escapeHtml(driveLibQueries[section].trim()) + '».</p>')
+          : '<p class="sub">Encara no hi ha arxius dins aquesta carpeta de Google Drive.</p>';
+        return;
+      }
+
+      treeEl.innerHTML = renderDriveFolderNodeHtml(viewTree, true, !!qNorm);
+    }
+
+    function filterDriveLibrary(section, query) {
+      driveLibQueries[section] = String(query || '');
+      renderDriveLibrary(section);
+    }
+
+    async function loadDriveLibrary(section, force) {
+      var sec = (section === 'operativa') ? 'operativa' : 'formacio';
+      var storageKey = 'adf247_drive_lib_' + sec;
+      var btnId = 'btnRefreshDrive_' + sec;
+
+      // 1. Pintar de seguida la còpia local (0 ms i visible encara que no hi hagi cobertura)
+      if (!driveLibCache[sec]) {
+        try {
+          var cached = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (cached && cached.tree) {
+            driveLibCache[sec] = cached;
+            renderDriveLibrary(sec);
+          }
+        } catch (eC) {}
+      } else {
+        renderDriveLibrary(sec);
+      }
+
+      if (navigator.onLine === false) {
+        var metaOff = $('driveMeta_' + sec);
+        if (metaOff && driveLibCache[sec]) {
+          metaOff.textContent = 'Mode offline (última còpia: ' + (driveLibCache[sec].syncedAt || 'desada') + ')';
+        } else if ($('driveTree_' + sec) && !driveLibCache[sec]) {
+          $('driveTree_' + sec).innerHTML = '<div class="err-msg">Sense connexió: obre aquesta pestanya amb cobertura un cop per desar l\'índex d\'arxius.</div>';
+        }
+        return;
+      }
+
+      var now = Date.now();
+      if (!force && driveLibLoadedAt[sec] && (now - driveLibLoadedAt[sec]) < 120000 && driveLibCache[sec]) {
+        return;
+      }
+
+      setBtnBusy(btnId, true, 'Sincronitzant...', 'Actualitzar ara');
+      try {
+        var res = await apiGet('getDriveLibrary', { section: sec, force: force ? '1' : '0' });
+        if (res && res.ok) {
+          driveLibCache[sec] = res;
+          driveLibLoadedAt[sec] = Date.now();
+          if (res.tree) {
+            try { localStorage.setItem(storageKey, JSON.stringify(res)); } catch (eS) {}
+          }
+          renderDriveLibrary(sec);
+        }
+      } catch (err) {
+        if (!driveLibCache[sec] && $('driveTree_' + sec)) {
+          $('driveTree_' + sec).innerHTML = '<div class="err-msg">No s\'ha pogut sincronitzar Drive: ' + escapeHtml(err.message) + '</div>';
+        }
+      } finally {
+        setBtnBusy(btnId, false, null, 'Actualitzar ara');
+      }
+    }
+
+    function openDrivePreviewFromBtn(btn) {
+      if (!btn) return;
+      openDrivePreviewModal(
+        btn.getAttribute('data-title') || 'Document',
+        btn.getAttribute('data-preview') || '',
+        btn.getAttribute('data-view') || ''
+      );
+    }
+
+    function openDrivePreviewModal(title, previewUrl, viewUrl) {
+      tapFeedback();
+      if (!previewUrl) {
+        if (viewUrl) window.open(viewUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if ($('drivePreviewTitle')) $('drivePreviewTitle').textContent = title || 'Document';
+      if ($('drivePreviewOpenExt')) $('drivePreviewOpenExt').href = viewUrl || previewUrl;
+      if ($('drivePreviewFrame')) $('drivePreviewFrame').src = previewUrl;
+      if ($('drivePreviewModal')) $('drivePreviewModal').classList.remove('hidden');
+    }
+
+    function closeDrivePreviewModal() {
+      if ($('drivePreviewModal')) $('drivePreviewModal').classList.add('hidden');
+      if ($('drivePreviewFrame')) $('drivePreviewFrame').src = 'about:blank';
     }
 
     function normalizeText(str) {
