@@ -2143,6 +2143,67 @@
       background: #1B2B23;
     }
 
+
+    /* BÀNER I TARGETES MODE DEMO (NOMÉS ACTIVABLE PER ADMIN) */
+    .demo-banner {
+      background: linear-gradient(90deg, #6B4F00 0%, #9A7200 50%, #6B4F00 100%);
+      color: #FFFDF2;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-bottom: 2px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .demo-banner-btn {
+      background: #FFFDF2;
+      color: #5C4300;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .demo-inline-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--yellow-soft);
+      border: 1.5px solid #C49B00;
+      border-left: 5px solid #C49B00;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .demo-box-admin {
+      margin-top: 14px;
+      border: 2px solid #C49B00;
+      background: var(--yellow-soft);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    html.dark-mode .demo-box-admin {
+      background: #2C240B;
+      border-color: var(--yellow);
+    }
+    .demo-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) { .demo-preset-grid { grid-template-columns: 1fr; } }
+
     /* BÀNER OFFLINE */
     .offline-banner {
       background: var(--charcoal);
@@ -4030,6 +4091,10 @@
     </div>
   </header>
   <div id="offlineBanner" class="offline-banner hidden">Mode sense cobertura (Offline) · Manual, Cabina, GPS, Triangulador i Temari disponibles</div>
+  <div id="demoModeBanner" class="demo-banner hidden">
+    <span>MODE DEMO ACTIU · Dades simulades a Lliga 2027 i Flota 360º (no modifica el Google Sheet real)</span>
+    <button type="button" id="btnDemoBannerStop" class="demo-banner-btn hidden" onclick="toggleDemoModeFromAdmin(false)">Desactivar Demo</button>
+  </div>
 
   <!-- ====================================================================== -->
   <!-- VISTA 00: CONFIGURACIÓ RECOMANADA (INSTAL·LAR APP + ACTIVAR PUSH)      -->
@@ -4366,6 +4431,9 @@
   <!-- VISTA 4: LLIGA FORMACIONS 2027                                         -->
   <!-- ====================================================================== -->
   <main id="viewLeague" class="wrap hidden">
+    <div id="leagueDemoNotice" class="demo-inline-pill hidden">
+      <span><strong>Mode Demo · Lliga 2027:</strong> classificació de mostra (F1–F5) per a demostració de Formacions.</span>
+    </div>
     <div class="card" style="padding:16px 18px;">
       <div class="eyebrow">Seguiment individual · F1 a F6</div>
       <h2 style="margin-bottom:6px;">El meu progrés 2027</h2>
@@ -5249,6 +5317,9 @@
             </div>
             <button type="button" id="btnReloadFleet" class="btn btn-outline btn-sm" style="padding:5px 9px; font-size:12px;" onclick="loadFleetStatus(true)">Actualitzar</button>
           </div>
+          <div id="cabinaFleetDemoNotice" class="demo-inline-pill hidden" style="margin:8px 0 6px;">
+            <span><strong>Mode Demo · Flota 360º:</strong> si registres un Check-List amb incidència, s'actualitza el semàfor en directe i es dispara una notificació <code>[DEMO]</code> a Manteniment sense tocar el Sheet real.</span>
+          </div>
           <div id="cabinaFleetStatusGrid" class="fleet-status-grid">
             <div class="fst-card"><div class="fst-top"><span class="fst-name">Carregant estat de la flota...</span></div></div>
           </div>
@@ -5953,6 +6024,37 @@
         </div>
       </div>
 
+      <!-- MODE DEMO (NOMÉS ADMINISTRACIÓ · LLIGA + FLOTA 360º + PROVA NOTIFICACIONS) -->
+      <div class="demo-box-admin">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:200px;">
+            <div style="font-size:14.5px; font-weight:900; color:var(--ink);">Mode Demo · Lliga, Flota 360º i Notificacions <span id="admDemoStatusPill" class="status-pill status-locked" style="margin-left:5px;">Inactiu</span></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">Activa dades simulades realistes a <strong>Lliga 2027</strong> i <strong>Flota 360º</strong> per fer demostracions als grups de <strong>Formacions</strong> i <strong>Manteniment</strong> sense tocar cap dada real del Google Sheet.</div>
+          </div>
+          <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+            <button type="button" id="btnAdmToggleDemo" class="btn btn-primary btn-sm" onclick="toggleDemoModeFromAdmin()">Activar Mode Demo</button>
+            <button type="button" id="btnAdmResetDemo" class="btn btn-outline btn-sm hidden" onclick="resetDemoFleetData()">Reiniciar Demo</button>
+          </div>
+        </div>
+
+        <div id="admDemoToolsWrap" class="hidden" style="margin-top:12px; padding-top:11px; border-top:1px solid rgba(196,155,0,0.45);">
+          <div style="font-size:11.5px; font-weight:900; text-transform:uppercase; letter-spacing:0.5px; color:var(--ink); margin-bottom:6px;">Provar notificacions Push reals ([DEMO])</div>
+          <div class="demo-preset-grid">
+            <button type="button" id="btnDemoPushForm" class="btn btn-outline btn-sm" style="border-color:var(--blue); color:var(--blue); width:100%;" onclick="sendDemoTestPush('formacions')">Push Prova · Formacions</button>
+            <button type="button" id="btnDemoPushMant" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember); width:100%;" onclick="sendDemoTestPush('manteniment')">Push Prova · Manteniment</button>
+            <button type="button" id="btnDemoPushAlfa" class="btn btn-outline btn-sm" style="border-color:var(--green); color:var(--green); width:100%;" onclick="sendDemoTestPush('alfa')">Push Prova · Tots (Pla Alfa)</button>
+          </div>
+          <div id="admDemoNotifMsg" class="hidden" style="font-size:12.5px; font-weight:800; margin-top:8px;"></div>
+
+          <div class="btn-row" style="margin-top:10px; gap:7px;">
+            <button type="button" class="btn btn-yellow btn-sm" onclick="openDemoArea('league')">Veure Lliga Demo</button>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="openDemoArea('flota')">Veure Flota 360º Demo</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDemoArea('manteniment')">Panell Manteniment Demo</button>
+            <button type="button" id="btnCleanDemoNotifs" class="btn btn-outline btn-sm" style="border-color:var(--ember); color:var(--ember);" onclick="adminCleanDemoNotifs()">Netejar avisos [DEMO]</button>
+          </div>
+        </div>
+      </div>
+
       <!-- ENVIAR NOTIFICACIÓ (PUSH ONESIGNAL + CAMPANETA IN-APP) -->
       <div class="op-block" style="margin-top:14px; border-color:var(--blue);">
         <h3 style="margin:0 0 4px; color:var(--blue);">Enviar notificació (Push mòbil + Campaneta)</h3>
@@ -6135,6 +6237,10 @@
         </div>
       </div>
 
+      <div id="mantDemoNotice" class="demo-inline-pill hidden">
+        <span><strong>Mode Demo · Manteniment:</strong> pots resoldre avaries o editar caducitats en directe per a la demostració sense modificar el Google Sheet real.</span>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:11.5px;" onclick="resetDemoFleetData()">Reiniciar dades Demo</button>
+      </div>
       <!-- 1. Semàfor complet de flota -->
       <div class="op-block" style="margin-bottom:14px;">
         <h3 style="margin-bottom:6px;">Estat actual de la flota</h3>
@@ -6424,6 +6530,7 @@
     var state = {
       accessUnlocked: false,
       refrescEnabled: false,
+      demoModeEnabled: false,
       playerName: '',
       carnet: localStorage.getItem('adf247_carnet') || 'Verd',
       sessions: ['Formació 1'],
@@ -7321,6 +7428,7 @@
       restoreCachedUserSession();
       selectCarnet(state.user ? state.user.carnet : state.carnet, true);
       applyRefrescLockUI();
+      applyDemoModeUI();
       applyUserProfileToForms();
       refreshMemoriaAdminLockUI();
 
@@ -7356,6 +7464,7 @@
         }
         state.sessions = info.sessions || ['Formació 1'];
         state.refrescEnabled = !!info.refrescEnabled;
+        if (typeof info.demoModeEnabled === 'boolean') { state.demoModeEnabled = info.demoModeEnabled; applyDemoModeUI(); }
         populateSelect('selStandaloneSession', state.sessions);
         populateSelect('selAdminSession', state.sessions);
         if (info.calendar) {
@@ -7498,7 +7607,34 @@
      * LLIGA FORMACIONS 2027
      * ======================================================================== */
     async function loadLeague(force) {
-      if (state.leagueData && !force) {
+      if (state.demoModeEnabled) {
+        var demoL = buildDemoLeagueData();
+        state.leagueData = demoL;
+        var selD = $('selLeagueFilter');
+        var prevVal = selD ? selD.value : '__ALL__';
+        if (selD) {
+          selD.innerHTML = '';
+          var opAllD = document.createElement('option');
+          opAllD.value = '__ALL__';
+          opAllD.textContent = 'Classificació General 2027 (Mode Demo · F1–F5)';
+          selD.appendChild(opAllD);
+          (demoL.sessions || []).forEach(function(s) {
+            var op = document.createElement('option');
+            op.value = s;
+            op.textContent = s + ' (Demo)';
+            selD.appendChild(op);
+          });
+          if (prevVal) selD.value = prevVal;
+          if (!selD.value) selD.value = '__ALL__';
+        }
+        if ($('inpMyProgressName') && !$('inpMyProgressName').value.trim()) {
+          $('inpMyProgressName').value = (state.user && state.user.name) ? state.user.name : 'Marc Soler';
+        }
+        renderLeagueList();
+        renderMyProgress();
+        return;
+      }
+      if (state.leagueData && !state.leagueData._isDemo && !force) {
         renderLeagueList();
         return;
       }
@@ -8013,6 +8149,7 @@
       state.accessUnlocked = true;
       state.sessionLegacy = false;
       state.refrescEnabled = !!res.refrescEnabled;
+      if (typeof res.demoModeEnabled === 'boolean') state.demoModeEnabled = res.demoModeEnabled;
       if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
 
       if (res.grantedRole === 'admin') {
@@ -8037,10 +8174,12 @@
       if (role === 'admin') {
         if (res.plaAlfa) saveAndRenderPlaAlfa(res.plaAlfa, false);
         showOnly('viewPanelAdmin');
-        renderAdminDashboard(res.plaAlfa, res.fleet);
+        applyDemoModeUI();
+        var dashFleet = state.demoModeEnabled ? getDemoMaintenancePayload().fleet : res.fleet;
+        renderAdminDashboard(res.plaAlfa, dashFleet);
         syncNotifTtlUI();
         if (!res.plaAlfa || !res.plaAlfa.isToday) loadPlaAlfa(true);
-        if (!res.fleet) loadFleetStatus(true);
+        if (!dashFleet || state.demoModeEnabled) loadFleetStatus(true);
       } else if (role === 'formacions') {
         showOnly('viewAdmin');
         if (res.state && res.state.phase && res.state.phase !== 'CLOSED') {
@@ -8051,7 +8190,10 @@
         }
       } else if (role === 'manteniment') {
         showOnly('viewPanelManteniment');
-        if (res.maintenance) {
+        applyDemoModeUI();
+        if (state.demoModeEnabled) {
+          renderMaintenancePanel(getDemoMaintenancePayload());
+        } else if (res.maintenance) {
           renderMaintenancePanel(res.maintenance);
         } else {
           loadMaintenancePanel(true);
@@ -8161,6 +8303,10 @@
     async function loadMaintenancePanel(force) {
       var pin = getPinForRole('manteniment');
       if (!pin) return;
+      if (state.demoModeEnabled) {
+        renderMaintenancePanel(getDemoMaintenancePayload());
+        return;
+      }
       setBtnBusy('btnMantRefresh', true, '...', 'Actualitzar');
       try {
         var res = await apiGet('adminGetMaintenanceData', { pin: pin, force: force ? '1' : '0' });
@@ -8244,6 +8390,18 @@
       var inp = $('expDate_' + rowNum);
       if (!inp) return;
       tapFeedback();
+      if (state.demoModeEnabled) {
+        updateDemoFleetExpiry(rowNum, inp.value || '');
+        var dmE = getDemoMaintenancePayload();
+        renderMaintenancePanel(dmE);
+        var msgD = $('mantExpiryMsg');
+        if (msgD) {
+          msgD.style.color = 'var(--green)';
+          msgD.textContent = '[DEMO] Caducitat actualitzada en directe al semàfor (no s\'ha modificat el Google Sheet real).';
+          msgD.classList.remove('hidden');
+        }
+        return;
+      }
       if (btn) { btn.disabled = true; btn.textContent = '...'; }
       var msg = $('mantExpiryMsg');
       if (msg) msg.classList.add('hidden');
@@ -10310,6 +10468,41 @@
       var msgEl = $('chkStatusMsg');
       setBtnBusy('btnSaveChecklist', true, 'Registrant...', 'Registrar');
       msgEl.classList.add('hidden');
+      if (state.demoModeEnabled) {
+        try {
+          var demoRes = registerDemoChecklistIncident(data);
+          var dmC = getDemoMaintenancePayload();
+          renderFleetStatusGrids(dmC.fleet.vehicles, false, dmC.fleet.openIssues || []);
+          var pushNote = '';
+          if (demoRes.hasIssue && navigator.onLine !== false) {
+            var cred = state.sessionToken || getPinForRole('manteniment') || getPinForRole('admin');
+            if (cred) {
+              try {
+                var pr = await apiPost('demoTriggerNotification', {
+                  pin: cred,
+                  token: state.sessionToken || '',
+                  title: '[DEMO] Avaria ' + data.gravetat + ' · ' + data.vehicle,
+                  message: (data.incidencia || 'Incidència simulada') + ' (registrat per ' + (data.responsable || 'Voluntari') + ')',
+                  target: 'manteniment',
+                  type: (String(data.gravetat || '').toLowerCase().indexOf('urgent') !== -1) ? 'urgent' : 'manteniment',
+                  author: data.responsable || 'Mode Demo'
+                });
+                pushNote = ' · Push [DEMO] enviat a Manteniment (' + (pr.pushStatus || 'OK') + ').';
+              } catch (eDp) {
+                pushNote = ' · (Simulat localment sense Push: ' + eDp.message + ')';
+              }
+            }
+          }
+          msgEl.style.color = 'var(--green)';
+          msgEl.textContent = '[DEMO] Check-List de ' + data.vehicle + ' simulat (' + data.checksOk + ')'
+            + (demoRes.hasIssue ? ' · Avaria OBERTA al semàfor Demo' : ' · Vehicle OK')
+            + pushNote + ' (Google Sheet real intacte).';
+          msgEl.classList.remove('hidden');
+        } finally {
+          setBtnBusy('btnSaveChecklist', false, null, 'Registrar');
+        }
+        return;
+      }
       try {
         var res = await apiPost('saveIncident', data);
         msgEl.style.color = 'var(--green)';
@@ -11174,6 +11367,14 @@
       if (!mPin) return;
       state.adminPin = mPin;
       tapFeedback();
+      if (state.demoModeEnabled) {
+        var who = ($('mantResolvedBy') && $('mantResolvedBy').value.trim()) ? $('mantResolvedBy').value.trim() : (state.user ? state.user.name : 'Manteniment (Demo)');
+        resolveDemoFleetIssue(rowNum, who);
+        var dm = getDemoMaintenancePayload();
+        renderFleetStatusGrids(dm.fleet.vehicles, false, dm.fleet.openIssues || []);
+        if (!$('viewPanelManteniment').classList.contains('hidden')) renderMaintenancePanel(dm);
+        return;
+      }
       if (btn) { btn.disabled = true; btn.textContent = 'Tancant...'; }
       try {
         var res = await apiPost('adminResolveIncident', {
@@ -11193,6 +11394,14 @@
     }
 
     async function loadFleetStatus(force) {
+      if (state.demoModeEnabled) {
+        var dm = getDemoMaintenancePayload();
+        renderFleetStatusGrids(dm.fleet.vehicles, false, dm.fleet.openIssues || []);
+        if ($('fleetStatusUpdated')) {
+          $('fleetStatusUpdated').textContent = 'MODE DEMO ACTIU · Dades simulades (sense modificar el Google Sheet)';
+        }
+        return;
+      }
       if (fleetStatusLoaded && !force) return;
       try {
         var cached = JSON.parse(localStorage.getItem('adf247_fleet_cache') || 'null');
@@ -13989,6 +14198,7 @@
         }
         selectCarnet(state.carnet || 'Verd', true);
       }
+      if (typeof applyDemoModeUI === 'function') applyDemoModeUI();
     }
 
     async function verifyStoredSessionOnline() {
@@ -14003,6 +14213,10 @@
           if (typeof res.refrescEnabled === 'boolean') {
             state.refrescEnabled = res.refrescEnabled;
             applyRefrescLockUI();
+          }
+          if (typeof res.demoModeEnabled === 'boolean') {
+            state.demoModeEnabled = res.demoModeEnabled;
+            applyDemoModeUI();
           }
           if (res.latestNotifId) updateNotifUnreadBadge(res.latestNotifId);
         }
@@ -14029,6 +14243,7 @@
       try {
         var res = await apiPost('loginUser', { username: username, password: pin, pin: pin, remember: false });
         state.refrescEnabled = !!res.refrescEnabled;
+        if (typeof res.demoModeEnabled === 'boolean') state.demoModeEnabled = res.demoModeEnabled;
         if (res.oneSignalAppId) {
           state.oneSignalAppId = res.oneSignalAppId;
           try { localStorage.setItem('adf247_os_appid', res.oneSignalAppId); } catch (e) {}
@@ -14852,6 +15067,454 @@
     }
 
     /* --- ADMINISTRACIÓ: ENVIAR NOTIFICACIONS + USUARIS + ONESIGNAL --- */
+
+    /* ========================================================================
+     * MOTOR DE MODE DEMO (ACTIVACIÓ EXCLUSIVA ADMIN · LLIGA + FLOTA 360 + PUSH)
+     * ======================================================================== */
+    var demoFleetState = null;
+
+    function buildDemoIsoOffset(daysOffset) {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + daysOffset);
+      var yyyy = d.getFullYear();
+      var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+      var dd = ('0' + d.getDate()).slice(-2);
+      return { iso: yyyy + '-' + mm + '-' + dd, disp: dd + '/' + mm + '/' + yyyy };
+    }
+
+    function ensureDemoFleetState() {
+      if (demoFleetState) return demoFleetState;
+      var dSoon = buildDemoIsoOffset(18);
+      var dExpired = buildDemoIsoOffset(-5);
+      var dOk1 = buildDemoIsoOffset(210);
+      var dOk2 = buildDemoIsoOffset(145);
+      var dOk3 = buildDemoIsoOffset(280);
+      var dOk4 = buildDemoIsoOffset(195);
+      var dOk5 = buildDemoIsoOffset(310);
+      var dOk6 = buildDemoIsoOffset(170);
+
+      var now = new Date();
+      var todayStr = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
+
+      demoFleetState = {
+        nextRowId: 9005,
+        vehiclesBase: {
+          'S-401': { km: '84.310', checksOk: '26/28 OK', date: todayStr + ' 09:15', responsable: 'Marc Soler', tipus: 'Inici de guàrdia' },
+          'S-402': { km: '112.480', checksOk: '21/22 OK', date: todayStr + ' 08:40', responsable: 'Laia Puig', tipus: 'Inici de guàrdia' },
+          'S-403': { km: '24.650', checksOk: '24/24 OK', date: todayStr + ' 08:20', responsable: 'Oriol Prat', tipus: 'Inici de guàrdia' },
+          'S-200': { km: '41.920', checksOk: '25/25 OK', date: todayStr + ' 08:05', responsable: 'Jordi Rius', tipus: 'Inici de guàrdia' }
+        },
+        openIssues: [
+          {
+            rowNum: 9001,
+            vehicle: 'S-401',
+            date: todayStr + ' 09:15',
+            gravetat: 'Urgent',
+            incidencia: '[DEMO] Pèrdua de pressió a la motobomba d\'alta pressió en prova d\'arrencada.',
+            responsable: 'Marc Soler'
+          },
+          {
+            rowNum: 9002,
+            vehicle: 'S-402',
+            date: todayStr + ' 08:40',
+            gravetat: 'Lleu',
+            incidencia: '[DEMO] Falta boquilla de 25 mm a l\'armari dret i bombeta rotatiu posterior.',
+            responsable: 'Laia Puig'
+          }
+        ],
+        expiries: [
+          { rowNum: 9101, vehicle: 'S-401', element: 'ITV', isoDate: dOk1.iso },
+          { rowNum: 9102, vehicle: 'S-401', element: 'Extintor', isoDate: dSoon.iso },
+          { rowNum: 9103, vehicle: 'S-402', element: 'ITV', isoDate: dOk2.iso },
+          { rowNum: 9104, vehicle: 'S-402', element: 'Extintor', isoDate: dOk3.iso },
+          { rowNum: 9105, vehicle: 'S-403', element: 'ITV', isoDate: dOk4.iso },
+          { rowNum: 9106, vehicle: 'S-403', element: 'Extintor', isoDate: dOk5.iso },
+          { rowNum: 9107, vehicle: 'S-200', element: 'ITV', isoDate: dOk6.iso },
+          { rowNum: 9108, vehicle: 'S-200', element: 'Extintor', isoDate: dExpired.iso }
+        ],
+        recentChecks: [
+          { rowNum: 9001, date: todayStr + ' 09:15', vehicle: 'S-401', tipus: 'Inici de guàrdia', responsable: 'Marc Soler', km: '84.310', checksOk: '26/28 OK', gravetat: 'Urgent', incidencia: '[DEMO] Pèrdua de pressió a la motobomba d\'alta pressió.', estat: 'Oberta', resoltPer: '' },
+          { rowNum: 9002, date: todayStr + ' 08:40', vehicle: 'S-402', tipus: 'Inici de guàrdia', responsable: 'Laia Puig', km: '112.480', checksOk: '21/22 OK', gravetat: 'Lleu', incidencia: '[DEMO] Falta boquilla de 25 mm i bombeta rotatiu.', estat: 'Oberta', resoltPer: '' },
+          { rowNum: 9003, date: todayStr + ' 08:20', vehicle: 'S-403', tipus: 'Inici de guàrdia', responsable: 'Oriol Prat', km: '24.650', checksOk: '24/24 OK', gravetat: 'Cap', incidencia: 'Sense incidències', estat: 'OK', resoltPer: '' },
+          { rowNum: 9004, date: todayStr + ' 08:05', vehicle: 'S-200', tipus: 'Inici de guàrdia', responsable: 'Jordi Rius', km: '41.920', checksOk: '25/25 OK', gravetat: 'Cap', incidencia: 'Sense incidències (revisar extintor)', estat: 'OK', resoltPer: '' }
+        ]
+      };
+      return demoFleetState;
+    }
+
+    function computeDemoExpiryEntry(ex) {
+      var iso = String(ex.isoDate || '').trim();
+      var disp = '';
+      var daysLeft = null;
+      var status = 'ok';
+      var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        disp = m[3] + '/' + m[2] + '/' + m[1];
+        var dObj = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        daysLeft = Math.round((dObj.getTime() - today.getTime()) / 86400000);
+        if (daysLeft < 0) status = 'expired';
+        else if (daysLeft <= 45) status = 'soon';
+      }
+      return {
+        rowNum: ex.rowNum,
+        vehicle: ex.vehicle,
+        element: ex.element,
+        isoDate: iso,
+        date: disp,
+        daysLeft: daysLeft,
+        status: status
+      };
+    }
+
+    function getDemoMaintenancePayload() {
+      var st = ensureDemoFleetState();
+      var expiriesList = st.expiries.map(computeDemoExpiryEntry);
+      var vehMap = {};
+      ['S-401', 'S-402', 'S-403', 'S-200'].forEach(function(v) {
+        var b = st.vehiclesBase[v] || { km: '—', checksOk: 'OK', date: 'Avui', responsable: 'Demo' };
+        var vIssues = st.openIssues.filter(function(i) { return i.vehicle === v; });
+        var vExpAlerts = expiriesList.filter(function(e) { return e.vehicle === v && (e.status === 'expired' || e.status === 'soon'); });
+        vehMap[v] = {
+          vehicle: v,
+          km: b.km,
+          checksOk: b.checksOk,
+          date: b.date,
+          responsable: b.responsable,
+          openIssues: vIssues,
+          expiries: vExpAlerts
+        };
+      });
+      return {
+        ok: true,
+        _isDemo: true,
+        fleet: {
+          vehicles: vehMap,
+          openIssues: st.openIssues.slice()
+        },
+        expiriesList: expiriesList,
+        recentChecks: st.recentChecks.slice(0, 20)
+      };
+    }
+
+    function registerDemoChecklistIncident(data) {
+      var st = ensureDemoFleetState();
+      var now = new Date();
+      var nowStr = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear()
+        + ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+      var veh = String(data.vehicle || 'S-401').trim().toUpperCase();
+      var grav = String(data.gravetat || 'Cap').trim();
+      var hasIssue = grav.toLowerCase() !== 'cap' && grav !== '';
+      var rowNum = st.nextRowId++;
+
+      st.vehiclesBase[veh] = {
+        km: data.km || (st.vehiclesBase[veh] ? st.vehiclesBase[veh].km : '—'),
+        checksOk: data.checksOk || 'OK',
+        date: nowStr,
+        responsable: data.responsable || 'Voluntari Demo',
+        tipus: data.tipus || 'Inici de guàrdia'
+      };
+      if (hasIssue) {
+        st.openIssues.unshift({
+          rowNum: rowNum,
+          vehicle: veh,
+          date: nowStr,
+          gravetat: grav,
+          incidencia: '[DEMO] ' + (data.incidencia || 'Incidència de prova registrada'),
+          responsable: data.responsable || 'Voluntari Demo'
+        });
+      }
+      st.recentChecks.unshift({
+        rowNum: rowNum,
+        date: nowStr,
+        vehicle: veh,
+        tipus: data.tipus || 'Inici de guàrdia',
+        responsable: data.responsable || 'Voluntari Demo',
+        km: data.km || '—',
+        checksOk: data.checksOk || 'OK',
+        gravetat: grav,
+        incidencia: hasIssue ? ('[DEMO] ' + (data.incidencia || 'Incidència de prova')) : 'Sense incidències',
+        estat: hasIssue ? 'Oberta' : 'OK',
+        resoltPer: ''
+      });
+      return { hasIssue: hasIssue, rowNum: rowNum };
+    }
+
+    function resolveDemoFleetIssue(rowNum, resolvedBy) {
+      var st = ensureDemoFleetState();
+      st.openIssues = st.openIssues.filter(function(i) { return Number(i.rowNum) !== Number(rowNum); });
+      st.recentChecks.forEach(function(c) {
+        if (Number(c.rowNum) === Number(rowNum)) {
+          c.estat = 'Resolta';
+          c.resoltPer = resolvedBy || 'Manteniment';
+        }
+      });
+    }
+
+    function updateDemoFleetExpiry(rowNum, isoDate) {
+      var st = ensureDemoFleetState();
+      for (var i = 0; i < st.expiries.length; i++) {
+        if (Number(st.expiries[i].rowNum) === Number(rowNum)) {
+          st.expiries[i].isoDate = String(isoDate || '').trim();
+          break;
+        }
+      }
+    }
+
+    function resetDemoFleetData() {
+      tapFeedback();
+      demoFleetState = null;
+      ensureDemoFleetState();
+      if (state.demoModeEnabled) {
+        var dm = getDemoMaintenancePayload();
+        renderFleetStatusGrids(dm.fleet.vehicles, false, dm.fleet.openIssues || []);
+        if (!$('viewPanelManteniment').classList.contains('hidden')) renderMaintenancePanel(dm);
+        var msg = $('admDemoNotifMsg');
+        if (msg) {
+          msg.style.color = 'var(--green)';
+          msg.textContent = 'Dades de demostració de Flota 360º reiniciades al seu estat inicial.';
+          msg.classList.remove('hidden');
+        }
+      }
+    }
+
+    function buildDemoLeagueData() {
+      var sessions = ['Formació 1', 'Formació 2', 'Formació 3', 'Formació 4', 'Formació 5'];
+      var currentName = (state.user && state.user.name) ? state.user.name : 'Marc Soler';
+      var currentCarnet = (state.user && state.user.carnet) ? state.user.carnet : 'Groc';
+
+      var rawPlayers = [
+        { name: currentName, carnet: currentCarnet, grades: [9.3, 8.7, 9.3, 6.0, 8.7], scores: [13450, 12800, 13200, 8900, 12650] },
+        { name: 'Laia Puig', carnet: 'Groc', grades: [10.0, 9.3, 8.7, 9.3, 9.3], scores: [14800, 13900, 12700, 13650, 13950] },
+        { name: 'Oriol Prat', carnet: 'Groc', grades: [8.7, 9.3, 8.0, 8.7, 8.0], scores: [12500, 13550, 11800, 12450, 11900] },
+        { name: 'Núria Vidal', carnet: 'Verd', grades: [9.3, 8.0, 8.7, 8.0, 9.3], scores: [13100, 11600, 12400, 11750, 13400] },
+        { name: 'Jordi Rius', carnet: 'Groc', grades: [8.0, 7.3, 8.7, 8.0, 7.3], scores: [11500, 10850, 12300, 11600, 10700] },
+        { name: 'Marta Serra', carnet: 'Verd', grades: [7.3, 8.0, 6.7, 7.3, 8.0], scores: [10400, 11450, 9500, 10650, 11500] },
+        { name: 'Pau Ferrer', carnet: 'Verd', grades: [8.0, 6.0, 7.3, 7.3, 0], scores: [11200, 8400, 10300, 10450, 0] },
+        { name: 'Clara Pons', carnet: 'Groc', grades: [6.7, 7.3, 7.3, 0, 8.0], scores: [9400, 10500, 10600, 0, 11400] }
+      ];
+
+      var seen = {};
+      var players = [];
+      rawPlayers.forEach(function(p) {
+        var k = normalizeText(p.name);
+        if (!seen[k]) { seen[k] = true; players.push(p); }
+      });
+
+      var bySession = {};
+      sessions.forEach(function(s) { bySession[s] = []; });
+
+      var overall = players.map(function(p) {
+        var detail = {};
+        var totalScore = 0;
+        var sessionsDone = 0;
+        var sessionsPassed = 0;
+        var sumGrades = 0;
+
+        sessions.forEach(function(sName, idx) {
+          var g = p.grades[idx] || 0;
+          var sc = p.scores[idx] || 0;
+          if (g > 0) {
+            var tot = 15;
+            var corr = Math.min(tot, Math.max(1, Math.round((g / 10) * tot)));
+            var passed = g >= 7.0;
+            detail[sName] = { score: sc, nota10: g, correct: corr, total: tot, passed: passed };
+            totalScore += sc;
+            sessionsDone++;
+            if (passed) sessionsPassed++;
+            sumGrades += g;
+            bySession[sName].push({
+              name: p.name,
+              carnet: p.carnet,
+              correct: corr,
+              total: tot,
+              nota10: g,
+              score: sc,
+              passed: passed
+            });
+          }
+        });
+
+        return {
+          name: p.name,
+          carnet: p.carnet,
+          totalScore: totalScore,
+          sessionsDone: sessionsDone,
+          sessionsPassed: sessionsPassed,
+          avgGrade: sessionsDone ? (sumGrades / sessionsDone) : 0,
+          sessionsDetail: detail
+        };
+      });
+
+      overall.sort(function(a, b) { return b.totalScore - a.totalScore; });
+      sessions.forEach(function(s) {
+        bySession[s].sort(function(a, b) { return b.score - a.score; });
+      });
+
+      return { ok: true, _isDemo: true, sessions: sessions, overall: overall, bySession: bySession };
+    }
+
+    function applyDemoModeUI() {
+      var on = !!state.demoModeEnabled;
+      var isAdmin = !!getPinForRole('admin');
+
+      if ($('demoModeBanner')) $('demoModeBanner').classList.toggle('hidden', !on);
+      if ($('btnDemoBannerStop')) $('btnDemoBannerStop').classList.toggle('hidden', !on || !isAdmin);
+
+      if ($('leagueDemoNotice')) $('leagueDemoNotice').classList.toggle('hidden', !on);
+      if ($('cabinaFleetDemoNotice')) $('cabinaFleetDemoNotice').classList.toggle('hidden', !on);
+      if ($('mantDemoNotice')) $('mantDemoNotice').classList.toggle('hidden', !on);
+
+      var pill = $('admDemoStatusPill');
+      if (pill) {
+        pill.textContent = on ? 'ACTIU (DEMO)' : 'Inactiu';
+        pill.className = 'status-pill ' + (on ? 'status-open' : 'status-locked');
+      }
+      var btnT = $('btnAdmToggleDemo');
+      if (btnT) {
+        btnT.textContent = on ? 'Desactivar Mode Demo' : 'Activar Mode Demo';
+        btnT.style.background = on ? 'var(--ember)' : '';
+      }
+      if ($('btnAdmResetDemo')) $('btnAdmResetDemo').classList.toggle('hidden', !on);
+      if ($('admDemoToolsWrap')) $('admDemoToolsWrap').classList.toggle('hidden', !on);
+    }
+
+    async function toggleDemoModeFromAdmin(explicitVal) {
+      var aPin = getPinForRole('admin');
+      if (!aPin) {
+        alert('Només Administració pot activar o desactivar el Mode Demo.');
+        return;
+      }
+      var target = (typeof explicitVal === 'boolean') ? explicitVal : !state.demoModeEnabled;
+      setBtnBusy('btnAdmToggleDemo', true, target ? 'Activant...' : 'Desactivant...');
+      var msg = $('admDemoNotifMsg');
+      if (msg) msg.classList.add('hidden');
+      try {
+        var res = await apiPost('adminSetDemoMode', { pin: aPin, token: state.sessionToken || '', enabled: target });
+        state.demoModeEnabled = !!(res && res.demoModeEnabled);
+        applyDemoModeUI();
+
+        state.leagueData = null;
+        fleetStatusLoaded = false;
+        if (state.demoModeEnabled) {
+          ensureDemoFleetState();
+          var dm = getDemoMaintenancePayload();
+          renderFleetStatusGrids(dm.fleet.vehicles, false, dm.fleet.openIssues || []);
+          if (!$('viewLeague').classList.contains('hidden')) loadLeague(true);
+          if (!$('viewPanelManteniment').classList.contains('hidden')) renderMaintenancePanel(dm);
+        } else {
+          loadFleetStatus(true);
+          if (!$('viewLeague').classList.contains('hidden')) loadLeague(true);
+          if (!$('viewPanelManteniment').classList.contains('hidden')) loadMaintenancePanel(true);
+        }
+      } catch (err) {
+        alert(err.message || 'No s\'ha pogut canviar el Mode Demo.');
+      } finally {
+        setBtnBusy('btnAdmToggleDemo', false);
+        applyDemoModeUI();
+      }
+    }
+
+    async function sendDemoTestPush(preset) {
+      var aPin = getPinForRole('admin');
+      if (!aPin) return;
+      var presets = {
+        formacions: {
+          btn: 'btnDemoPushForm',
+          idle: 'Push Prova · Formacions',
+          target: 'formacions',
+          type: 'formacions',
+          title: '[DEMO] Formacions 2027 · Sessió i Lliga',
+          message: 'Prova de notificació per al grup de Formacions: ja podeu revisar la Lliga 2027 i el Mode Refresc.'
+        },
+        manteniment: {
+          btn: 'btnDemoPushMant',
+          idle: 'Push Prova · Manteniment',
+          target: 'manteniment',
+          type: 'urgent',
+          title: '[DEMO] Avaria Urgent · S-401',
+          message: 'Prova de notificació per a Manteniment: pèrdua de pressió a la motobomba d\'alta pressió.'
+        },
+        alfa: {
+          btn: 'btnDemoPushAlfa',
+          idle: 'Push Prova · Tots (Pla Alfa)',
+          target: 'tots',
+          type: 'alfa',
+          title: '[DEMO] Activació Pla Alfa 3 · Sabadell',
+          message: 'Prova de notificació general per a tots els voluntaris: guàrdia estàtica preventiva.'
+        }
+      };
+      var cfg = presets[preset] || presets.alfa;
+      var msg = $('admDemoNotifMsg');
+      if (msg) msg.classList.add('hidden');
+      setBtnBusy(cfg.btn, true, 'Enviant...', cfg.idle);
+      try {
+        var res = await apiPost('demoTriggerNotification', {
+          pin: aPin,
+          token: state.sessionToken || '',
+          title: cfg.title,
+          message: cfg.message,
+          target: cfg.target,
+          type: cfg.type,
+          author: state.user ? state.user.name : 'Administració (Demo)'
+        });
+        if (msg) {
+          msg.style.color = 'var(--green)';
+          msg.textContent = 'Notificació de prova enviada (' + cfg.target + ')! Estat Push: ' + (res.pushStatus || 'OK');
+          msg.classList.remove('hidden');
+        }
+        if (res && res.id) updateNotifUnreadBadge(res.id);
+      } catch (err) {
+        if (msg) {
+          msg.style.color = 'var(--ember)';
+          msg.textContent = 'Error enviant prova Push: ' + err.message;
+          msg.classList.remove('hidden');
+        }
+      } finally {
+        setBtnBusy(cfg.btn, false, null, cfg.idle);
+      }
+    }
+
+    async function adminCleanDemoNotifs() {
+      var aPin = getPinForRole('admin');
+      if (!aPin) return;
+      var msg = $('admDemoNotifMsg');
+      setBtnBusy('btnCleanDemoNotifs', true, 'Netejant...', 'Netejar avisos [DEMO]');
+      try {
+        var res = await apiPost('adminCleanDemoNotifications', { pin: aPin, token: state.sessionToken || '' });
+        state.notifications = (res && res.notifications) ? res.notifications : [];
+        if (msg) {
+          msg.style.color = 'var(--green)';
+          msg.textContent = 'Eliminats ' + (res.deletedCount || 0) + ' avisos [DEMO] de la campaneta (avisos reals intactes).';
+          msg.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (msg) {
+          msg.style.color = 'var(--ember)';
+          msg.textContent = 'Error netejant avisos [DEMO]: ' + err.message;
+          msg.classList.remove('hidden');
+        }
+      } finally {
+        setBtnBusy('btnCleanDemoNotifs', false, null, 'Netejar avisos [DEMO]');
+      }
+    }
+
+    function openDemoArea(area) {
+      tapFeedback();
+      if (area === 'league') {
+        switchBottomTab('league');
+        loadLeague(true);
+      } else if (area === 'flota') {
+        switchBottomTab('cabina');
+        showCabinaTab('check');
+        loadFleetStatus(true);
+      } else if (area === 'manteniment') {
+        enterRoleDirect('manteniment');
+      }
+    }
+
     async function adminSendBroadcastNotif() {
       var pin = getPinForRole('admin');
       if (!pin) return;
