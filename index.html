@@ -2503,6 +2503,46 @@
       font-size: 12.5px;
       font-weight: 700;
     }
+    .cal-overview {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+    .cal-overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .cal-overview-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px;
+    }
+    .cal-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+    .cal-chip strong { color: var(--green); font-weight: 800; }
+    .cal-chip span { color: var(--ink); font-weight: 700; }
 
     /* RADAR PUNTS FLUIXOS (PONENT) */
     .weak-item {
@@ -5757,6 +5797,14 @@
         <div class="kpi-mini"><strong>7 / 10</strong><span>Tall de refresc</span></div>
       </div>
 
+      <div class="cal-overview" id="calOverviewBox">
+        <div class="cal-overview-head">
+          <div class="cal-overview-title">Calendari oficial Formacions 2027</div>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="downloadAllSessionsIcs()">Descarregar totes (.ics)</button>
+        </div>
+        <div class="cal-grid" id="calOverviewGrid"></div>
+      </div>
+
       <!-- FORMACIÓ 1 -->
       <details class="study-acc" open>
         <summary>
@@ -5764,7 +5812,7 @@
             <span class="study-num">F1</span>
             <span>ADF, incendis forestals, eines i EPIs</span>
           </div>
-          <span style="color:var(--green); font-size:12px;">Disponible</span>
+          <span id="calBadge_1" style="color:var(--green); font-size:12px; white-space:nowrap;">dg. 17/01/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_1" class="cal-bar hidden"></div>
@@ -5802,7 +5850,7 @@
             <span class="study-num">F2</span>
             <span>Comunicacions, cartografia i primers auxilis</span>
           </div>
-          <span style="color:var(--muted); font-size:12px;">Temari</span>
+          <span id="calBadge_2" style="color:var(--green); font-size:12px; white-space:nowrap;">ds. 20/02/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_2" class="cal-bar hidden"></div>
@@ -5825,7 +5873,7 @@
             <span class="study-num">F3</span>
             <span>Combustibles i atac indirecte + pràctica d'eines</span>
           </div>
-          <span style="color:var(--muted); font-size:12px;">Temari</span>
+          <span id="calBadge_3" style="color:var(--green); font-size:12px; white-space:nowrap;">dg. 14/03/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_3" class="cal-bar hidden"></div>
@@ -5844,7 +5892,7 @@
             <span class="study-num">F4</span>
             <span>Meteorologia, orientació i Pla Alfa</span>
           </div>
-          <span style="color:var(--muted); font-size:12px;">Temari</span>
+          <span id="calBadge_4" style="color:var(--green); font-size:12px; white-space:nowrap;">ds. 17/04/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_4" class="cal-bar hidden"></div>
@@ -5863,7 +5911,7 @@
             <span class="study-num">F5</span>
             <span>Conducció 4×4 i atac directe + pràctica</span>
           </div>
-          <span style="color:var(--muted); font-size:12px;">Temari</span>
+          <span id="calBadge_5" style="color:var(--green); font-size:12px; white-space:nowrap;">dg. 16/05/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_5" class="cal-bar hidden"></div>
@@ -5881,7 +5929,7 @@
             <span class="study-num">F6</span>
             <span>Protocols i simulacre final</span>
           </div>
-          <span style="color:var(--muted); font-size:12px;">Temari</span>
+          <span id="calBadge_6" style="color:var(--green); font-size:12px; white-space:nowrap;">ds. 12/06/2027</span>
         </summary>
         <div class="study-body">
           <div id="calSlot_6" class="cal-bar hidden"></div>
@@ -10734,39 +10782,87 @@
     /* ========================================================================
      * CALENDARI FORMACIONS 2027 + EXPORTACIÓ .ICS (ANDROID / IPHONE)
      * ======================================================================== */
+    var DEFAULT_CALENDAR_2027 = [
+      { session: 'Formació 1', title: 'ADF, incendis forestals, eines i EPIs', date: '2027-01-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
+      { session: 'Formació 2', title: 'Comunicacions, cartografia i primers auxilis', date: '2027-02-20', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
+      { session: 'Formació 3', title: "Combustibles i atac indirecte + pràctica d'eines", date: '2027-03-14', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
+      { session: 'Formació 4', title: 'Meteorologia, orientació i Pla Alfa', date: '2027-04-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
+      { session: 'Formació 5', title: 'Conducció 4x4 i atac directe + pràctica', date: '2027-05-16', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
+      { session: 'Formació 6', title: 'Protocols i simulacre final', date: '2027-06-12', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' }
+    ];
     var calendarMap = {};
 
+    function mergeCalendarWithDefaults(calList) {
+      var byKey = {};
+      (calList || []).forEach(function(item) {
+        if (item && item.session) byKey[String(item.session).trim()] = item;
+      });
+      var merged = DEFAULT_CALENDAR_2027.map(function(def) {
+        var inc = byKey[def.session];
+        if (!inc) return Object.assign({}, def);
+        return {
+          session: def.session,
+          title: (inc.title && String(inc.title).trim()) || def.title,
+          date: (inc.date && /^\d{4}-\d{2}-\d{2}$/.test(String(inc.date).trim())) ? String(inc.date).trim() : def.date,
+          startTime: (inc.startTime && String(inc.startTime).trim()) || def.startTime,
+          endTime: (inc.endTime && String(inc.endTime).trim()) || def.endTime,
+          location: (inc.location && String(inc.location).trim()) || def.location
+        };
+      });
+      (calList || []).forEach(function(item) {
+        if (item && item.session && !merged.some(function(x) { return x.session === String(item.session).trim(); })) {
+          merged.push(item);
+        }
+      });
+      return merged;
+    }
+
+    function formatCalDateHuman(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+      var pts = isoDate.split('-');
+      var dt = new Date(Date.UTC(Number(pts[0]), Number(pts[1]) - 1, Number(pts[2]), 12, 0, 0));
+      var days = ['dg.', 'dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.'];
+      var wd = days[dt.getUTCDay()] || '';
+      return wd + ' ' + pts[2] + '/' + pts[1] + '/' + pts[0];
+    }
+
     function renderCalendarSlots(calList) {
-      if (!calList || !calList.length) return;
-      calList.forEach(function(item) {
+      var list = mergeCalendarWithDefaults(calList);
+      var grid = $('calOverviewGrid');
+      var chips = [];
+      list.forEach(function(item) {
         calendarMap[item.session] = item;
         var m = String(item.session || '').match(/(\d+)/);
         if (!m) return;
-        var slot = $('calSlot_' + m[1]);
-        if (!slot) return;
-        slot.classList.remove('hidden');
+        var num = m[1];
+        var slot = $('calSlot_' + num);
+        var badge = $('calBadge_' + num);
         if (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
-          var pts = item.date.split('-');
-          var dFmt = pts[2] + '/' + pts[1] + '/' + pts[0];
-          slot.innerHTML = '<span>Data: <strong>' + dFmt + '</strong> · ' + escapeHtml(item.startTime) + '–' + escapeHtml(item.endTime) + ' h · ' + escapeHtml(item.location) + '</span>'
-            + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="downloadSessionIcs(\'' + escapeHtml(item.session) + '\')">Afegir al calendari (.ics)</button>';
+          var dFmt = formatCalDateHuman(item.date);
+          if (badge) badge.textContent = dFmt;
+          chips.push('<div class="cal-chip"><strong>F' + num + '</strong><span>' + escapeHtml(dFmt) + '</span></div>');
+          if (slot) {
+            slot.classList.remove('hidden');
+            slot.innerHTML = '<span>Data: <strong>' + escapeHtml(dFmt) + '</strong> · ' + escapeHtml(item.startTime) + '–' + escapeHtml(item.endTime) + ' h · ' + escapeHtml(item.location) + '</span>'
+              + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="downloadSessionIcs(\'' + escapeHtml(item.session) + '\')">Afegir al calendari (.ics)</button>';
+          }
         } else {
-          slot.innerHTML = '<span style="color:var(--muted);">Data oficial pendent de confirmar · ' + escapeHtml(item.startTime) + '–' + escapeHtml(item.endTime) + ' h · ' + escapeHtml(item.location) + '</span>';
+          if (badge) badge.textContent = 'Pendent';
+          if (slot) {
+            slot.classList.remove('hidden');
+            slot.innerHTML = '<span style="color:var(--muted);">Data oficial pendent de confirmar · ' + escapeHtml(item.startTime) + '–' + escapeHtml(item.endTime) + ' h · ' + escapeHtml(item.location) + '</span>';
+          }
         }
       });
+      if (grid) grid.innerHTML = chips.join('');
     }
 
-    function downloadSessionIcs(sessionName) {
-      var item = calendarMap[sessionName];
-      if (!item || !item.date) return;
+    function buildVeventLines(item) {
       var d = item.date.replace(/-/g, '');
       var sT = (item.startTime || '09:00').replace(':', '') + '00';
       var eT = (item.endTime || '13:00').replace(':', '') + '00';
-      var uid = 'adf247-' + d + '-' + sessionName.replace(/\s+/g, '') + '@adfsabadell.cat';
-      var ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//ADF Sabadell 247//Formacions 2027//CA',
+      var uid = 'adf247-' + d + '-' + item.session.replace(/\s+/g, '') + '@adfsabadell.cat';
+      return [
         'BEGIN:VEVENT',
         'UID:' + uid,
         'DTSTART;TZID=Europe/Madrid:' + d + 'T' + sT,
@@ -10779,19 +10875,45 @@
         'ACTION:DISPLAY',
         'DESCRIPTION:Recordatori formació ADF Sabadell 247 demà',
         'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+        'END:VEVENT'
+      ];
+    }
 
+    function triggerIcsDownload(lines, filename) {
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//ADF Sabadell 247//Formacions 2027//CA'
+      ].concat(lines).concat(['END:VCALENDAR']).join('\r\n');
       var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'ADF247_' + sessionName.replace(/\s+/g, '_') + '.ics';
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function downloadSessionIcs(sessionName) {
+      var item = calendarMap[sessionName];
+      if (!item || !item.date) return;
+      triggerIcsDownload(buildVeventLines(item), 'ADF247_' + sessionName.replace(/\s+/g, '_') + '.ics');
+    }
+
+    function downloadAllSessionsIcs() {
+      var list = DEFAULT_CALENDAR_2027.map(function(def) {
+        return calendarMap[def.session] || def;
+      }).filter(function(item) {
+        return item && item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date);
+      });
+      if (!list.length) return;
+      var lines = [];
+      list.forEach(function(item) {
+        lines = lines.concat(buildVeventLines(item));
+      });
+      triggerIcsDownload(lines, 'ADF247_Formacions_2027.ics');
     }
 
     /* ========================================================================
@@ -15748,8 +15870,10 @@
       refreshInstallUI();
       try {
         var cachedCal = JSON.parse(localStorage.getItem('adf247_cal_cache') || '[]');
-        if (cachedCal.length) renderCalendarSlots(cachedCal);
-      } catch (e) {}
+        renderCalendarSlots(cachedCal);
+      } catch (e) {
+        renderCalendarSlots([]);
+      }
       splashTimer = setTimeout(dismissSplash, 3000);
       initSessionWatcher();
       initApp();
