@@ -1022,7 +1022,7 @@
       color: var(--muted);
       margin: 14px 0 6px;
     }
-    input[type="text"], input[type="password"], select, textarea {
+    input[type="text"], input[type="password"], input[type="time"], input[type="date"], select, textarea {
       width: 100%;
       padding: 12px 14px;
       border: 2px solid var(--rule);
@@ -1034,6 +1034,70 @@
       outline: none;
       font-family: inherit;
     }
+    html.dark-mode input[type="time"], html.dark-mode input[type="date"] {
+      color-scheme: dark;
+    }
+    .time-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .time-trio-grid { gap: 5px; }
+      .time-trio-grid input[type="time"] { padding: 8px 5px !important; font-size: 13px !important; }
+    }
+    .time-mini-lbl {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .chk-veh-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+    @media (max-width: 460px) { .chk-veh-grid { grid-template-columns: repeat(2, 1fr); } }
+    .chk-veh-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 6px;
+      border-radius: 9px;
+      border: 1.8px solid var(--rule);
+      background: var(--white);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chk-veh-pill:has(input:checked) {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .chk-veh-pill input { width: 16px; height: 16px; accent-color: var(--green); margin: 0; }
+    #intPickerLeafletMap {
+      width: 100%;
+      height: 310px;
+      z-index: 1;
+    }
+    .mem-cfg-subhead {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green);
+      margin: 10px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mem-cfg-subhead:first-child { margin-top: 2px; }
     input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; }
 
     .seg-group {
@@ -3892,6 +3956,38 @@
     </div>
   </div>
 
+  <!-- MODAL SELECTOR DE PUNT AL MAPA (XINXETA · INTERVENCIONS) -->
+  <div id="intMapPickerModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="Triar punt al mapa">
+    <div class="compass-card" style="max-width:480px; text-align:left; padding:16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Ubicació d'intervenció · Xinxeta</div>
+          <h2 style="margin:0; font-size:18px;">Tria el punt exacte al mapa</h2>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:12px;" onclick="closeIntMapPicker()">Tancar</button>
+      </div>
+      <p class="sub" style="font-size:12px; margin-bottom:8px;">Toca sobre el mapa o arrossega la xinxeta vermella fins al punt exacte de l'incendi.</p>
+
+      <div class="tri-map-wrap" style="margin:0 0 10px;">
+        <div class="tri-map-layers">
+          <button type="button" id="btnPickMapTopo" class="map-layer-btn active" onclick="switchIntPickerLayer('topo')">Topogràfic ICGC</button>
+          <button type="button" id="btnPickMapSat" class="map-layer-btn" onclick="switchIntPickerLayer('sat')">Satèl·lit ICGC</button>
+          <button type="button" id="btnPickMapOsm" class="map-layer-btn" onclick="switchIntPickerLayer('osm')">Mapa carrers</button>
+        </div>
+        <div id="intPickerLeafletMap"></div>
+      </div>
+
+      <div id="intPickerCoordReadout" style="background:var(--paper); border:1.5px solid var(--rule); border-radius:9px; padding:8px 10px; font-size:12.5px; font-weight:800; color:var(--ink); margin-bottom:10px;">
+        Toca el mapa per col·locar la xinxeta.
+      </div>
+
+      <div class="btn-row" style="gap:8px;">
+        <button type="button" id="btnPickerMyGps" class="btn btn-outline btn-sm" onclick="centerIntMapPickerOnGps()">La meva posició</button>
+        <button type="button" id="btnConfirmIntMapPoint" class="btn btn-primary btn-sm" onclick="confirmIntMapPicker()" disabled>Confirmar punt</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL INSTAL·LAR L'APP AL MÒBIL (ANDROID + iOS) -->
   <div id="installModal" class="compass-modal hidden" role="dialog" aria-modal="true" aria-label="Instal·lar l'aplicació">
     <div class="compass-card" style="max-width:410px;">
@@ -5561,59 +5657,69 @@
               <div>
                 <label class="field-lbl" for="intAvis">Origen avís</label>
                 <select id="intAvis">
-                  <option value="112">112</option>
+                  <option value="Control Central" selected>Control Central</option>
                   <option value="V-10">V-10 (Control Vallès)</option>
                   <option value="Propi">Propi (guàrdia)</option>
                   <option value="Torres">Torres</option>
-                  <option value="Control Central">Control Central</option>
+                  <option value="Policia Local / Altres">Policia Local / Altres</option>
                 </select>
               </div>
               <div>
                 <label class="field-lbl" for="intTipus">Tipus d'incendi</label>
                 <select id="intTipus">
-                  <option value="Matolls">Matolls</option>
-                  <option value="Conreu">Conreu</option>
-                  <option value="Matolls i forestal">Matolls i forestal</option>
                   <option value="Forestal">Forestal</option>
-                  <option value="Restes veg.">Restes vegetals</option>
-                  <option value="Canyes">Canyes</option>
+                  <option value="Agrícola">Agrícola</option>
+                  <option value="Matolls" selected>Matolls</option>
+                  <option value="Forestal i matolls">Forestal i matolls</option>
+                  <option value="Conreu">Conreu</option>
+                  <option value="Canyes / Riera">Canyes / Riera</option>
+                  <option value="Restes vegetals">Restes vegetals</option>
+                  <option value="Urbà / Periurbà">Urbà / Periurbà</option>
+                  <option value="Altres">Altres</option>
                 </select>
               </div>
             </div>
+
             <div class="two-col">
               <div>
                 <label class="field-lbl" for="intSup">Superfície (m²)</label>
                 <input type="text" id="intSup" inputmode="numeric" placeholder="Ex: 500" maxlength="12" />
               </div>
               <div>
-                <label class="field-lbl" for="intVeh">Vehicle principal</label>
-                <select id="intVeh">
-                  <option value="401">S-401</option>
-                  <option value="402">S-402</option>
-                  <option value="403">S-403</option>
-                  <option value="200">S-200</option>
-                </select>
-              </div>
-            </div>
-            <div class="two-col">
-              <div>
-                <label class="field-lbl" for="intHora">Hora avís / Arribada / Fi</label>
-                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;">
-                  <input type="text" id="intHora" placeholder="Avís" maxlength="5" style="padding:9px 6px; font-size:13px;" />
-                  <input type="text" id="intHoraArr" placeholder="Arrib." maxlength="5" style="padding:9px 6px; font-size:13px;" />
-                  <input type="text" id="intHoraFi" placeholder="Fi" maxlength="5" style="padding:9px 6px; font-size:13px;" />
-                </div>
-              </div>
-              <div>
                 <label class="field-lbl" for="intVols">Voluntaris · Afegits</label>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-                  <input type="text" id="intVols" inputmode="numeric" placeholder="Dotació (ex: 3)" maxlength="4" style="padding:9px 8px; font-size:13px;" />
-                  <input type="text" id="intVolsAfeg" inputmode="numeric" placeholder="Afegits" maxlength="4" style="padding:9px 8px; font-size:13px;" />
+                  <input type="text" id="intVols" inputmode="numeric" placeholder="Dotació (ex: 3)" maxlength="4" style="padding:10px 8px; font-size:13.5px;" />
+                  <input type="text" id="intVolsAfeg" inputmode="numeric" placeholder="Afegits" maxlength="4" style="padding:10px 8px; font-size:13.5px;" />
                 </div>
               </div>
             </div>
-            <label class="field-lbl" for="intVehAfeg">Vehicles propis afegits (opcional)</label>
-            <input type="text" id="intVehAfeg" placeholder="Ex: 200+402" maxlength="40" />
+
+            <label class="field-lbl">Hora avís / Arribada / Fi</label>
+            <div class="time-trio-grid">
+              <div>
+                <label class="time-mini-lbl" for="intHora">Avís</label>
+                <input type="time" id="intHora" style="padding:9px 8px; font-size:14px;" />
+              </div>
+              <div>
+                <label class="time-mini-lbl" for="intHoraArr">Arribada</label>
+                <input type="time" id="intHoraArr" style="padding:9px 8px; font-size:14px;" />
+              </div>
+              <div>
+                <label class="time-mini-lbl" for="intHoraFi">Finalització</label>
+                <input type="time" id="intHoraFi" style="padding:9px 8px; font-size:14px;" />
+              </div>
+            </div>
+
+            <label class="field-lbl">Vehicles ADF Sabadell (pots marcar-ne diversos)</label>
+            <div id="intVehMulti" class="chk-veh-grid">
+              <label class="chk-veh-pill"><input type="checkbox" name="intVehChk" value="401" checked /> S-401</label>
+              <label class="chk-veh-pill"><input type="checkbox" name="intVehChk" value="402" /> S-402</label>
+              <label class="chk-veh-pill"><input type="checkbox" name="intVehChk" value="403" /> S-403</label>
+              <label class="chk-veh-pill"><input type="checkbox" name="intVehChk" value="200" /> S-200</label>
+            </div>
+
+            <label class="field-lbl" for="intVehAfeg">Vehicles d'altres ADF (opcional)</label>
+            <input type="text" id="intVehAfeg" placeholder="Ex: ADF Castellar 401, ADF Terrassa..." maxlength="80" />
 
             <div class="chk-mini-grid">
               <label class="chk-mini"><input type="checkbox" id="intPrimera" checked /> Primera intervenció</label>
@@ -5623,9 +5729,10 @@
             </div>
 
             <label class="field-lbl" for="intCoords">Coordenades GPS del punt (per al Mapa de la Memòria)</label>
-            <div class="btn-row" style="gap:6px;">
-              <input type="text" id="intCoords" placeholder="Ex: 41.54820, 2.11850 (opcional)" style="flex:2; min-width:150px; font-size:13px;" />
+            <input type="text" id="intCoords" placeholder="Ex: 41.54820, 2.11850 (opcional)" style="font-size:13.5px; margin-bottom:7px;" />
+            <div class="btn-row" style="gap:6px; margin-bottom:4px;">
               <button type="button" id="btnIntGps" class="btn btn-outline btn-sm" onclick="fillInterventionGps()">GPS aquí</button>
+              <button type="button" id="btnIntMapPick" class="btn btn-primary btn-sm" style="background:var(--blue); color:#fff;" onclick="openIntMapPicker()">Triar al mapa (xinxeta)</button>
             </div>
 
             <label class="field-lbl" for="intNotes">Observacions (opcional)</label>
@@ -5729,29 +5836,35 @@
 
           <details class="study-acc" style="margin-bottom:0;">
             <summary style="padding:12px 14px; font-size:14px;">
-              <span style="color:var(--green);">Editar dades anuals de la Memòria (Cens i Catalunya)</span>
-              <span style="color:var(--muted); font-size:12px;">Memoria_Config</span>
+              <span style="color:var(--green);">Configuració anual de la Memòria (Voluntariat i dades generals)</span>
+              <span style="color:var(--muted); font-size:12px;">Opcional</span>
             </summary>
             <div class="study-body" style="padding:12px 14px;">
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); gap:6px;">
+              <p class="sub" style="font-size:12px; margin-bottom:10px;">Aquestes dades omplen l'apartat de <strong>Voluntariat</strong> (cap. 3), la <strong>Taula 01 d'incendis a Catalunya</strong> i el text de <strong>Context de campanya</strong> del Word.</p>
+
+              <div class="mem-cfg-subhead">1. Voluntariat i permisos de conduir · ADF Sabadell</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:6px;">
                 <div><label class="field-lbl" for="memVolTotal" style="margin:0 0 3px; font-size:10px;">Total vol.</label><input type="text" id="memVolTotal" inputmode="numeric" value="25" style="padding:7px; font-size:13px;" /></div>
-                <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10px;">Actuació (V)</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
-                <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10px;">Interv. (G)</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
-                <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10px;">Permís B1</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memVolVerd" style="margin:0 0 3px; font-size:10px;">Carnet Verd</label><input type="text" id="memVolVerd" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memVolGroc" style="margin:0 0 3px; font-size:10px;">Carnet Groc</label><input type="text" id="memVolGroc" inputmode="numeric" value="19" style="padding:7px; font-size:13px;" /></div>
+                <div><label class="field-lbl" for="memPermB" style="margin:0 0 3px; font-size:10px;">Permís B</label><input type="text" id="memPermB" inputmode="numeric" value="24" style="padding:7px; font-size:13px;" /></div>
                 <div><label class="field-lbl" for="memPermC" style="margin:0 0 3px; font-size:10px;">Permís C</label><input type="text" id="memPermC" inputmode="numeric" value="6" style="padding:7px; font-size:13px;" /></div>
               </div>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(90px, 1fr)); gap:6px; margin-top:8px;">
-                <div><label class="field-lbl" for="memCatInc" style="margin:0 0 3px; font-size:10px;">Cat. Incendis</label><input type="text" id="memCatInc" placeholder="Ex: 444" style="padding:7px; font-size:12.5px;" /></div>
-                <div><label class="field-lbl" for="memCatHa" style="margin:0 0 3px; font-size:10px;">Cat. Ha total</label><input type="text" id="memCatHa" placeholder="4.026,89" style="padding:7px; font-size:12.5px;" /></div>
-                <div><label class="field-lbl" for="memCatArb" style="margin:0 0 3px; font-size:10px;">Arbrada</label><input type="text" id="memCatArb" placeholder="2.098,51" style="padding:7px; font-size:12.5px;" /></div>
-                <div><label class="field-lbl" for="memCatNoArb" style="margin:0 0 3px; font-size:10px;">No arbrada</label><input type="text" id="memCatNoArb" placeholder="1.199,09" style="padding:7px; font-size:12.5px;" /></div>
-                <div><label class="field-lbl" for="memCatPct" style="margin:0 0 3px; font-size:10px;">% forestal</label><input type="text" id="memCatPct" placeholder="0,25" style="padding:7px; font-size:12.5px;" /></div>
+
+              <div class="mem-cfg-subhead">2. Dades oficials d'incendis a Catalunya (Taula 01 · opcional)</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(92px, 1fr)); gap:6px;">
+                <div><label class="field-lbl" for="memCatInc" style="margin:0 0 3px; font-size:10px;">Incendis Cat.</label><input type="text" id="memCatInc" placeholder="Ex: 444" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatHa" style="margin:0 0 3px; font-size:10px;">Ha totals</label><input type="text" id="memCatHa" placeholder="Ex: 4.026,89" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatArb" style="margin:0 0 3px; font-size:10px;">Ha arbrada</label><input type="text" id="memCatArb" placeholder="Ex: 2.098,51" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatNoArb" style="margin:0 0 3px; font-size:10px;">Ha no arbrada</label><input type="text" id="memCatNoArb" placeholder="Ex: 1.199,09" style="padding:7px; font-size:12.5px;" /></div>
+                <div><label class="field-lbl" for="memCatPct" style="margin:0 0 3px; font-size:10px;">% forestal</label><input type="text" id="memCatPct" placeholder="Ex: 0,25" style="padding:7px; font-size:12.5px;" /></div>
               </div>
-              <label class="field-lbl" for="memCtxText" style="margin-top:8px;">Context meteorològic i balanç campanya (apartat 8.1)</label>
-              <textarea id="memCtxText" rows="2" placeholder="Deixa en blanc per mantenir el text desat a la pestanya «Memoria_Config»..." style="font-size:12.5px; padding:8px;"></textarea>
+
+              <div class="mem-cfg-subhead">3. Context meteorològic i balanç de campanya (Apartat 8.1)</div>
+              <textarea id="memCtxText" rows="2" placeholder="Deixa en blanc per mantenir el text desat al Google Sheet..." style="font-size:12.5px; padding:8px;"></textarea>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
                 <span id="memCfgSaveMsg" style="font-size:12px; font-weight:800; color:var(--green);" class="hidden"></span>
-                <button type="button" id="btnSaveMemCfg" class="btn btn-outline btn-sm" onclick="saveMemoriaConfigFromAdmin()">Desar dades de l'any al Sheet</button>
+                <button type="button" id="btnSaveMemCfg" class="btn btn-outline btn-sm" onclick="saveMemoriaConfigFromAdmin()">Desar configuració al Sheet</button>
               </div>
             </div>
           </details>
@@ -5800,28 +5913,11 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_1" class="cal-bar hidden"></div>
-          <strong>Bloc 1 · L'ADF Sabadell 247</strong>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Sessió introductòria sobre el funcionament de l'agrupació, el comportament bàsic del foc i la seguretat individual.</p>
           <ul>
-            <li>Neixen el <strong>1986</strong> a Catalunya (Foc Verd); l'ADF Sabadell es constitueix el <strong>1995</strong> (Ajuntament + propietaris + voluntariat).</li>
-            <li><strong>40%</strong> del terme (1.516 ha) és forestal i agrari: 908 ha de bosc, 438 ha de conreus i 170 ha de matollar i rieres (4,26% de la comarca).</li>
-            <li>Estructura: Local (<code>L247</code>) → Federació Vallès Occ. (<code>L516</code>) → Secretariat (<code>SFADF</code>).</li>
-            <li>Carnet verd (prevenció, fora de zona calenta) vs. carnet groc (zona calenta + EPI ignífug complet).</li>
-            <li>WhatsApp: Sense àudios, breu i respondre en <strong>&lt;48 h</strong>.</li>
-          </ul>
-          <strong>Bloc 2 · Introducció als incendis forestals</strong>
-          <ul>
-            <li><strong>Incendi forestal:</strong> Foc que es propaga <strong>sense control</strong> per una superfície forestal.</li>
-            <li><strong>Triangle del foc:</strong> Combustible (eliminació) · Oxigen 21% (sufocació) · Calor (refredament).</li>
-            <li><strong>Propagació:</strong> Conducció (contacte), radiació (ones que preescalfen) i <strong>convecció</strong> (columna ascendent → focus secundaris).</li>
-            <li><strong>Anatomia:</strong> Cap, cua, flanc dret/esquerre (mirant des del punt d'inici cap al cap), dit/llengua, illa (sense cremar) i focus secundari.</li>
-            <li><strong>Fases:</strong> Actiu → Estabilitzat → Controlat → <strong>Extingit (només Bombers)</strong>.</li>
-          </ul>
-          <strong>Bloc 3 · Eines i EPIs</strong>
-          <ul>
-            <li><strong>Premissa innegociable:</strong> «Si no veig que el material funciona o no em sento segur, no entro.»</li>
-            <li>Roba ignífuga: <strong>PROHIBIT suavitzant</strong>; roba interior de cotó 100%; aigua de boca (1,5–2 L) sempre obligatòria.</li>
-            <li>Eines manuals: Gorgui V1/V2 (4 en 1), Pulaski (destral + aixada), podall, McLeod (decapat), motxilla de 17,5 L i batefocs (aixafar cap al cremat, mai ventar).</li>
-            <li>Seguretat: Distància mínima de <strong>3 metres</strong> (1,5 × eina), funda al transport i fulla cap enfora. Motoserra: Només personal format + EPI antitall + carregar barreja i oli alhora.</li>
+            <li><strong>L'ADF Sabadell 247:</strong> història, territori forestal i agrari, estructura organitzativa, diferències entre carnets i funcionament intern de convocatòries.</li>
+            <li><strong>Introducció als incendis forestals:</strong> definició, elements del foc, mecanismes de propagació, parts de l'incendi i fases oficials d'evolució.</li>
+            <li><strong>Eines manuals, mecàniques i EPIs:</strong> criteris de seguretat personal, ús i manteniment de la roba ignífuga, dotació d'eines de camp i pautes bàsiques d'operació.</li>
           </ul>
           <button id="btnF1Refresc" class="btn btn-primary" onclick="jumpToRefresc('Formació 1')" disabled>Test de refresc bloquejat fins passada la formació</button>
         </div>
@@ -5838,10 +5934,11 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_2" class="cal-bar hidden"></div>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Bloc tècnic per dominar la ràdio, la lectura de mapes del terme i l'actuació sanitària inicial en emergències.</p>
           <ul>
-            <li><strong>Comunicacions:</strong> Xarxes 150 MHz (C16 comarcal, SBD 1 intern, C4/C7 directes), 80 MHz, RESCAT (TETRA), emissores fixes/mòbils/portàtils, disciplina PTT, alfabet ICAO, control ràdio (0/5–5/5) i cant de columnes.</li>
-            <li><strong>Cartografia:</strong> Escales ICGC (1:25.000), corbes de nivell, coordenades UTM (fus 31T) i quadrícules SOC, toponímia local crítica (Rodal, Sant Pau de Riu-sec, Togores, Can Deu, Can Bonvilar) i límits amb municipis veïns.</li>
-            <li><strong>Primers auxilis:</strong> Identificació de cremades greus (avís immediat al 112), actuació en cremades lleus en 5 passos (protegir, refredar amb aigua a 15–25 ºC durant 10–15 min, mai gel ni rebentar butllofes), cop de calor, inhalació de fum (CO) i ús de la farmaciola del vehicle.</li>
+            <li><strong>Comunicacions:</strong> xarxes de ràdio i repetidors, disciplina de conversa, alfabet aeronàutic, control ràdio i protocol de cant de columnes.</li>
+            <li><strong>Cartografia:</strong> lectura de mapes topogràfics, escales, sistema de coordenades, toponímia clau del Rodal i límits municipals.</li>
+            <li><strong>Primers auxilis:</strong> valoració inicial, actuació davant cremades, cop de calor, inhalació de fum i contingut de la farmaciola dels vehicles.</li>
           </ul>
           <div id="f2ManualBtns" class="btn-row" style="margin-top:6px;">
             <button class="btn btn-outline btn-sm" onclick="openManualSection('radio')">Obrir ràdio i canals</button>
@@ -5861,10 +5958,11 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_3" class="cal-bar hidden"></div>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Comprensió de la vegetació com a combustible i treball pràctic sobre el terreny amb eines manuals.</p>
           <ul>
-            <li><strong>Combustibles:</strong> Lògica del combustible (model de combustible abans que botànica), disponibilitat, humitat del combustible fi mort, continuïtat horitzontal i vertical (efecte escala cap a capçades).</li>
-            <li><strong>Atac indirecte (Manual Bombers 2010):</strong> Criteris d'elecció, ancoratge, aprofitament de discontinuïtats i obertura de línia de defensa fins a terra mineral.</li>
-            <li><strong>Pràctica de camp:</strong> Treball en filera progressiva (marcar, tallar, cavar, raspar), ergonomia i distància de seguretat de 3 metres.</li>
+            <li><strong>Combustibles forestals:</strong> models de combustible, disponibilitat, humitat i continuïtat horitzontal i vertical de la massa forestal.</li>
+            <li><strong>Atac indirecte:</strong> criteris d'elecció, ancoratge, aprofitament de discontinuïtats i obertura de línies de defensa.</li>
+            <li><strong>Pràctica de camp:</strong> treball coordinat en filera progressiva, ergonomia i distàncies de seguretat.</li>
           </ul>
         </div>
       </details>
@@ -5880,10 +5978,11 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_4" class="cal-bar hidden"></div>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Factors ambientals que condicionen el risc d'incendi i tècniques d'orientació i localització de columnes.</p>
           <ul>
-            <li><strong>Meteorologia:</strong> Temperatura, humitat relativa, vent, regla 30-30-30, vents locals (marinades, vall/muntanya) i sinòptics (ponent, tramuntana), i lectura d'avisos del Meteocat.</li>
-            <li><strong>Orientació:</strong> Ús de la brúixola sobre mapa, azimut, triangulació de columnes de fum amb ADF veïnes i orientació sobre terreny.</li>
-            <li><strong>Pla Alfa:</strong> Funcionament dels 5 nivells (0 a 4) d'Agents Rurals, restriccions i operativa de guàrdies de l'ADF Sabadell.</li>
+            <li><strong>Meteorologia aplicada:</strong> temperatura, humitat, règims de vents locals i sinòptics, indicadors de risc i interpretació d'avisos oficials.</li>
+            <li><strong>Orientació i triangulació:</strong> ús de la brúixola sobre mapa, presa d'azimuts i localització coordinada de columnes de fum.</li>
+            <li><strong>Pla Alfa:</strong> funcionament dels nivells de perill, restriccions vigents i organització de les guàrdies de vigilància.</li>
           </ul>
         </div>
       </details>
@@ -5899,9 +5998,10 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_5" class="cal-bar hidden"></div>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Sessió teoricopràctica centrada en la flota tot terreny i les maniobres amb aigua.</p>
           <ul>
-            <li><strong>Conducció 4×4:</strong> Reductora, bloqueigs de diferencial, centre de gravetat amb aigua, angles, pistes forestals, roderes, pendents, manteniment (nivells, desconnectador) i posicionament segur en incendi.</li>
-            <li><strong>Hidràulica i atac directe:</strong> Domini total de les motobombes (S-200 i 400), engegada, aspiració, hidrant EDAR Sant Pau, desplegament i recollida de mànegues, atac combinat d'aigua + eina i liquidació.</li>
+            <li><strong>Conducció 4×4:</strong> circulació segura per pistes forestals, gestió de pesos i pendents, revisió del vehicle i posicionament tàctic en intervenció.</li>
+            <li><strong>Hidràulica i atac directe:</strong> operació de motobombes, punts de càrrega d'aigua, desplegament i recollida de línies i treball combinat amb eina manual.</li>
           </ul>
         </div>
       </details>
@@ -5917,9 +6017,10 @@
         </summary>
         <div class="study-body">
           <div id="calSlot_6" class="cal-bar hidden"></div>
+          <p class="sub" style="font-size:13px; margin-bottom:8px;">Tancament del pla formatiu abans de la campanya d'estiu amb exercici pràctic integrat.</p>
           <ul>
-            <li><strong>Protocols:</strong> Activació (prealerta / alerta), altes a controladf.cat, cadena de comandament, rols incompatibles, integració amb Bombers i Agents Rurals, protocol L.A.C.E.S. / OCEL i tancament postservei.</li>
-            <li><strong>Simulacre final:</strong> Escenari complet abans de Sant Joan integrant comunicacions, cartografia, conducció, bomba, atac i <em>debriefing</em> d'equip.</li>
+            <li><strong>Protocols operatius:</strong> activació i mobilització, cadena de comandament, integració amb Bombers i Agents Rurals, seguretat en zona calenta i tancament postservei.</li>
+            <li><strong>Simulacre final:</strong> escenari complet integrant comunicacions, orientació, conducció, bomba, atac i avaluació posterior d'equip.</li>
           </ul>
         </div>
       </details>
@@ -5964,7 +6065,7 @@
         <button type="button" id="roleCardAdmin" class="role-card role-admin" onclick="selectGestioRole('admin')">
           <div>
             <div class="role-card-title">Administració</div>
-            <div class="role-card-desc">Estat general de campanya, Pla Alfa automàtic, gestió d'usuaris, avisos Push i Memòria Anual (Word i cens).</div>
+            <div class="role-card-desc">Estat general de campanya, Pla Alfa automàtic, gestió d'usuaris, avisos Push i Memòria Anual (Word i configuració).</div>
           </div>
           <div><span id="roleBadgeAdmin" class="role-badge">PIN Administració</span></div>
         </button>
@@ -6048,7 +6149,7 @@
       <div class="adm-refresc-bar" style="margin-top:12px; border-color:var(--green); background:var(--green-soft);">
         <div>
           <div style="font-size:14px; font-weight:900; color:var(--green);">Memòria d'Activitat (Apartat dedicat)</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el document editable en Word (.docx, A4 Vertical / Horitzontal), edita el cens anual o puja fotografies de campanya.</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Genera el document editable en Word (.docx, A4 Vertical / Horitzontal), actualitza les dades anuals de voluntariat o puja fotografies de campanya.</div>
         </div>
         <div class="btn-row" style="flex:0 0 auto; gap:8px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="openMemoriaFromAdmin('pdf')">Obrir Generador Memòria</button>
@@ -10822,6 +10923,20 @@
       return wd + ' ' + pts[2] + '/' + pts[1] + '/' + pts[0];
     }
 
+    function buildGoogleCalUrl(item) {
+      var d = String(item.date || '').replace(/-/g, '');
+      var sT = String(item.startTime || '09:00').replace(':', '').slice(0, 4) + '00';
+      var eT = String(item.endTime || '13:00').replace(':', '').slice(0, 4) + '00';
+      var title = 'ADF Sabadell 247 · ' + item.session + ' (' + item.title + ')';
+      var details = 'Sessió oficial de formació Campanya Forestal 2027 · ADF Sabadell 247.';
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent(title)
+        + '&dates=' + encodeURIComponent(d + 'T' + sT + '/' + d + 'T' + eT)
+        + '&ctz=Europe%2FMadrid'
+        + '&location=' + encodeURIComponent(item.location || 'Base ADF Sabadell (Brigades)')
+        + '&details=' + encodeURIComponent(details);
+    }
+
     function renderCalendarSlots(calList) {
       var list = mergeCalendarWithDefaults(calList);
       var grid = $('calOverviewGrid');
@@ -10840,7 +10955,10 @@
           if (slot) {
             slot.classList.remove('hidden');
             slot.innerHTML = '<span>Data: <strong>' + escapeHtml(dFmt) + '</strong> · ' + escapeHtml(item.startTime) + '–' + escapeHtml(item.endTime) + ' h · ' + escapeHtml(item.location) + '</span>'
-              + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="downloadSessionIcs(\'' + escapeHtml(item.session) + '\')">Afegir al calendari (.ics)</button>';
+              + '<div style="display:flex; gap:6px; flex-wrap:wrap;">'
+              + '<a class="btn btn-primary btn-sm" style="text-decoration:none; padding:5px 10px; font-size:12px;" href="' + buildGoogleCalUrl(item) + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>'
+              + '<button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" onclick="downloadSessionIcs(\'' + escapeHtml(item.session) + '\')">Arxiu .ics</button>'
+              + '</div>';
           }
         } else {
           if (badge) badge.textContent = 'Pendent';
@@ -10853,23 +10971,72 @@
       if (grid) grid.innerHTML = chips.join('');
     }
 
+    function icsEscapeText(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+    }
+
+    function icsAsciiSlug(str) {
+      return String(str || 'event')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'event';
+    }
+
+    function icsUtcStampNow() {
+      var now = new Date();
+      var p2 = function(n) { return String(n).padStart(2, '0'); };
+      return now.getUTCFullYear() + p2(now.getUTCMonth() + 1) + p2(now.getUTCDate())
+        + 'T' + p2(now.getUTCHours()) + p2(now.getUTCMinutes()) + p2(now.getUTCSeconds()) + 'Z';
+    }
+
+    function icsVtimezoneMadrid() {
+      return [
+        'BEGIN:VTIMEZONE',
+        'TZID:Europe/Madrid',
+        'BEGIN:STANDARD',
+        'DTSTART:19701025T030000',
+        'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+        'TZOFFSETFROM:+0200',
+        'TZOFFSETTO:+0100',
+        'TZNAME:CET',
+        'END:STANDARD',
+        'BEGIN:DAYLIGHT',
+        'DTSTART:19700329T020000',
+        'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+        'TZOFFSETFROM:+0100',
+        'TZOFFSETTO:+0200',
+        'TZNAME:CEST',
+        'END:DAYLIGHT',
+        'END:VTIMEZONE'
+      ];
+    }
+
     function buildVeventLines(item) {
-      var d = item.date.replace(/-/g, '');
-      var sT = (item.startTime || '09:00').replace(':', '') + '00';
-      var eT = (item.endTime || '13:00').replace(':', '') + '00';
-      var uid = 'adf247-' + d + '-' + item.session.replace(/\s+/g, '') + '@adfsabadell.cat';
+      var d = String(item.date || '').replace(/-/g, '');
+      var sT = String(item.startTime || '09:00').replace(':', '').slice(0, 4) + '00';
+      var eT = String(item.endTime || '13:00').replace(':', '').slice(0, 4) + '00';
+      var uid = 'adf247-' + d + '-' + icsAsciiSlug(item.session) + '@adfsabadell.cat';
+      var summary = icsEscapeText('ADF Sabadell 247 · ' + item.session + ' (' + item.title + ')');
+      var loc = icsEscapeText(item.location || 'Base ADF Sabadell (Brigades)');
+      var desc = icsEscapeText('Sessió oficial de formació Campanya Forestal 2027 · ADF Sabadell 247.');
       return [
         'BEGIN:VEVENT',
         'UID:' + uid,
+        'DTSTAMP:' + icsUtcStampNow(),
         'DTSTART;TZID=Europe/Madrid:' + d + 'T' + sT,
         'DTEND;TZID=Europe/Madrid:' + d + 'T' + eT,
-        'SUMMARY:ADF Sabadell 247 · ' + item.session + ' (' + item.title + ')',
-        'LOCATION:' + item.location,
-        'DESCRIPTION:Sessió oficial de formació Campanya Forestal 2027 · ADF Sabadell 247.',
+        'SUMMARY:' + summary,
+        'LOCATION:' + loc,
+        'DESCRIPTION:' + desc,
+        'STATUS:CONFIRMED',
+        'TRANSP:OPAQUE',
         'BEGIN:VALARM',
         'TRIGGER:-P1D',
         'ACTION:DISPLAY',
-        'DESCRIPTION:Recordatori formació ADF Sabadell 247 demà',
+        'DESCRIPTION:' + icsEscapeText('Recordatori formació ADF Sabadell 247 demà'),
         'END:VALARM',
         'END:VEVENT'
       ];
@@ -10879,8 +11046,12 @@
       var ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//ADF Sabadell 247//Formacions 2027//CA'
-      ].concat(lines).concat(['END:VCALENDAR']).join('\r\n');
+        'PRODID:-//ADF Sabadell 247//Formacions 2027//CA',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:ADF Sabadell 247 Formacions 2027',
+        'X-WR-TIMEZONE:Europe/Madrid'
+      ].concat(icsVtimezoneMadrid()).concat(lines).concat(['END:VCALENDAR', '']).join('\r\n');
       var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
@@ -10889,13 +11060,13 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
     }
 
     function downloadSessionIcs(sessionName) {
       var item = calendarMap[sessionName];
       if (!item || !item.date) return;
-      triggerIcsDownload(buildVeventLines(item), 'ADF247_' + sessionName.replace(/\s+/g, '_') + '.ics');
+      triggerIcsDownload(buildVeventLines(item), 'ADF247_' + icsAsciiSlug(sessionName) + '.ics');
     }
 
     function downloadAllSessionsIcs() {
@@ -11828,6 +11999,13 @@
       );
     }
 
+    function getSelectedInterventionVehicles() {
+      var chks = document.querySelectorAll('#intVehMulti input[name="intVehChk"]:checked');
+      var arr = [];
+      for (var i = 0; i < chks.length; i++) arr.push(chks[i].value);
+      return arr;
+    }
+
     function readInterventionPayload() {
       var cRaw = ($('intCoords').value || '').trim();
       var lat = '', lon = '';
@@ -11835,6 +12013,8 @@
         var parsed = parseCoordString(cRaw);
         if (parsed) { lat = parsed.lat.toFixed(6); lon = parsed.lon.toFixed(6); }
       }
+      var selVehs = getSelectedInterventionVehicles();
+      var vehStr = selVehs.join('+');
       return {
         data: ($('intData').value || todayDmyStr()).trim(),
         hora: ($('intHora').value || '').trim(),
@@ -11847,7 +12027,7 @@
         superficieM2: ($('intSup').value || '0').trim(),
         horaFinalitzacio: ($('intHoraFi').value || '').trim(),
         voluntaris: ($('intVols').value || '').trim(),
-        vehicle: $('intVeh').value,
+        vehicle: vehStr,
         primeraIntervencio: $('intPrimera').checked,
         suportBombers: $('intBombers').checked,
         altresADF: $('intAltresAdf').checked,
@@ -11858,6 +12038,130 @@
         lon: lon,
         notes: ($('intNotes').value || '').trim()
       };
+    }
+
+    /* --- SELECTOR DE PUNT AL MAPA AMB XINXETA (INTERVENCIONS) --- */
+    var intPickerMap = null;
+    var intPickerTileLayer = null;
+    var intPickerMarker = null;
+    var intPickerLayerKey = 'topo';
+    var intPickerPoint = null;
+
+    function updateIntPickerReadout(lat, lon) {
+      intPickerPoint = { lat: lat, lon: lon };
+      var utm = latLonToUtm31(lat, lon);
+      var out = $('intPickerCoordReadout');
+      if (out) {
+        out.innerHTML = 'Xinxeta: <strong>' + lat.toFixed(5) + ', ' + lon.toFixed(5) + '</strong>'
+          + '<br/><span style="font-size:11.5px; color:var(--muted);">UTM 31T: ' + Math.round(utm.x) + ' ' + Math.round(utm.y) + '</span>';
+      }
+      if ($('btnConfirmIntMapPoint')) $('btnConfirmIntMapPoint').disabled = false;
+    }
+
+    function placeIntPickerPin(lat, lon) {
+      if (!intPickerMap || typeof L === 'undefined') return;
+      if (!intPickerMarker) {
+        intPickerMarker = L.marker([lat, lon], { draggable: true }).addTo(intPickerMap);
+        intPickerMarker.on('dragend', function(ev) {
+          var ll = ev.target.getLatLng();
+          updateIntPickerReadout(ll.lat, ll.lng);
+        });
+      } else {
+        intPickerMarker.setLatLng([lat, lon]);
+      }
+      updateIntPickerReadout(lat, lon);
+    }
+
+    function switchIntPickerLayer(key) {
+      if (!TRI_TILE_LAYERS[key]) return;
+      intPickerLayerKey = key;
+      if ($('btnPickMapTopo')) $('btnPickMapTopo').classList.toggle('active', key === 'topo');
+      if ($('btnPickMapSat')) $('btnPickMapSat').classList.toggle('active', key === 'sat');
+      if ($('btnPickMapOsm')) $('btnPickMapOsm').classList.toggle('active', key === 'osm');
+      if (intPickerMap && typeof L !== 'undefined') {
+        if (intPickerTileLayer) intPickerMap.removeLayer(intPickerTileLayer);
+        var cfg = TRI_TILE_LAYERS[key];
+        intPickerTileLayer = L.tileLayer(cfg.url, { maxZoom: cfg.maxZoom, attribution: cfg.attr }).addTo(intPickerMap);
+      }
+    }
+
+    function openIntMapPicker() {
+      tapFeedback();
+      if (typeof L === 'undefined' || navigator.onLine === false) {
+        alert('Cal connexió a internet per carregar el mapa. Sense cobertura pots fer servir «GPS aquí».');
+        return;
+      }
+      var modal = $('intMapPickerModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+
+      var initLat = 41.5463, initLon = 2.1086, initZoom = 13;
+      var hasInitialPin = false;
+      var curRaw = ($('intCoords') ? $('intCoords').value : '').trim();
+      if (curRaw) {
+        var parsed = parseCoordString(curRaw);
+        if (parsed) {
+          initLat = parsed.lat;
+          initLon = parsed.lon;
+          initZoom = 15;
+          hasInitialPin = true;
+        }
+      }
+
+      if (!intPickerMap) {
+        intPickerMap = L.map('intPickerLeafletMap', { zoomControl: true, attributionControl: true }).setView([initLat, initLon], initZoom);
+        var cfg = TRI_TILE_LAYERS[intPickerLayerKey];
+        intPickerTileLayer = L.tileLayer(cfg.url, { maxZoom: cfg.maxZoom, attribution: cfg.attr }).addTo(intPickerMap);
+        intPickerMap.on('click', function(ev) {
+          placeIntPickerPin(ev.latlng.lat, ev.latlng.lng);
+        });
+      } else {
+        intPickerMap.setView([initLat, initLon], initZoom);
+      }
+
+      if (hasInitialPin) {
+        placeIntPickerPin(initLat, initLon);
+      } else if (intPickerMarker) {
+        intPickerMap.removeLayer(intPickerMarker);
+        intPickerMarker = null;
+        intPickerPoint = null;
+        if ($('btnConfirmIntMapPoint')) $('btnConfirmIntMapPoint').disabled = true;
+        if ($('intPickerCoordReadout')) $('intPickerCoordReadout').textContent = 'Toca el mapa per col·locar la xinxeta.';
+      }
+
+      setTimeout(function() {
+        if (intPickerMap) intPickerMap.invalidateSize();
+      }, 150);
+    }
+
+    function centerIntMapPickerOnGps() {
+      if (!navigator.geolocation) {
+        alert('Aquest dispositiu no suporta GPS.');
+        return;
+      }
+      setBtnBusy('btnPickerMyGps', true, 'Cercant...', 'La meva posició');
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        var la = pos.coords.latitude, lo = pos.coords.longitude;
+        if (intPickerMap) intPickerMap.setView([la, lo], 16);
+        placeIntPickerPin(la, lo);
+        setBtnBusy('btnPickerMyGps', false, null, 'La meva posició');
+      }, function() {
+        setBtnBusy('btnPickerMyGps', false, null, 'La meva posició');
+        alert('No s'ha pogut obtenir el GPS ara mateix.');
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    function confirmIntMapPicker() {
+      if (!intPickerPoint) return;
+      tapFeedback();
+      if ($('intCoords')) {
+        $('intCoords').value = intPickerPoint.lat.toFixed(5) + ', ' + intPickerPoint.lon.toFixed(5);
+      }
+      closeIntMapPicker();
+    }
+
+    function closeIntMapPicker() {
+      if ($('intMapPickerModal')) $('intMapPickerModal').classList.add('hidden');
     }
 
     async function saveInterventionToSheet() {
@@ -11908,7 +12212,7 @@
         'INTERVENCIÓ ADF SABADELL 247 · ' + p.data + (p.hora ? (' ' + p.hora) : ''),
         '• Lloc: ' + p.poblacio + (p.sector ? (' — ' + p.sector) : '') + ' (' + p.alfa + ')',
         '• Tipus: ' + p.tipusIncendi + ' · Superfície: ' + (p.superficieM2 || 0) + ' m² · Avís: ' + p.avis,
-        '• Recursos: S-' + p.vehicle + ' (' + (p.voluntaris || '?') + ' vol.)' + (p.vehiclesAfegits ? (' + ' + p.vehiclesAfegits) : ''),
+        '• Recursos: ' + (p.vehicle ? p.vehicle.split('+').map(function(v){ return 'S-' + v; }).join(', ') : 'Sense vehicle') + ' (' + (p.voluntaris || '?') + ' vol.)' + (p.vehiclesAfegits ? (' · Altres ADF: ' + p.vehiclesAfegits) : ''),
         roles.length ? ('• Tasques: ' + roles.join(', ')) : ''
       ].filter(Boolean).join('\n');
       copyTextQuick(txt, 'btnCopyIntWa', 'Copiar resum', 'Copiat!');
@@ -12601,7 +12905,7 @@
           + '<thead><tr>'
           + '<th>Data</th><th>Hora</th><th>Alfa</th><th>Població</th><th>Sector</th><th>Avís</th>'
           + '<th>Arrib.</th><th>Tipus</th><th>Sup. (m²)</th><th>Fi</th><th>Vol.</th><th>Veh.</th>'
-          + '<th>1a Int.</th><th>Bomb.</th><th>ADF</th><th>Remat</th><th>Veh. afeg.</th><th>Vol. afeg.</th>'
+          + '<th>1a Int.</th><th>Bomb.</th><th>ADF</th><th>Remat</th><th>Altres ADF</th><th>Vol. afeg.</th>'
           + '</tr></thead><tbody>'
           + d.interventions.map(function(x) {
             return '<tr>'
@@ -12626,7 +12930,7 @@
               + '</tr>';
           }).join('') + '</tbody></table></div>';
       } else {
-        intTableHtml = '<p style="color:#5B645E; font-style:italic;">Encara no hi ha actuacions enregistrades a la pestanya «Intervencions» per a l\'any ' + y + '. Qualsevol intervenció registrada des de Cabina → Vehicles i km apareixerà automàticament en aquesta taula.</p>';
+        intTableHtml = '<p style="color:#5B645E; font-style:italic;">Encara no hi ha actuacions enregistrades a la pestanya «Intervencions» per a l\'any ' + y + '. Qualsevol intervenció registrada des de Memòria → Registrar intervenció d\'incendi apareixerà automàticament en aquesta taula.</p>';
       }
 
       // Secció 4: Vehicles (inclou S-600 només per a 2025 o anteriors)
