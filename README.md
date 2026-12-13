@@ -1,4 +1,4 @@
-# ADF Sabadell 247 · App Operativa (v16.17)
+# ADF Sabadell 247 · App Operativa (v16.19)
 
 Aplicació web progressiva (**PWA**) d'ús intern per al voluntariat de l'**Agrupació de Defensa Forestal de Sabadell (L247)**. Combina eines operatives de campanya **100% funcionals sense cobertura (offline)** amb gestió en temps real connectada a **Google Sheets / Drive** i notificacions **Push (OneSignal)**.
 
