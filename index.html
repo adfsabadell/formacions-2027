@@ -5519,10 +5519,10 @@
       <div id="memHubPanel_reg">
         <div id="memNonAdminRegNotice" class="lock-notice hidden" style="margin-bottom:12px;">
           <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>El registre d'intervencions d'incendi i hores de guàrdia està reservat a <strong>Administració</strong>. Pots pujar fotografies de campanya directament aquí sota.</span>
+          <span>El registre d'intervencions d'incendi està reservat a <strong>Carnet Groc</strong> i <strong>Administració</strong>. Pots pujar fotografies de campanya directament aquí sota.</span>
         </div>
 
-        <div id="memAdminFormsBox" class="hidden">
+        <div id="memIntFormsBox" class="hidden">
         <!-- Registre ràpid d'intervenció (alimenta automàticament la Memòria anual i el Mapa) -->
         <details id="accIntMemoria" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
@@ -5640,62 +5640,46 @@
           </div>
         </details>
 
-        <!-- Registre ràpid de guàrdia (hores) o activitat preventiva/divulgativa -->
-        <details class="study-acc" style="margin-bottom:12px;">
+        </div>
+
+        <!-- Importador directe d'activitats des de ControlADF.cat (.xlsx · Només Administració) -->
+        <div id="memImportControlAdfBox" class="hidden">
+        <details id="accImportControlAdf" class="study-acc" style="margin-bottom:12px;">
           <summary style="padding:12px 14px; font-size:14.5px;">
-            <span style="color:var(--blue);">Registrar activitat o hores de guàrdia (Memòria)</span>
-            <span style="color:var(--muted); font-size:12px;">Guàrdies · Preventius</span>
+            <span style="color:var(--blue);">Importar activitats de ControlADF.cat (.xlsx)</span>
+            <span style="color:var(--muted); font-size:12px;">Només Admin</span>
           </summary>
           <div class="study-body" style="padding:12px 14px;">
-            <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Alimenta els blocs 8.1–8.5 i el gràfic d'hores de guàrdia de la Memòria anual (pestanya <strong>«Activitats»</strong>).</p>
-            <div class="two-col">
-              <div>
-                <label class="field-lbl" for="actData" style="margin-top:2px;">Data</label>
-                <input type="text" id="actData" placeholder="dd/mm/aaaa" maxlength="12" />
-              </div>
-              <div>
-                <label class="field-lbl" for="actCat" style="margin-top:2px;">Categoria</label>
-                <select id="actCat">
-                  <option value="Guàrdia forestal">Guàrdia forestal (suma hores)</option>
-                  <option value="Operatiu especial">Operatiu especial (Sant Joan, PPA...)</option>
-                  <option value="Preventiva prèvia">Preventiva prèvia (hidrants, basses, borrissol)</option>
-                  <option value="Preventiva a Sabadell">Preventiva a Sabadell (arbres, preventius...)</option>
-                  <option value="Preventiva fora de Sabadell">Preventiva fora de Sabadell</option>
-                  <option value="Cultural i divulgativa">Cultural i divulgativa (xerrades, escoles...)</option>
-                  <option value="Formació interna">Formació interna (jornada pràctica/teòrica)</option>
-                  <option value="Formació externa">Formació externa (Federació / ISPC)</option>
-                </select>
-              </div>
-            </div>
-            <label class="field-lbl" for="actTitol">Títol curt de l'activitat</label>
-            <input type="text" id="actTitol" placeholder="Ex: Guàrdia tarda Sector 1 / Revisió hidrants / Preventiu Llanera Trail" maxlength="110" />
-            <div class="two-col">
-              <div>
-                <label class="field-lbl" for="actPob">Població</label>
-                <input type="text" id="actPob" value="Sabadell" maxlength="60" />
-              </div>
-              <div>
-                <label class="field-lbl" for="actHores">Hores voluntari totals</label>
-                <input type="text" id="actHores" inputmode="decimal" placeholder="Ex: 12 (3 vol. × 4 h)" maxlength="8" />
-              </div>
-            </div>
-            <div class="two-col">
-              <div>
-                <label class="field-lbl" for="actVols">Núm. voluntaris</label>
-                <input type="text" id="actVols" inputmode="numeric" placeholder="Ex: 3" maxlength="4" />
-              </div>
-              <div>
-                <label class="field-lbl" for="actVehs">Vehicles</label>
-                <input type="text" id="actVehs" placeholder="Ex: S-401, S-200" maxlength="50" />
-              </div>
-            </div>
-            <label class="field-lbl" for="actDesc">Descripció per a la Memòria (opcional)</label>
-            <textarea id="actDesc" rows="2" placeholder="Breu resum que sortirà directament redactat a la Memòria anual..." maxlength="380"></textarea>
+            <p class="sub" style="font-size:12.5px; margin-bottom:10px;">Puja directament l'arxiu <strong>Excel (.xlsx)</strong> exportat d'<em>Informes - Sabadell</em> a <strong>ControlADF.cat</strong>. L'app classifica automàticament les activitats per a la Memòria i evita duplicats pel núm. d'informe.</p>
 
-            <div id="actStatusMsg" class="hidden" style="font-size:13px; font-weight:800; margin-top:10px;"></div>
-            <div class="btn-row" style="margin-top:12px;">
-              <button type="button" id="btnSaveActivity" class="btn btn-primary btn-sm" onclick="saveActivityToSheet()">Registrar a la Memòria</button>
+            <label class="field-lbl" for="inpControlAdfFile" style="margin-top:2px;">Fitxer Excel de ControlADF.cat (.xlsx)</label>
+            <input type="file" id="inpControlAdfFile" accept=".xlsx" onchange="handleControlAdfFileSelect(this)" style="padding:8px; font-size:13px;" />
+
+            <div id="cadfPreviewBox" class="hidden" style="margin-top:10px;">
+              <div class="two-col" style="margin-bottom:8px;">
+                <div>
+                  <label class="field-lbl" for="selCadfYear" style="margin-top:2px;">Any a importar</label>
+                  <select id="selCadfYear" onchange="renderControlAdfPreview()" style="padding:8px 10px; font-size:13.5px;"></select>
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                  <div id="cadfFileStats" style="font-size:12px; font-weight:800; color:var(--green); padding:8px 4px;"></div>
+                </div>
+              </div>
+
+              <div class="chk-mini-grid" style="margin:6px 0 8px;">
+                <label class="chk-mini"><input type="checkbox" id="chkCadfGuardies" checked onchange="renderControlAdfPreview()" /> Incloure guàrdies</label>
+                <label class="chk-mini"><input type="checkbox" id="chkCadfMant" onchange="renderControlAdfPreview()" /> Incloure manteniment / intern</label>
+                <label class="chk-mini"><input type="checkbox" id="chkCadfIncendis" onchange="renderControlAdfPreview()" /> Incloure informes d'incendi</label>
+              </div>
+
+              <div id="cadfSummaryList" style="background:var(--paper); border:1.5px solid var(--rule); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.5; margin-bottom:10px;"></div>
+
+              <div class="btn-row">
+                <button type="button" id="btnRunCadfImport" class="btn btn-primary btn-sm" onclick="submitControlAdfImport()">Importar al Google Sheet</button>
+              </div>
             </div>
+
+            <div id="cadfStatusMsg" class="hidden" style="font-size:13px; font-weight:800; margin-top:10px;"></div>
           </div>
         </details>
         </div>
@@ -8307,13 +8291,25 @@
       if (tab === 'pdf') refreshMemoriaAdminLockUI();
     }
 
+    function canRegisterIntervention() {
+      if (getPinForRole('admin')) return true;
+      if (state.user && String(state.user.carnet || '').trim().toLowerCase() === 'groc' && state.sessionToken) return true;
+      return false;
+    }
+
+    function getInterventionAuthToken() {
+      return getPinForRole('admin') || state.sessionToken || '';
+    }
+
     function refreshMemoriaAdminLockUI() {
-      var unlocked = !!getPinForRole('admin');
-      if ($('memAdminFormsBox')) $('memAdminFormsBox').classList.toggle('hidden', !unlocked);
-      if ($('memNonAdminRegNotice')) $('memNonAdminRegNotice').classList.toggle('hidden', unlocked);
-      if ($('btnPassTriToInt')) $('btnPassTriToInt').classList.toggle('hidden', !unlocked);
-      if ($('memPdfLockBox')) $('memPdfLockBox').classList.toggle('hidden', unlocked);
-      if ($('memPdfUnlockedBox')) $('memPdfUnlockedBox').classList.toggle('hidden', !unlocked);
+      var isAdmin = !!getPinForRole('admin');
+      var canInt = canRegisterIntervention();
+      if ($('memIntFormsBox')) $('memIntFormsBox').classList.toggle('hidden', !canInt);
+      if ($('memImportControlAdfBox')) $('memImportControlAdfBox').classList.toggle('hidden', !isAdmin);
+      if ($('memNonAdminRegNotice')) $('memNonAdminRegNotice').classList.toggle('hidden', canInt);
+      if ($('btnPassTriToInt')) $('btnPassTriToInt').classList.toggle('hidden', !canInt);
+      if ($('memPdfLockBox')) $('memPdfLockBox').classList.toggle('hidden', isAdmin);
+      if ($('memPdfUnlockedBox')) $('memPdfUnlockedBox').classList.toggle('hidden', !isAdmin);
     }
 
     async function unlockMemoriaAdminPanel() {
@@ -11762,7 +11758,7 @@
     }
 
     function passTriToIntervention() {
-      if (!lastTriResult || !getPinForRole('admin')) return;
+      if (!lastTriResult || !canRegisterIntervention()) return;
       tapFeedback();
       switchBottomTab('memoria');
       showMemoriaHubTab('reg');
@@ -11865,11 +11861,11 @@
     }
 
     async function saveInterventionToSheet() {
-      var pin = getPinForRole('admin');
+      var pin = getInterventionAuthToken();
       var msg = $('intStatusMsg');
-      if (!pin) {
+      if (!canRegisterIntervention() || !pin) {
         msg.style.color = 'var(--ember)';
-        msg.textContent = 'Només Administració pot registrar intervencions d\'incendi.';
+        msg.textContent = 'Només els voluntaris amb Carnet Groc o Administració poden registrar intervencions d\'incendi.';
         msg.classList.remove('hidden');
         return;
       }
@@ -11918,48 +11914,355 @@
       copyTextQuick(txt, 'btnCopyIntWa', 'Copiar resum', 'Copiat!');
     }
 
-    async function saveActivityToSheet() {
+    /* ========================================================================
+     * IMPORTADOR DIRECTE DE CONTROLADF.CAT (.XLSX NATIU SENSE LLIBRERIES)
+     * ======================================================================== */
+    var cadfParsedRows = [];
+    var cadfFilteredReady = [];
+
+    var CADF_OUTSIDE_TOWNS = [
+      ['castellar del valles', 'Castellar del Vallès'],
+      ['castellar', 'Castellar del Vallès'],
+      ['terrassa', 'Terrassa'],
+      ['sant cugat', 'Sant Cugat del Vallès'],
+      ['st cugat', 'Sant Cugat del Vallès'],
+      ['rubi', 'Rubí'],
+      ['ripollet', 'Ripollet'],
+      ['montcada', 'Montcada i Reixac'],
+      ['granollers', 'Granollers'],
+      ['matadepera', 'Matadepera'],
+      ['palau', 'Palau-solità i Plegamans'],
+      ['badia', 'Badia del Vallès'],
+      ['barbera', 'Barberà del Vallès'],
+      ['polinya', 'Polinyà'],
+      ['sant quirze', 'Sant Quirze del Vallès'],
+      ['st quirze', 'Sant Quirze del Vallès'],
+      ['vacarisses', 'Vacarisses'],
+      ['rellinars', 'Rellinars'],
+      ['sant quinti', 'Sant Quintí de Mediona'],
+      ['sant llorenc', 'Sant Llorenç Savall'],
+      ['montserrat', 'Montserrat'],
+      ['alt maresme', 'Alt Maresme'],
+      ['maresme', 'Maresme'],
+      ['collserola', 'Collserola'],
+      ['sta perpetua', 'Santa Perpètua de Mogoda'],
+      ['santa perpetua', 'Santa Perpètua de Mogoda'],
+      ['gallifa', 'Gallifa'],
+      ['sentmenat', 'Sentmenat'],
+      ['caldes', 'Caldes de Montbui'],
+      ['cerdanyola', 'Cerdanyola del Vallès']
+    ];
+
+    var CADF_NOISE_EXACT = {
+      '': 1, '.': 1, '..': 1, '...': 1, '-': 1, 'ok': 1, 'tot ok': 1, 'todo ok': 1,
+      'sense novetats': 1, 'sin novedades': 1, 'res': 1, 'cap': 1, 'nada': 1,
+      'ninguno': 1, 'res a comentar': 1, 'prova': 1, 'test': 1, 'l516': 1, 'castellar': 1
+    };
+
+    function cadfNorm(s) {
+      return String(s || '').toLowerCase().trim()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function cadfHasWord(haystack, phrase) {
+      var esc = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)', 'i').test(haystack);
+    }
+
+    function cadfAny(haystack, arr) {
+      for (var i = 0; i < arr.length; i++) {
+        if (haystack.indexOf(arr[i]) !== -1) return true;
+      }
+      return false;
+    }
+
+    function classifyControlAdfRow(desc, mat, comm) {
+      var rawD = String(desc || '').trim();
+      var n = cadfNorm(rawD);
+      var fullN = cadfNorm(rawD + ' ' + (mat || '') + ' ' + (comm || ''));
+
+      if (CADF_NOISE_EXACT[n] || n.length <= 2
+        || /^[\d.,\s]+(ha|m2|m²|mtr2|km|l)?$/i.test(n)
+        || cadfAny(n, ['no assisteix', 'alta por error', 'alta per error', 'baixa per usuari', 'no fa sortida', 'canvi vehicle', 'canvi de vehicle', 'prova aplicacio'])) {
+        return { cat: 'NOISE', town: 'Sabadell' };
+      }
+
+      var town = 'Sabadell';
+      for (var t = 0; t < CADF_OUTSIDE_TOWNS.length; t++) {
+        if (cadfHasWord(fullN, CADF_OUTSIDE_TOWNS[t][0])) {
+          town = CADF_OUTSIDE_TOWNS[t][1];
+          break;
+        }
+      }
+
+      var hasFire = cadfAny(n, ['incendi', 'conat', 'extincio', 'extincion', 'barbacoa', 'remat', 'foc forestal', 'falsa alarma', 'possible foc', 'possible incendi', 'crema sense permis', 'verificacio de columna']);
+      var hasOther = cadfAny(n, ['correfoc', 'preventiu', 'castell de focs', 'formacio', 'simulacre', 'festa major', 'tala d', 'tallada', 'arbres', 'desbrosament']);
+      if (hasFire && !hasOther) return { cat: 'INCENDI', town: town };
+
+      if (cadfAny(n, ['sant joan', 'ppa', 'pesta porcina', 'eclipse', 'aiguats', 'inundad', 'inundacio', 'fortes pluj', 'operatiu', 'esgotament', "retirada d'aigua", 'retirada d’aigua', 'desinfeccio'])) {
+        return { cat: 'Operatiu especial', town: town };
+      }
+
+      if (cadfAny(n, ['formacio', 'curs ', 'simulacre', 'ispc', 'jornada formativa'])) {
+        if (town !== 'Sabadell' || cadfAny(n, ['altres adf', 'federacio', 'ispc', 'darpa', 'carnet verd', 'carnet groc'])) {
+          return { cat: 'Formació externa', town: town };
+        }
+        return { cat: 'Formació interna', town: 'Sabadell' };
+      }
+
+      if (cadfAny(n, ['festa major', 'festa mayor', 'cavalcada', 'sant jordi', 'peno', 'escola', 'xerrada', 'ponencia', 'divulgac', 'entrevist', 'repartiment llenya', 'castanyada', 'donacio de sang', 'atendis', 'voluntariat', 'concert', 'calcotada'])) {
+        return { cat: 'Cultural i divulgativa', town: town };
+      }
+
+      if (cadfAny(n, ['hidrant', 'bassa', 'basses', 'borrissol', 'pollen', 'desbros', 'desbross'])) {
+        return { cat: 'Preventiva prèvia', town: town };
+      }
+
+      var isGuard = cadfAny(n, ['vigilanc', 'vigilar', 'guardia']);
+      var hasWork = cadfAny(n, ['camins', 'arbre', 'arbrat', 'fusta', 'llenya', 'preventiu', 'correfoc', 'castell de focs', 'focs artificials', 'suport adf', 'manteniment', 'taller', 'itv', 'reparacio']);
+      if (isGuard && !hasWork) return { cat: 'Guàrdia forestal', town: town };
+
+      if (cadfAny(n, ['taller', 'itv', 'reparacio', 'manteniment', 'tasques internes', 'tasuqes internes', 'recollida de material', 'remolc', 'gestion recursos'])) {
+        return { cat: 'Manteniment / Intern', town: 'Sabadell' };
+      }
+
+      if (town !== 'Sabadell' || n.indexOf('suport adf') !== -1) {
+        return { cat: 'Preventiva fora de Sabadell', town: town };
+      }
+      return { cat: 'Preventiva a Sabadell', town: 'Sabadell' };
+    }
+
+    async function unzipXlsxEntries(arrayBuffer) {
+      var u8 = new Uint8Array(arrayBuffer);
+      var dv = new DataView(arrayBuffer);
+      var entries = {};
+      var dec = new TextDecoder('utf-8');
+      // Locate End of Central Directory (0x06054b50)
+      var eocd = -1;
+      for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error('Arxiu .xlsx no vàlid (no és un ZIP OOXML).');
+      var cdOffset = dv.getUint32(eocd + 16, true);
+      var cdCount = dv.getUint16(eocd + 10, true);
+      var pos = cdOffset;
+      for (var e = 0; e < cdCount; e++) {
+        if (dv.getUint32(pos, true) !== 0x02014b50) break;
+        var method = dv.getUint16(pos + 10, true);
+        var compSize = dv.getUint32(pos + 20, true);
+        var nameLen = dv.getUint16(pos + 28, true);
+        var extraLen = dv.getUint16(pos + 30, true);
+        var commLen = dv.getUint16(pos + 32, true);
+        var locOff = dv.getUint32(pos + 42, true);
+        var name = dec.decode(u8.subarray(pos + 46, pos + 46 + nameLen));
+        pos += 46 + nameLen + extraLen + commLen;
+
+        if (name === 'xl/worksheets/sheet1.xml' || name === 'xl/sharedStrings.xml') {
+          var lNameLen = dv.getUint16(locOff + 26, true);
+          var lExtraLen = dv.getUint16(locOff + 28, true);
+          var dataStart = locOff + 30 + lNameLen + lExtraLen;
+          var rawSlice = u8.subarray(dataStart, dataStart + compSize);
+          if (method === 0) {
+            entries[name] = dec.decode(rawSlice);
+          } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+            var ds = new DecompressionStream('deflate-raw');
+            var writer = ds.writable.getWriter();
+            writer.write(rawSlice);
+            writer.close();
+            var ab = await new Response(ds.readable).arrayBuffer();
+            entries[name] = dec.decode(ab);
+          } else {
+            throw new Error('El navegador no suporta descompressió deflate-raw per a aquest .xlsx.');
+          }
+        }
+      }
+      return entries;
+    }
+
+    function parseControlAdfXml(entries) {
+      var sheetXml = entries['xl/worksheets/sheet1.xml'];
+      if (!sheetXml) throw new Error('No s\'ha trobat el full de dades (sheet1.xml) dins l\'Excel.');
+      var parser = new DOMParser();
+      var shared = [];
+      if (entries['xl/sharedStrings.xml']) {
+        var ssDoc = parser.parseFromString(entries['xl/sharedStrings.xml'], 'application/xml');
+        var sis = ssDoc.getElementsByTagName('si');
+        for (var s = 0; s < sis.length; s++) shared.push(sis[s].textContent || '');
+      }
+      var doc = parser.parseFromString(sheetXml, 'application/xml');
+      var rows = doc.getElementsByTagName('row');
+      var out = [];
+      for (var r = 0; r < rows.length; r++) {
+        var cells = rows[r].getElementsByTagName('c');
+        var vals = ['', '', '', '', '', '', ''];
+        for (var c = 0; c < cells.length; c++) {
+          var ref = cells[c].getAttribute('r') || '';
+          var colLetter = ref.replace(/\d+/g, '');
+          var colIdx = colLetter ? (colLetter.charCodeAt(0) - 65) : c;
+          if (colIdx < 0 || colIdx > 6) continue;
+          var tAttr = cells[c].getAttribute('t') || '';
+          var txt = '';
+          if (tAttr === 'inlineStr') {
+            txt = cells[c].textContent || '';
+          } else if (tAttr === 's') {
+            var vNode = cells[c].getElementsByTagName('v')[0];
+            txt = vNode ? (shared[parseInt(vNode.textContent, 10)] || '') : '';
+          } else {
+            var vNode2 = cells[c].getElementsByTagName('v')[0];
+            txt = vNode2 ? (vNode2.textContent || '') : (cells[c].textContent || '');
+          }
+          vals[colIdx] = String(txt || '').trim();
+        }
+        var num = vals[0];
+        var dataStr = vals[1];
+        if (!/^\d+$/.test(num) || !/^\d{2}\/\d{2}\/\d{4}$/.test(dataStr)) continue;
+        var yr = dataStr.slice(6, 10);
+        var cls = classifyControlAdfRow(vals[2], vals[3], vals[4]);
+        out.push({
+          num: num,
+          data: dataStr,
+          year: yr,
+          desc: vals[2],
+          material: vals[3],
+          comentaris: vals[4],
+          autor: vals[5],
+          categoria: cls.cat,
+          poblacio: cls.town
+        });
+      }
+      return out;
+    }
+
+    async function handleControlAdfFileSelect(input) {
+      var msg = $('cadfStatusMsg');
+      var prev = $('cadfPreviewBox');
+      if (msg) msg.classList.add('hidden');
+      if (prev) prev.classList.add('hidden');
+      cadfParsedRows = [];
+      cadfFilteredReady = [];
+      if (!input || !input.files || !input.files[0]) return;
+
+      try {
+        var ab = await input.files[0].arrayBuffer();
+        var entries = await unzipXlsxEntries(ab);
+        var rows = parseControlAdfXml(entries);
+        if (!rows.length) throw new Error('No s\'han trobat informes vàlids de ControlADF.cat en aquest Excel.');
+        cadfParsedRows = rows;
+
+        var yearsMap = {};
+        rows.forEach(function(r) { yearsMap[r.year] = (yearsMap[r.year] || 0) + 1; });
+        var years = Object.keys(yearsMap).sort().reverse();
+        var sel = $('selCadfYear');
+        sel.innerHTML = years.map(function(y) {
+          return '<option value="' + y + '">' + y + ' (' + yearsMap[y] + ' informes)</option>';
+        }).join('');
+        if (prev) prev.classList.remove('hidden');
+        renderControlAdfPreview();
+      } catch (err) {
+        if (msg) {
+          msg.style.color = 'var(--ember)';
+          msg.textContent = 'Error llegint l\'Excel: ' + (err.message || err);
+          msg.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderControlAdfPreview() {
+      var sel = $('selCadfYear');
+      var targetYear = sel ? sel.value : '';
+      var incGuard = $('chkCadfGuardies') ? $('chkCadfGuardies').checked : true;
+      var incMant = $('chkCadfMant') ? $('chkCadfMant').checked : false;
+      var incFire = $('chkCadfIncendis') ? $('chkCadfIncendis').checked : false;
+
+      var yearRows = cadfParsedRows.filter(function(r) { return r.year === targetYear; });
+      var counts = {};
+      var ready = [];
+      var excludedNoise = 0, excludedMant = 0, excludedFire = 0, excludedGuard = 0;
+
+      yearRows.forEach(function(r) {
+        if (r.categoria === 'NOISE') { excludedNoise++; return; }
+        if (r.categoria === 'Manteniment / Intern' && !incMant) { excludedMant++; return; }
+        if (r.categoria === 'INCENDI' && !incFire) { excludedFire++; return; }
+        if (r.categoria === 'Guàrdia forestal' && !incGuard) { excludedGuard++; return; }
+
+        var finalCat = r.categoria;
+        if (finalCat === 'Manteniment / Intern' || finalCat === 'INCENDI') finalCat = 'Preventiva a Sabadell';
+        counts[finalCat] = (counts[finalCat] || 0) + 1;
+
+        var cleanTitle = r.desc.replace(/\s+/g, ' ').trim();
+        var extraParts = [];
+        if (r.material) extraParts.push('Material: ' + r.material);
+        if (r.comentaris) extraParts.push(r.comentaris);
+        var descFinal = extraParts.join(' · ');
+        descFinal = (descFinal ? (descFinal + ' ') : '') + '[CADF:#' + r.num + ']';
+
+        ready.push({
+          num: r.num,
+          data: r.data,
+          categoria: finalCat,
+          titol: cleanTitle.slice(0, 120),
+          poblacio: r.poblacio || 'Sabadell',
+          horesVoluntari: 0,
+          voluntaris: '',
+          vehicles: '',
+          descripcio: descFinal.slice(0, 500)
+        });
+      });
+
+      cadfFilteredReady = ready;
+      if ($('cadfFileStats')) {
+        $('cadfFileStats').textContent = ready.length + ' activitats llestes per importar (' + targetYear + ')';
+      }
+      var listEl = $('cadfSummaryList');
+      if (listEl) {
+        var order = [
+          'Operatiu especial', 'Preventiva prèvia', 'Preventiva a Sabadell',
+          'Preventiva fora de Sabadell', 'Cultural i divulgativa',
+          'Formació interna', 'Formació externa', 'Guàrdia forestal'
+        ];
+        var lines = [];
+        order.forEach(function(k) {
+          if (counts[k]) lines.push('• <strong>' + escapeHtml(k) + ':</strong> ' + counts[k]);
+        });
+        var exclParts = [];
+        if (excludedNoise) exclParts.push(excludedNoise + ' buits/ok');
+        if (excludedFire) exclParts.push(excludedFire + ' incendis');
+        if (excludedMant) exclParts.push(excludedMant + ' manteniment/intern');
+        if (excludedGuard) exclParts.push(excludedGuard + ' guàrdies');
+        listEl.innerHTML = (lines.length ? lines.join('<br/>') : '<em>Cap activitat seleccionada.</em>')
+          + (exclParts.length ? ('<div style="margin-top:6px; padding-top:6px; border-top:1px solid var(--rule); color:var(--muted); font-size:11.5px;">Exclosos automàticament: ' + exclParts.join(' · ') + '</div>') : '');
+      }
+      if ($('btnRunCadfImport')) $('btnRunCadfImport').disabled = !ready.length;
+    }
+
+    async function submitControlAdfImport() {
       var pin = getPinForRole('admin');
-      var msg = $('actStatusMsg');
+      var msg = $('cadfStatusMsg');
       if (!pin) {
         msg.style.color = 'var(--ember)';
-        msg.textContent = 'Només Administració pot registrar guàrdies o activitats.';
+        msg.textContent = 'Només Administració pot importar activitats de ControlADF.cat.';
         msg.classList.remove('hidden');
         return;
       }
-      var payload = {
-        pin: pin,
-        data: ($('actData').value || todayDmyStr()).trim(),
-        categoria: $('actCat').value,
-        titol: ($('actTitol').value || '').trim(),
-        poblacio: ($('actPob').value || 'Sabadell').trim(),
-        horesVoluntari: ($('actHores').value || '0').trim(),
-        voluntaris: ($('actVols').value || '').trim(),
-        vehicles: ($('actVehs').value || '').trim(),
-        descripcio: ($('actDesc').value || '').trim()
-      };
-      if (!payload.titol) {
-        msg.style.color = 'var(--ember)';
-        msg.textContent = 'Escriu un títol curt per a l\'activitat o guàrdia.';
-        msg.classList.remove('hidden');
-        return;
-      }
-      setBtnBusy('btnSaveActivity', true, 'Desant...', 'Registrar a la Memòria');
+      if (!cadfFilteredReady.length) return;
+
+      setBtnBusy('btnRunCadfImport', true, 'Important...', 'Importar al Google Sheet');
       msg.classList.add('hidden');
       try {
-        await apiPost('saveActivity', payload);
+        var res = await apiPost('adminImportControlAdf', {
+          pin: pin,
+          rows: cadfFilteredReady
+        });
         msg.style.color = 'var(--green)';
-        msg.textContent = 'Activitat «' + payload.titol + '» desada correctament a la Memòria!';
+        msg.textContent = 'Importació completada: ' + (res.added || 0) + ' afegides'
+          + (res.skipped ? (' · ' + res.skipped + ' ja existien (sense duplicats)') : '') + '.';
         msg.classList.remove('hidden');
-        $('actTitol').value = '';
-        $('actHores').value = '';
-        $('actDesc').value = '';
       } catch (err) {
         msg.style.color = 'var(--ember)';
-        msg.textContent = 'Error desant activitat: ' + err.message;
+        msg.textContent = 'Error important al Sheet: ' + (err.message || err);
         msg.classList.remove('hidden');
       } finally {
-        setBtnBusy('btnSaveActivity', false, null, 'Registrar a la Memòria');
+        setBtnBusy('btnRunCadfImport', false, null, 'Importar al Google Sheet');
       }
     }
 
@@ -12059,7 +12362,7 @@
         var meta = [a.data, a.poblacio, a.hores ? (a.hores + ' h') : '', a.vehicles].filter(Boolean).join(' · ');
         html += '<li><strong>' + escapeHtml(a.titol) + '</strong>'
           + (meta ? (' <span style="color:#5B645E;">(' + escapeHtml(meta) + ')</span>') : '')
-          + (a.descripcio ? (': ' + escapeHtml(a.descripcio)) : '') + '</li>';
+          + (a.descripcio && a.descripcio.replace(/\s*\[CADF:#\d+\]/g, '').trim() ? (': ' + escapeHtml(a.descripcio.replace(/\s*\[CADF:#\d+\]/g, '').trim())) : '') + '</li>';
       });
       return html + '</ul>';
     }
