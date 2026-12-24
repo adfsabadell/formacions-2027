@@ -5879,10 +5879,10 @@
   <main id="viewFormacions" class="wrap hidden">
     <div class="card">
       <div class="eyebrow">Pla Estratègic · Campanya 2027</div>
-      <h1>Formacions i biblioteca</h1>
-      <p class="sub" style="margin-bottom:10px;">Temari de les 6 sessions oficials i accés directe sincronitzat a la carpeta <strong>Formació Oberta</strong> del Drive.</p>
+      <h1 id="formacionsMainTitle">Formacions i biblioteca</h1>
+      <p id="formacionsSubDesc" class="sub" style="margin-bottom:10px;">Temari de les 6 sessions oficials i accés directe sincronitzat a la carpeta <strong>Formació Oberta</strong> del Drive.</p>
 
-      <div class="subtabs" style="margin-bottom:12px;">
+      <div id="formacionsSubtabs" class="subtabs" style="margin-bottom:12px;">
         <button type="button" id="formTabTemari" class="subtab-btn active" onclick="showFormacionsTab('temari')">Temari 2027 (F1–F6)</button>
         <button type="button" id="formTabDrive" class="subtab-btn" onclick="showFormacionsTab('drive')">Formació Oberta (Drive)</button>
       </div>
@@ -6154,6 +6154,17 @@
         <div class="btn-row" style="flex:0 0 auto; gap:8px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="openMemoriaFromAdmin('pdf')">Obrir Generador Memòria</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="openMemoriaFromAdmin('reg')">Registrar campanya</button>
+        </div>
+      </div>
+
+      <!-- Accés a Formació Oberta (Drive) des del codi general -->
+      <div class="adm-refresc-bar" style="margin-top:12px;">
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:14px; font-weight:900; color:var(--ink);">Formació Oberta (Drive) a l'accés general amb codi <span id="admGenDriveStatusPill" class="status-pill status-locked" style="margin-left:5px;">Desactivat</span></div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Controla si l'accés general amb codi pot veure la carpeta <strong>Formació Oberta (Drive)</strong> dins Temari. Els usuaris amb compte personal hi tenen accés sempre.</div>
+        </div>
+        <div class="btn-row" style="flex:0 0 auto; gap:8px;">
+          <button type="button" id="btnAdmToggleGenDrive" class="btn btn-primary btn-sm" onclick="toggleGeneralFormacioObertaFromAdmin()">Activar accés</button>
         </div>
       </div>
 
@@ -6664,6 +6675,7 @@
       accessUnlocked: false,
       refrescEnabled: false,
       demoModeEnabled: false,
+      generalFormacioObertaEnabled: false,
       playerName: '',
       carnet: localStorage.getItem('adf247_carnet') || 'Verd',
       sessions: ['Formació 1'],
@@ -6890,6 +6902,7 @@
         $('cabMainTitle').textContent = gen ? 'Entrenador operatiu' : 'Cabina i camp';
       }
       if ($('f2ManualBtns')) $('f2ManualBtns').classList.toggle('hidden', gen);
+      if (typeof applyGeneralFormacioObertaUI === 'function') applyGeneralFormacioObertaUI();
     }
 
     function showOnly(viewId) {
@@ -6991,6 +7004,68 @@
       });
     }
 
+    function canAccessFormacioOberta() {
+      if (!isGeneralAccessMode()) return true;
+      return !!state.generalFormacioObertaEnabled;
+    }
+
+    function applyGeneralFormacioObertaUI() {
+      var enabled = !!state.generalFormacioObertaEnabled;
+      var pill = $('admGenDriveStatusPill');
+      if (pill) {
+        pill.textContent = enabled ? 'Actiu' : 'Desactivat';
+        pill.className = 'status-pill ' + (enabled ? 'status-open' : 'status-locked');
+      }
+      var btn = $('btnAdmToggleGenDrive');
+      if (btn) {
+        btn.textContent = enabled ? 'Desactivar accés' : 'Activar accés';
+        btn.style.background = enabled ? 'var(--ember)' : '';
+      }
+
+      var allowDrive = canAccessFormacioOberta();
+      if ($('formacionsSubtabs')) $('formacionsSubtabs').classList.toggle('hidden', !allowDrive);
+      if ($('formTabDrive')) $('formTabDrive').classList.toggle('hidden', !allowDrive);
+      if ($('formacionsMainTitle')) {
+        $('formacionsMainTitle').textContent = allowDrive ? 'Formacions i biblioteca' : 'Formacions 2027';
+      }
+      if ($('formacionsSubDesc')) {
+        $('formacionsSubDesc').innerHTML = allowDrive
+          ? 'Temari de les 6 sessions oficials i accés directe sincronitzat a la carpeta <strong>Formació Oberta</strong> del Drive.'
+          : 'Temari i calendari oficial de les 6 sessions formatives de la campanya 2027.';
+      }
+      if (!allowDrive) {
+        activeFormacionsTab = 'temari';
+        if ($('formTabTemari')) $('formTabTemari').classList.add('active');
+        if ($('formTabDrive')) $('formTabDrive').classList.remove('active');
+        if ($('formPanel_temari')) $('formPanel_temari').classList.remove('hidden');
+        if ($('formPanel_drive')) $('formPanel_drive').classList.add('hidden');
+      }
+    }
+
+    async function toggleGeneralFormacioObertaFromAdmin() {
+      var aPin = getPinForRole('admin');
+      if (!aPin) {
+        alert('Només Administració pot canviar aquest permís.');
+        return;
+      }
+      var target = !state.generalFormacioObertaEnabled;
+      setBtnBusy('btnAdmToggleGenDrive', true, target ? 'Activant...' : 'Desactivant...');
+      try {
+        var res = await apiPost('adminSetGeneralFormacioOberta', {
+          pin: aPin,
+          token: state.sessionToken || '',
+          enabled: target
+        });
+        state.generalFormacioObertaEnabled = !!(res && res.generalFormacioObertaEnabled);
+        applyGeneralFormacioObertaUI();
+      } catch (err) {
+        alert(err.message || 'No s\'ha pogut canviar l\'accés a Formació Oberta.');
+      } finally {
+        setBtnBusy('btnAdmToggleGenDrive', false);
+        applyGeneralFormacioObertaUI();
+      }
+    }
+
 
 
     async function submitAccessPin() {
@@ -7005,6 +7080,7 @@
       try {
         var res = await apiPost('checkAccessPin', { pin: pin });
         state.refrescEnabled = !!res.refrescEnabled;
+        state.generalFormacioObertaEnabled = !!res.generalFormacioObertaEnabled;
         if (inp) inp.value = '';
         if ($('generalCodeDetails')) $('generalCodeDetails').open = false;
         hideSessionExpiredBanner();
@@ -7095,7 +7171,15 @@
         refreshMemoriaAdminLockUI();
       } else if (tab === 'formacions') {
         showOnly('viewFormacions');
-        if (activeFormacionsTab === 'drive') loadDriveLibrary('formacio', false);
+        applyGeneralFormacioObertaUI();
+        if (activeFormacionsTab === 'drive' && canAccessFormacioOberta()) loadDriveLibrary('formacio', false);
+        apiGet('getBootInfo').then(function(info) {
+          if (info && typeof info.generalFormacioObertaEnabled === 'boolean') {
+            state.generalFormacioObertaEnabled = info.generalFormacioObertaEnabled;
+            applyGeneralFormacioObertaUI();
+          }
+          if (info && info.calendar) renderCalendarSlots(info.calendar);
+        }).catch(function() {});
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -7126,6 +7210,7 @@
     var activeFormacionsTab = 'temari';
     function showFormacionsTab(tab) {
       tapFeedback();
+      if (tab === 'drive' && !canAccessFormacioOberta()) tab = 'temari';
       activeFormacionsTab = (tab === 'drive') ? 'drive' : 'temari';
       if ($('formTabTemari')) $('formTabTemari').classList.toggle('active', activeFormacionsTab === 'temari');
       if ($('formTabDrive')) $('formTabDrive').classList.toggle('active', activeFormacionsTab === 'drive');
@@ -7325,6 +7410,7 @@
 
     async function loadDriveLibrary(section, force) {
       var sec = (section === 'operativa') ? 'operativa' : 'formacio';
+      if (isGeneralAccessMode() && (sec === 'operativa' || !state.generalFormacioObertaEnabled)) return;
       var storageKey = 'adf247_drive_lib_' + sec;
       var slots = getDriveUiSlots(sec);
 
@@ -7360,7 +7446,7 @@
 
       slots.forEach(function(sl) { setBtnBusy(sl.btn, true, 'Sincronitzant...', 'Actualitzar ara'); });
       try {
-        var res = await apiGet('getDriveLibrary', { section: sec, force: force ? '1' : '0' });
+        var res = await apiGet('getDriveLibrary', { section: sec, force: force ? '1' : '0', generalMode: isGeneralAccessMode() ? '1' : '0' });
         if (res && res.ok) {
           driveLibCache[sec] = res;
           driveLibLoadedAt[sec] = Date.now();
@@ -7598,6 +7684,7 @@
         state.sessions = info.sessions || ['Formació 1'];
         state.refrescEnabled = !!info.refrescEnabled;
         if (typeof info.demoModeEnabled === 'boolean') { state.demoModeEnabled = info.demoModeEnabled; applyDemoModeUI(); }
+        if (typeof info.generalFormacioObertaEnabled === 'boolean') { state.generalFormacioObertaEnabled = info.generalFormacioObertaEnabled; applyGeneralFormacioObertaUI(); }
         populateSelect('selStandaloneSession', state.sessions);
         populateSelect('selAdminSession', state.sessions);
         if (info.calendar) {
@@ -8283,6 +8370,7 @@
       state.sessionLegacy = false;
       state.refrescEnabled = !!res.refrescEnabled;
       if (typeof res.demoModeEnabled === 'boolean') state.demoModeEnabled = res.demoModeEnabled;
+      if (typeof res.generalFormacioObertaEnabled === 'boolean') state.generalFormacioObertaEnabled = res.generalFormacioObertaEnabled;
       if (res.accessVersion) localStorage.setItem('adf247_gate_ver', res.accessVersion);
 
       if (res.grantedRole === 'admin') {
@@ -8308,6 +8396,7 @@
         if (res.plaAlfa) saveAndRenderPlaAlfa(res.plaAlfa, false);
         showOnly('viewPanelAdmin');
         applyDemoModeUI();
+        applyGeneralFormacioObertaUI();
         var dashFleet = state.demoModeEnabled ? getDemoMaintenancePayload().fleet : res.fleet;
         renderAdminDashboard(res.plaAlfa, dashFleet);
         syncNotifTtlUI();
@@ -10880,12 +10969,12 @@
      * CALENDARI FORMACIONS 2027 + EXPORTACIÓ .ICS (ANDROID / IPHONE)
      * ======================================================================== */
     var DEFAULT_CALENDAR_2027 = [
-      { session: 'Formació 1', title: 'ADF, incendis forestals, eines i EPIs', date: '2027-01-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
-      { session: 'Formació 2', title: 'Comunicacions, cartografia i primers auxilis', date: '2027-02-20', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
-      { session: 'Formació 3', title: "Combustibles i atac indirecte + pràctica d'eines", date: '2027-03-14', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
-      { session: 'Formació 4', title: 'Meteorologia, orientació i Pla Alfa', date: '2027-04-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
-      { session: 'Formació 5', title: 'Conducció 4x4 i atac directe + pràctica', date: '2027-05-16', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' },
-      { session: 'Formació 6', title: 'Protocols i simulacre final', date: '2027-06-12', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell (Brigades)' }
+      { session: 'Formació 1', title: 'ADF, incendis forestals, eines i EPIs', date: '2027-01-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' },
+      { session: 'Formació 2', title: 'Comunicacions, cartografia i primers auxilis', date: '2027-02-20', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' },
+      { session: 'Formació 3', title: "Combustibles i atac indirecte + pràctica d'eines", date: '2027-03-14', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' },
+      { session: 'Formació 4', title: 'Meteorologia, orientació i Pla Alfa', date: '2027-04-17', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' },
+      { session: 'Formació 5', title: 'Conducció 4x4 i atac directe + pràctica', date: '2027-05-16', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' },
+      { session: 'Formació 6', title: 'Protocols i simulacre final', date: '2027-06-12', startTime: '09:00', endTime: '13:00', location: 'Base ADF Sabadell' }
     ];
     var calendarMap = {};
 
@@ -10903,7 +10992,7 @@
           date: (inc.date && /^\d{4}-\d{2}-\d{2}$/.test(String(inc.date).trim())) ? String(inc.date).trim() : def.date,
           startTime: (inc.startTime && String(inc.startTime).trim()) || def.startTime,
           endTime: (inc.endTime && String(inc.endTime).trim()) || def.endTime,
-          location: (inc.location && String(inc.location).trim()) || def.location
+          location: ((inc.location && String(inc.location).replace(/\s*\(Brigades\)\s*/gi, '').trim()) || def.location)
         };
       });
       (calList || []).forEach(function(item) {
@@ -10933,7 +11022,7 @@
         + '&text=' + encodeURIComponent(title)
         + '&dates=' + encodeURIComponent(d + 'T' + sT + '/' + d + 'T' + eT)
         + '&ctz=Europe%2FMadrid'
-        + '&location=' + encodeURIComponent(item.location || 'Base ADF Sabadell (Brigades)')
+        + '&location=' + encodeURIComponent(item.location || 'Base ADF Sabadell')
         + '&details=' + encodeURIComponent(details);
     }
 
@@ -11020,7 +11109,7 @@
       var eT = String(item.endTime || '13:00').replace(':', '').slice(0, 4) + '00';
       var uid = 'adf247-' + d + '-' + icsAsciiSlug(item.session) + '@adfsabadell.cat';
       var summary = icsEscapeText('ADF Sabadell 247 · ' + item.session + ' (' + item.title + ')');
-      var loc = icsEscapeText(item.location || 'Base ADF Sabadell (Brigades)');
+      var loc = icsEscapeText(item.location || 'Base ADF Sabadell');
       var desc = icsEscapeText('Sessió oficial de formació Campanya Forestal 2027 · ADF Sabadell 247.');
       return [
         'BEGIN:VEVENT',
